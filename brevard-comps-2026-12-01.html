@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brevard Land Comps 2026-12-01</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.30/"></script>
+<style>
+/* Layout: fixed map on top, sortable comp list below; one accent, muted sand neutrals */
+:root{--bg:#f6f4ef;--fg:#1f2a24;--muted:#6b7a70;--line:#d9d4c7;--accent:#1b5e3f;--accent-2:#c8742a;--card:#ffffff;
+ --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px}
+header{padding:14px 20px 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+header h1{font-size:20px;margin:0;font-weight:600}
+header .sub{color:var(--muted)}
+header .sub b{color:var(--fg)}
+#map{height:60vh;min-height:380px;width:100%}
+.wrap{padding:14px 20px 40px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input{padding:6px 10px;border:1px solid var(--line);border-radius:4px;font:inherit;min-width:240px}
+.tools .hint{color:var(--muted);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:1200px;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#ece8dd;font-weight:600;cursor:pointer;white-space:nowrap;user-select:none}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover{background:#f1efe7}
+tr.row.active{background:#e3efe8}
+td.mono{font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+td a{color:var(--accent)}
+.badge{display:inline-block;padding:1px 6px;border-radius:3px;background:#ece8dd;font-size:11.5px;font-family:var(--font-mono)}
+.badge.multi{background:#f8e5d3;color:#7a3f0c}
+.note{color:var(--muted);font-size:12.5px;margin-top:10px;max-width:90ch}
+.esri-popup__main-container{max-width:420px}
+.pp dt{font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.pp dd{margin:0}
+.pp .price{font-size:18px;font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Brevard County Vacant Land Comps</h1>
+  <div class="sub">Run date <b>Dec 1, 2026</b> (catch-up: deeds recorded Jun 1 to Dec 1, 2026) &middot; <b id="count"></b> transactions &middot; price &gt; $500,000 &middot; deed acreage &gt; 0.5 ac &middot; source: Brevard County Property Appraiser (BCPAO) + BCPAO GIS parcel centroids</div>
+</header>
+<div id="map"></div>
+<div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Filter by grantee, parcel ID, address, land use...">
+    <span class="hint">Click a column header to sort. Click a row to zoom to the parcel. Marker size scales with acreage; color by price per acre.</span>
+  </div>
+  <div class="tbl"><table id="t">
+    <thead><tr>
+      <th data-k="sale_date_iso">Sale date</th>
+      <th data-k="grantor">Grantor</th>
+      <th data-k="grantee">Grantee</th>
+      <th data-k="price" class="num">Price</th>
+      <th data-k="acreage" class="num">Acres</th>
+      <th data-k="price_per_acre" class="num">$/acre</th>
+      <th data-k="deed_type">Deed</th>
+      <th data-k="book_page">OR Book/Page</th>
+      <th data-k="parcel_id">Parcel ID</th>
+      <th data-k="address">Address</th>
+      <th data-k="land_use">Land use (primary parcel)</th>
+      <th data-k="zoning">Zoning</th>
+      <th data-k="comments">Notes</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">Grantor is not published in BCPAO data; the Brevard Clerk of Court Official Records (search by OR Book/Page) lists grantor and grantee for each deed. Acreage is the summed GIS parcel-polygon area (PA-assessed acreage where GIS is missing or disagrees) of every parcel on the deed, so price per acre reflects the whole conveyance. Multi-parcel deeds are mapped at the primary (largest vacant, addressed) parcel. Coordinates are parcel centroids from the BCPAO ArcGIS parcel layer, not geocoded (one brand-new parcel, 23-36-34-00-1, is listed without a marker because BCPAO GIS has not drawn it yet). Zoning shown only where the parcel falls in unincorporated Brevard County zoning; city-zoned parcels are blank. This catch-up run covers qualifying deeds recorded from about Jun 1, 2026 (OR Book 10639 onward) through the BCPAO data refresh of 12/1/2026, de-duplicated against the ELC database by OR Book/Page and parcel + sale date; only comps that were missing from the database are shown.</p>
+</div>
+<script>
+const COMPS = [{"parcel_id": "29-38-14-GZ-4-15", "property_name": "5935 HIGHWAY A1A UNIT MOTEL MELBOURNE BEACH FL 32951", "address": "5935 HIGHWAY A1A UNIT MOTEL MELBOURNE BEACH FL 32951", "sale_date": "Jun 01 2026", "sale_date_iso": "2026-06-01", "price": 4000000, "acreage": 1.02, "price_per_acre": 3921569, "transaction_type": "Sale", "grantor": null, "grantee": "MERRELL FAMILY TRUST", "deed_type": "WD", "property_type": "Land", "zoning": "TU-1", "land_use": "VACANT RESIDENTIAL LAND (SINGLE FAMILY, PLATTED)", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 27.96303, "lon": -80.50567, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2954024", "book_page": "10640/2446", "elc_deal": null, "comments": "Multi-parcel deed (OR 10640/2446), 2 parcels; recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 29-38-14-GZ-4-16 (Vacant Residential Land (Single Family, Platted) ~0.51 ac). Acreage source: PA-assessed acreage. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10640/2446."}, {"parcel_id": "24-35-24-00-509", "property_name": "24-35-24-00-509, Brevard County FL", "address": "24-35-24-00-509, Brevard County FL", "sale_date": "Jun 12 2026", "sale_date_iso": "2026-06-12", "price": 6600000, "acreage": 89.08, "price_per_acre": 74091, "transaction_type": "Sale", "grantor": null, "grantee": "MERITAGE HOMES OF FLORIDA INC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT RESIDENTIAL LAND (MULTI-FAMILY, UNPLATTED)", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.376484, "lon": -80.785771, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2407260", "book_page": "10652/2288", "elc_deal": null, "comments": "Multi-parcel deed (OR 10652/2288), 3 parcels; recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 24-35-24-00-508 (Vacant Residential Land (Multi-Family, Unplatted) ~9.66 ac); 24-35-24-00-510 (Vacant Residential Land (Multi-Family, Unplatted) ~39.63 ac). Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10652/2288."}, {"parcel_id": "27-37-32-50-*-5", "property_name": "1831 PENN ST MELBOURNE FL 32901", "address": "1831 PENN ST MELBOURNE FL 32901", "sale_date": "Jun 15 2026", "sale_date_iso": "2026-06-15", "price": 1000000, "acreage": 2.67, "price_per_acre": 374532, "transaction_type": "Sale", "grantor": null, "grantee": "CBP - HG FL 1831 PENN LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT INDUSTRIAL LAND", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.087613, "lon": -80.652141, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2729423", "book_page": "10663/2387", "elc_deal": null, "comments": "Single-parcel deed (OR 10663/2387). Acreage source: GIS parcel-polygon area. Sale qualification: SALE QUALIFIED AS RESULT OF EXAMINATION OF DEED. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10663/2387."}, {"parcel_id": "27-36-23-75-*-4", "property_name": "711 NORTH DR MELBOURNE FL 32934", "address": "711 NORTH DR MELBOURNE FL 32934", "sale_date": "Jun 15 2026", "sale_date_iso": "2026-06-15", "price": 14030000, "acreage": 22.28, "price_per_acre": 629713, "transaction_type": "Sale", "grantor": null, "grantee": "CBP - HG FL NORTH DRIVE LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT INDUSTRIAL LAND", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.11454, "lon": -80.688968, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2703563", "book_page": "10663/2376", "elc_deal": null, "comments": "Multi-parcel deed (OR 10663/2376), 2 parcels; recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 27-36-26-01-*-B.02 (Light Manufacturing, improved, ~15.92 ac). Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10663/2376."}, {"parcel_id": "27-36-23-00-763", "property_name": "27-36-23-00-763, Brevard County FL", "address": "27-36-23-00-763, Brevard County FL", "sale_date": "Jun 15 2026", "sale_date_iso": "2026-06-15", "price": 5135000, "acreage": 7, "price_per_acre": 733571, "transaction_type": "Sale", "grantor": null, "grantee": "CBP - HG FL SARNO LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT INDUSTRIAL LAND", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.120123, "lon": -80.69305, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2735757", "book_page": "10663/2393", "elc_deal": null, "comments": "Multi-parcel deed (OR 10663/2393), 2 parcels; recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 27-36-23-00-762 (Light Manufacturing, improved, ~5.00 ac). Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10663/2393."}, {"parcel_id": "23-36-34-00-1", "property_name": "23-36-34-00-1, Brevard County FL", "address": "23-36-34-00-1, Brevard County FL", "sale_date": "Jun 25 2026", "sale_date_iso": "2026-06-25", "price": 2470000, "acreage": 24.11, "price_per_acre": 102447, "transaction_type": "Sale", "grantor": null, "grantee": "BREVARD COUNTY", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "COUNTY OWNED LAND - VACANT", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": null, "lon": null, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2318334", "book_page": "10664/0043", "elc_deal": null, "comments": "Single-parcel deed (OR 10664/0043). Acreage source: PA-assessed acreage. Newly created parcel not yet in the BCPAO GIS parcel layer, so no exact centroid is available (lat/lon null; legal: part of N 1/4 of Sec 34 & part of S 1/4 of Sec 17, T23S R36E). Sale qualification: DEEDS TO OR FROM GOVERNMENT AGENCIES. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10664/0043."}, {"parcel_id": "24-35-01-25-14-5", "property_name": "24-35-01-25-14-5, Brevard County FL", "address": "24-35-01-25-14-5, Brevard County FL", "sale_date": "Jun 25 2026", "sale_date_iso": "2026-06-25", "price": 10100000, "acreage": 45.61, "price_per_acre": 221443, "transaction_type": "Sale", "grantor": null, "grantee": "SDH COCOA BP LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT RESIDENTIAL LAND (SINGLE FAMILY, PLATTED)", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.418703, "lon": -80.782322, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2400737", "book_page": "10664/1183", "elc_deal": null, "comments": "Multi-parcel deed (OR 10664/1183), 36 parcels (all Vacant Residential Land, Single Family, Platted, ~1.1 to 1.4 ac each); recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 24-35-01-25-12-3, -12-4, -12-5, -12-6, -12-7, -12-18, -12-19, -12-20, -12-21, -12-22, -12-23, -12-24, -12-25, -13-1, -13-2, -13-3, -13-4, -13-5, -13-6, -13-7, -13-8, -13-9, -13-18, -13-19, -13-20, -13-21, -13-22, -13-23, -13-24, -13-25, -14-3, -14-4, -14-7, -14-8, -14-9. Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10664/1183."}, {"parcel_id": "25-36-20-50-*-267", "property_name": "4101 DOCKYARD DR ROCKLEDGE FL 32955", "address": "4101 DOCKYARD DR ROCKLEDGE FL 32955", "sale_date": "Jun 25 2026", "sale_date_iso": "2026-06-25", "price": 1243700, "acreage": 1.15, "price_per_acre": 1081478, "transaction_type": "Sale", "grantor": null, "grantee": "ASHTON ORLANDO RESIDENTIAL LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT RESIDENTIAL LAND (SINGLE FAMILY, PLATTED)", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.294234, "lon": -80.75235, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/3040381", "book_page": "10676/1779", "elc_deal": null, "comments": "Multi-parcel deed (OR 10676/1779), 8 parcels; recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 25-36-20-50-*-316 (~0.11 ac); 25-36-20-50-*-272 (~0.14 ac); 25-36-20-50-*-273 (~0.14 ac); 25-36-20-50-*-315 (~0.11 ac); 25-36-20-50-*-317 (~0.11 ac); 25-36-20-50-*-402 (~0.14 ac); 25-36-20-50-*-314 (~0.11 ac), all Vacant Residential Land (Single Family, Platted). Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10676/1779."}, {"parcel_id": "24-36-02-00-504", "property_name": "24-36-02-00-504, Brevard County FL", "address": "24-36-02-00-504, Brevard County FL", "sale_date": "Jun 25 2026", "sale_date_iso": "2026-06-25", "price": 550000, "acreage": 2.89, "price_per_acre": 190311, "transaction_type": "Sale", "grantor": null, "grantee": "PORT VILLAGE LLC", "deed_type": "WD", "property_type": "Land", "zoning": "BU-1", "land_use": "VACANT COMMERCIAL LAND", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.425804, "lon": -80.708261, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2410558", "book_page": "10662/0910", "elc_deal": null, "comments": "Single-parcel deed (OR 10662/0910). Acreage source: GIS parcel-polygon area. Sale qualification: SALE QUALIFIED AS RESULT OF EXAMINATION OF DEED. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10662/0910."}, {"parcel_id": "23-35-01-01-*-22", "property_name": "23-35-01-01-*-22, Brevard County FL", "address": "23-35-01-01-*-22, Brevard County FL", "sale_date": "Jun 26 2026", "sale_date_iso": "2026-06-26", "price": 1750000, "acreage": 10, "price_per_acre": 175000, "transaction_type": "Sale", "grantor": null, "grantee": "84 GOLDEN KNIGHTS PROPCO JV LLC; DIG DEV SE LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT INDUSTRIAL LAND", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.511279, "lon": -80.78653, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2300368", "book_page": "10668/0574", "elc_deal": null, "comments": "Single-parcel deed (OR 10668/0574). Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION BETWEEN AFFILIATED PARTIES/FAMILY/CORP. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10668/0574."}, {"parcel_id": "23-35-10-01-*-11", "property_name": "23-35-10-01-*-11, Brevard County FL", "address": "23-35-10-01-*-11, Brevard County FL", "sale_date": "Jun 26 2026", "sale_date_iso": "2026-06-26", "price": 540000, "acreage": 1.38, "price_per_acre": 391304, "transaction_type": "Sale", "grantor": null, "grantee": "S&E PROPERTY MANAGEMENT LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT COMMERCIAL LAND", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.501446, "lon": -80.810049, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2323366", "book_page": "10683/1810", "elc_deal": null, "comments": "Single-parcel deed (OR 10683/1810). Acreage source: GIS parcel-polygon area. Sale qualification: SALE QUALIFIED AS RESULT OF EXAMINATION OF DEED. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10683/1810."}, {"parcel_id": "21-35-09-00-251", "property_name": "21-35-09-00-251, Brevard County FL", "address": "21-35-09-00-251, Brevard County FL", "sale_date": "Jun 30 2026", "sale_date_iso": "2026-06-30", "price": 740000, "acreage": 48.37, "price_per_acre": 15299, "transaction_type": "Sale", "grantor": null, "grantee": "JOE ANTHONY REYNA REVOCABLE TRUST", "deed_type": "WD", "property_type": "Land", "zoning": "TR-2", "land_use": "VACANT RESIDENTIAL LAND (SINGLE-FAMILY, UNPLATTED)", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.683476, "lon": -80.829559, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2103202", "book_page": "10673/1450", "elc_deal": null, "comments": "Multi-parcel deed (OR 10673/1450), 3 parcels; recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 21-35-09-00-257 (Vacant Residential Land (Single Family, Unplatted) ~1.50 ac); 21-35-09-00-258 (Vacant Residential Land (Single Family, Unplatted) ~1.50 ac). Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10673/1450."}, {"parcel_id": "23-35-01-25-A.6", "property_name": "23-35-01-25-A.6, Brevard County FL", "address": "23-35-01-25-A.6, Brevard County FL", "sale_date": "Jun 30 2026", "sale_date_iso": "2026-06-30", "price": 10950000, "acreage": 1.51, "price_per_acre": 7251656, "transaction_type": "Sale", "grantor": null, "grantee": "KNIGHT LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT INDUSTRIAL LAND", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.526726, "lon": -80.784824, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/3042655", "book_page": "10662/2054", "elc_deal": null, "comments": "Single-parcel deed (OR 10662/2054) per BCPAO >$500k sales extract; price per acre is unusually high, so the deed may convey additional parcels not tagged with this sale in BCPAO. Verify with Clerk before relying on it. Acreage source: GIS parcel-polygon area. Sale qualification: DEEDS TO OR FROM RELIGIOUS ORG / CHARITY. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10662/2054."}, {"parcel_id": "24-36-31-00-505", "property_name": "24-36-31-00-505, Brevard County FL", "address": "24-36-31-00-505, Brevard County FL", "sale_date": "Oct 01 2026", "sale_date_iso": "2026-10-01", "price": 3000000, "acreage": 10.09, "price_per_acre": 297324, "transaction_type": "Sale", "grantor": null, "grantee": "LEO@SPACE COAST MULTIFAMILY LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "VACANT RESIDENTIAL LAND (SINGLE FAMILY, PLATTED)", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 28.348339, "lon": -80.770273, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/2424005", "book_page": "10756/2002", "elc_deal": null, "comments": "Single-parcel deed (OR 10756/2002). Acreage source: GIS parcel-polygon area. Sale qualification: SALE QUALIFIED AS RESULT OF EXAMINATION OF DEED. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10756/2002."}, {"parcel_id": "30-37-10-01-*-124", "property_name": "30-37-10-01-*-124, Brevard County FL", "address": "30-37-10-01-*-124, Brevard County FL", "sale_date": "Oct 20 2026", "sale_date_iso": "2026-10-20", "price": 2763000, "acreage": 4.32, "price_per_acre": 639583, "transaction_type": "Sale", "grantor": null, "grantee": "LENNAR HOMES LLC", "deed_type": "WD", "property_type": "Land", "zoning": "GU", "land_use": "VACANT RESIDENTIAL LAND (SINGLE FAMILY, PLATTED)", "source": "Brevard County PA", "county": "Brevard", "county_fips": "12009", "date_added": "2026-12-01", "lat": 27.889056, "lon": -80.614456, "aerial": "https://www.bcpao.us/PropertySearch/#/parcel/3042883", "book_page": "10760/1067", "elc_deal": null, "comments": "Multi-parcel deed (OR 10760/1067), 28 parcels (all Vacant Residential Land, Single Family, Platted, ~0.11 to 0.22 ac each); recorded price is for the whole deed. Acreage summed across all parcels. Also includes: 30-37-10-01-*-36, -38, -40, -41, -42, -66, -67, -68, -69, -70, -72, -73, -75, -78, -107, -111, -112, -115, -116, -117, -118, -119, -120, -121, -122, -123, -125. Acreage source: GIS parcel-polygon area. Sale qualification: TRANSACTION INVOLVED MULTIPLE PARCELS WITH TAX ID'S. Grantor not published in BCPAO data; look up via Brevard Clerk OR 10760/1067."}];
+const fmt$ = n => '$' + Math.round(n).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('count').textContent = COMPS.length;
+
+let sortK = 'sale_date_iso', sortDir = 1, filter = '';
+const tbody = document.querySelector('#t tbody');
+let view, layer, graphics = new Map();
+
+function rows(){
+  const f = filter.toLowerCase();
+  return COMPS.filter(c => !f || [c.grantee,c.parcel_id,c.address,c.land_use,c.book_page,c.comments].join(' ').toLowerCase().includes(f))
+    .sort((a,b)=>{ const x=a[sortK]??'', y=b[sortK]??''; return (x<y?-1:x>y?1:0)*sortDir; });
+}
+function render(){
+  tbody.innerHTML = rows().map(c => `<tr class="row" data-id="${esc(c.parcel_id)}">
+    <td class="mono">${esc(c.sale_date)}</td>
+    <td>${c.grantor ? esc(c.grantor) : '<span class="badge">see Clerk OR ' + esc(c.book_page) + '</span>'}</td>
+    <td>${esc(c.grantee)}</td>
+    <td class="num">${fmt$(c.price)}</td>
+    <td class="num">${c.acreage.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+    <td class="num">${fmt$(c.price_per_acre)}</td>
+    <td class="mono">${esc(c.deed_type)}</td>
+    <td class="mono">${esc(c.book_page)}</td>
+    <td class="mono"><a href="${esc(c.aerial)}" target="_blank" rel="noopener">${esc(c.parcel_id)}</a></td>
+    <td>${esc(c.address)}</td>
+    <td>${esc(c.land_use)}</td>
+    <td class="mono">${esc(c.zoning ?? '')}</td>
+    <td>${/Multi-parcel/.test(c.comments) ? '<span class="badge multi">' + esc(c.comments.match(/(\d+) parcels/)[1]) + ' parcels</span> ' : ''}${esc(c.comments)}</td>
+  </tr>`).join('');
+}
+document.querySelectorAll('th').forEach(th => th.addEventListener('click', () => {
+  const k = th.dataset.k; if (sortK === k) sortDir = -sortDir; else { sortK = k; sortDir = 1; } render();
+}));
+document.getElementById('q').addEventListener('input', e => { filter = e.target.value; render(); });
+tbody.addEventListener('click', e => {
+  const tr = e.target.closest('tr.row'); if (!tr || e.target.tagName === 'A') return;
+  document.querySelectorAll('tr.row.active').forEach(r => r.classList.remove('active')); tr.classList.add('active');
+  const g = graphics.get(tr.dataset.id); if (g && view) { view.goTo({target: g, zoom: 16}); view.openPopup({features:[g], location: g.geometry}); window.scrollTo({top:0, behavior:'smooth'}); }
+});
+render();
+
+require(["esri/Map","esri/views/MapView","esri/layers/GraphicsLayer","esri/Graphic","esri/widgets/Legend","esri/widgets/BasemapToggle","esri/widgets/Home"],
+(Map, MapView, GraphicsLayer, Graphic, Legend, BasemapToggle, Home) => {
+  const map = new Map({ basemap: "hybrid" });
+  layer = new GraphicsLayer({ title: "Vacant land sales (Dec 1 2026 catch-up)" });
+  map.add(layer);
+  view = new MapView({ container: "map", map, center: [-80.72, 28.25], zoom: 9, popup: { dockEnabled: true, dockOptions: { buttonEnabled: false, breakpoint: false, position: "top-right" } } });
+  const color = ppa => ppa < 100000 ? [27,94,63] : ppa < 300000 ? [86,140,60] : ppa < 600000 ? [222,160,40] : ppa < 1000000 ? [200,116,42] : [160,40,40];
+  const size = ac => Math.max(9, Math.min(34, 8 + Math.sqrt(ac) * 3));
+  COMPS.forEach(c => {
+    if (c.lat == null || c.lon == null) return;
+    const g = new Graphic({
+      geometry: { type: "point", longitude: c.lon, latitude: c.lat },
+      symbol: { type: "simple-marker", color: [...color(c.price_per_acre), 0.85], size: size(c.acreage), outline: { color: [255,255,255,0.9], width: 1.2 } },
+      attributes: c,
+      popupTemplate: {
+        title: "{grantee}",
+        content: ev => { const a = ev.graphic.attributes; const d = document.createElement('div'); d.className = 'pp'; d.innerHTML = `
+          <div class="price">${fmt$(a.price)} &middot; ${a.acreage.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ac &middot; ${fmt$(a.price_per_acre)}/ac</div>
+          <dl>
+          <dt>Grantor</dt><dd>${a.grantor ? esc(a.grantor) : 'Not published by BCPAO; see Brevard Clerk OR ' + esc(a.book_page)}</dd>
+          <dt>Grantee</dt><dd>${esc(a.grantee)}</dd>
+          <dt>Sale date / Deed / OR Book-Page</dt><dd>${esc(a.sale_date)} &middot; ${esc(a.deed_type)} &middot; ${esc(a.book_page)}</dd>
+          <dt>Parcel ID</dt><dd><a href="${esc(a.aerial)}" target="_blank" rel="noopener">${esc(a.parcel_id)}</a> (BCPAO property page)</dd>
+          <dt>Address</dt><dd>${esc(a.address)}</dd>
+          <dt>Land use / Zoning</dt><dd>${esc(a.land_use)}${a.zoning ? ' &middot; ' + esc(a.zoning) : ''}</dd>
+          <dt>Notes</dt><dd>${esc(a.comments)}</dd>
+          </dl>`; return d; }
+      }
+    });
+    layer.add(g); graphics.set(c.parcel_id, g);
+  });
+  view.ui.add(new Home({ view }), "top-left");
+  view.ui.add(new BasemapToggle({ view, nextBasemap: "topo-vector" }), "bottom-left");
+  const lg = document.createElement('div'); lg.style.cssText = 'background:#fff;padding:8px 10px;font:12px/1.5 system-ui;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3)';
+  lg.innerHTML = '<b>$ / acre</b><br>' + [['&lt; $100k',[27,94,63]],['$100k–300k',[86,140,60]],['$300k–600k',[222,160,40]],['$600k–1M',[200,116,42]],['&gt; $1M',[160,40,40]]].map(([l,c])=>`<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:rgb(${c});margin-right:6px;vertical-align:middle"></span>${l}`).join('<br>');
+  view.ui.add(lg, "bottom-right");
+  view.when(() => view.goTo(layer.graphics.toArray()).catch(()=>{}));
+});
+</script>
+</body>
+</html>
