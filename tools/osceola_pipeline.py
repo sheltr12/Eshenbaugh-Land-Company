@@ -17,7 +17,7 @@ Sources (no browser needed):
   PA parcels   https://search.property-appraiser.org/api/v1/ParcelMarket (dorCode, totalAcres, lat/lon, Situs)
   Clerk        https://officialrecords.osceolaclerk.org/BrowserView/api/search  {BookType:'O',Book,Page} -> rec_date, file_num
 """
-import argparse, datetime, json, os, re, sys, urllib.request
+import argparse, datetime, json, os, re, sys, urllib.request, urllib.error
 from collections import defaultdict
 
 PA = 'https://search.property-appraiser.org/api/v1/'
@@ -26,25 +26,50 @@ REPO = 'sheltr12/Eshenbaugh-Land-Company'
 UA = {'User-Agent': 'Mozilla/5.0 elc-comps'}
 
 
+def _retry(fn, tries=4):
+    import time
+    for i in range(tries):
+        try:
+            return fn()
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(3 * (i + 1))
+
+
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
-        return json.loads(r.read())
+    def f():
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
+            return json.loads(r.read())
+    return _retry(f)
 
 
 def post(url, data):
     req = urllib.request.Request(url, data=json.dumps(data).encode(), headers={**UA, 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read())
+    def f():
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    return _retry(f)
+
+
+PAGE = 500  # PA API now rejects $top > 500; page with $skip
 
 
 def odata(ent, params):
-    q = urllib.parse.urlencode(params, quote_via=urllib.parse.quote_plus, safe="$'(),")
-    url, out = PA + ent + '?' + q, []
-    while url:
-        d = get(url)
-        out += d['value']
-        url = d.get('@odata.nextLink')
-    return out
+    params = dict(params)
+    params.pop('$top', None)
+    out, skip = [], 0
+    while True:
+        q = urllib.parse.urlencode({**params, '$top': str(PAGE), '$skip': str(skip)},
+                                   quote_via=urllib.parse.quote_plus, safe="$'(),")
+        d = get(PA + ent + '?' + q)
+        v = d.get('value', [])
+        out += v
+        if len(v) < PAGE:
+            return out
+        skip += PAGE
 
 
 import urllib.parse
@@ -95,7 +120,7 @@ def main():
     start_book = (max(books) if books else 7000) - a.lookback_books
     print(f'Database: Test-patch-{n}, {len(db)} comps, {len(osc)} Osceola; scanning OR books >= {start_book}')
 
-    sales = odata('sales', {'$filter': f"or_bk ge '{start_book:04d}' and or_bk le '9999'", '$top': '200000'})
+    sales = odata('sales', {'$filter': f"or_bk ge '{start_book:04d}' and or_bk le '9999'", '$orderby': 'ID'})
     straps = sorted(set(x['strap'] for x in sales))
     pm = {}
     for i in range(0, len(straps), 40):
