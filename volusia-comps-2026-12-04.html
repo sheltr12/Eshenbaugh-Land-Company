@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volusia Land Comps</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--bg:#f7f6f2;--fg:#1d2328;--muted:#5d666d;--card:#fff;--line:#dcd9d0;--accent:#2f6b4f;--head:#eef0ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181b;--fg:#e8ebec;--muted:#9aa4aa;--card:#1d2226;--line:#30383d;--accent:#6fbf94;--head:#232a2f}}
+:root[data-theme="dark"]{--bg:#14181b;--fg:#e8ebec;--muted:#9aa4aa;--card:#1d2226;--line:#30383d;--accent:#6fbf94;--head:#232a2f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}#map{height:62vh;min-height:360px;border-radius:10px;border:1px solid var(--line)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--head);cursor:pointer;white-space:nowrap;user-select:none}
+th.sorted::after{content:attr(data-dir);color:var(--accent);margin-left:4px}td.n{text-align:right;white-space:nowrap}a{color:var(--accent)}
+.leaflet-popup-content{font-size:13px;line-height:1.45}.leaflet-popup-content b{display:inline-block;min-width:92px}.note{color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>Volusia County vacant land sales</h1>
+<p class="sub">Run 2026-12-04. Sales recorded 2026-10-02 through 2026-12-04, price over $500,000, summed deed acreage over 0.5 ac. Source: Volusia County Property Appraiser. Acreage is GIS parcel-polygon total. New to the ELC comps database: <span id="cnt"></span>.</p>
+<div id="map"></div>
+<h2>New comps</h2>
+<div class="tw"><table id="t"><thead><tr>
+<th data-k="sale_date_iso">Sale date</th><th data-k="address">Address</th><th data-k="grantor">Grantor</th><th data-k="grantee">Grantee</th>
+<th data-k="price" data-num="1">Price</th><th data-k="acreage" data-num="1">Acres</th><th data-k="price_per_acre" data-num="1">Price/acre</th>
+<th data-k="deed_type">Deed type</th><th data-k="land_use">PA class</th><th data-k="parcel_id">Parcel ID</th><th>PA page</th></tr></thead><tbody></tbody></table></div>
+<h2>Excluded as likely new homes</h2>
+<p class="note">Single vacant-residential parcel under 1.0 ac at $750,000 per acre or more. Usually a finished home not yet on the tax roll. Not added; tell Claude if any should be.</p>
+<div class="tw"><table><thead><tr><th>Address</th><th>Parcel ID</th><th>Sale date</th><th>Price</th><th>Acres</th><th>Price/acre</th><th>PA class</th></tr></thead><tbody><tr><td>1503 WEST SILVER HAMMOCK, DELAND, FL 32720</td><td>700604001860</td><td>2026-11-06</td><td class='n'>$561,000</td><td class='n'>0.50</td><td class='n'>$1,117,530</td><td>VACANT RES</td></tr></tbody></table></div>
+<p class="note">Deed type and OR Book/Page are not shown because the PA parcel page requires accepting a disclaimer to view them.</p>
+</div>
+<script>
+const D=[{"parcel_id": "793901000080", "property_name": "1425 GRAND AVE, DELAND, FL 32720", "address": "1425 GRAND AVE, DELAND, FL 32720", "sale_date": "Oct 22 2026", "sale_date_iso": "2026-10-22", "price": 850000, "acreage": 16.32, "price_per_acre": 52096, "transaction_type": "Sale", "grantor": "HANOVER ESTATES LLC", "grantee": "833 HUMANE SOCIETY ROAD LLC", "deed_type": null, "property_type": "Land", "zoning": null, "land_use": "DAIRIES/FEEDLTS", "source": "Volusia County PA", "county": "Volusia", "county_fips": "12127", "date_added": "2026-12-04", "lat": 29.050585, "lon": -81.351224, "aerial": "https://vcpa.vcgov.org/parcel/summary/?altkey=2078367", "book_page": null, "elc_deal": null, "comments": "1 parcel on deed. PA class of primary parcel: 6800 DAIRIES/FEEDLTS. Acreage is GIS parcel-polygon total.", "num": 5867}];
+const $=n=>'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+document.getElementById('cnt').textContent=D.length+(D.length===1?' comp':' comps');
+const map=L.map('map');
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}).addTo(map);
+const pts=[];
+D.forEach(c=>{const m=L.circleMarker([c.lat,c.lon],{radius:9,color:'#fff',weight:2,fillColor:'#e8833a',fillOpacity:.95}).addTo(map);
+m.bindPopup(`<div><strong>${esc(c.address)}</strong><br><b>Grantor</b>${esc(c.grantor)}<br><b>Grantee</b>${esc(c.grantee)}<br><b>Price</b>${$(c.price)}<br><b>Acreage</b>${c.acreage.toFixed(2)} ac<br><b>Price/acre</b>${$(c.price_per_acre)}<br><b>Deed type</b>${esc(c.deed_type||'n/a')}<br><b>Parcel ID</b>${esc(c.parcel_id)}<br><b>Sale date</b>${esc(c.sale_date)}<br><b>PA class</b>${esc(c.land_use)}<br><a href="${c.aerial}" target="_blank" rel="noopener">Property Appraiser page</a></div>`);
+pts.push([c.lat,c.lon]);});
+if(pts.length>1)map.fitBounds(pts,{padding:[40,40]});else if(pts.length)map.setView(pts[0],15);else map.setView([29.03,-81.1],10);
+const tb=document.querySelector('#t tbody');
+function render(rows){tb.innerHTML=rows.map(c=>`<tr><td>${esc(c.sale_date)}</td><td>${esc(c.address)}</td><td>${esc(c.grantor)}</td><td>${esc(c.grantee)}</td><td class="n">${$(c.price)}</td><td class="n">${c.acreage.toFixed(2)}</td><td class="n">${$(c.price_per_acre)}</td><td>${esc(c.deed_type||'n/a')}</td><td>${esc(c.land_use)}</td><td>${esc(c.parcel_id)}</td><td><a href="${c.aerial}" target="_blank" rel="noopener">PA page</a></td></tr>`).join('');}
+let rows=D.slice();render(rows);
+document.querySelectorAll('#t th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k,num=!!th.dataset.num;const dir=th.dataset.dir==='\u25B2'?'\u25BC':'\u25B2';
+document.querySelectorAll('#t th').forEach(x=>{x.classList.remove('sorted');delete x.dataset.dir});th.dataset.dir=dir;th.classList.add('sorted');
+rows.sort((a,b)=>{let x=a[k],y=b[k];if(num){x=+x||0;y=+y||0}else{x=String(x||'');y=String(y||'')}return (x>y?1:x<y?-1:0)*(dir==='\u25B2'?1:-1)});render(rows);}));
+</script></body></html>
