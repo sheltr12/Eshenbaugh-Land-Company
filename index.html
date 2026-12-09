@@ -318,13 +318,15 @@ const LOCAL_DEALS_KEY='elc_manual_added_deals_v1';
 const LOCAL_EDITS_KEY='elc_comp_edits_v1';
 const LOCAL_DELETED_KEY='elc_deleted_comps_v1';
 let selectedCompKeys=new Set();
+let aerialBackupComps=[];
 let editingCompKey=null;
 async function loadReport(){
   try{
     const data = await (await fetch('./comps.json?v=aerials-20260501-2', {cache:'no-store'})).json();
     const aerialBackup = await loadAerialBackup();
+    aerialBackupComps = aerialBackup?.comps || aerialBackup || [];
     baseMeta = data.meta || {};
-    const baseComps = mergeAerialsFromBackup(data.comps || [], aerialBackup?.comps || aerialBackup || []);
+    const baseComps = mergeAerialsFromBackup(data.comps || [], aerialBackupComps);
     const baseKeySet = new Set(baseComps.flatMap(compMatchKeys));
     const savedDeals = loadLocalDeals().map(normalizeComp).filter(c=>!isDuplicateLocalDeal(c, baseKeySet));
     allComps = applyLocalEdits([...baseComps, ...savedDeals]);
@@ -353,8 +355,13 @@ function resetSelectOptions(id, firstLabel='All'){
   const sel=document.getElementById(id); if(!sel) return;
   sel.innerHTML = id === 'field-filter' ? '<option value="">Select field</option>' : `<option value="">${firstLabel}</option>`;
 }
+const REBUILT_SELECT_IDS = ['field-filter','filter-type','filter-source','filter-transaction','filter-county'];
 function populateFilters(){
-  resetSelectOptions('field-filter'); resetSelectOptions('filter-type'); resetSelectOptions('filter-source'); resetSelectOptions('filter-transaction'); resetSelectOptions('filter-county');
+  // Remember what the user already picked so a data reload (initial load, admin
+  // auto sign-in, add/edit/delete/import) doesn't wipe their filters.
+  const kept = {};
+  REBUILT_SELECT_IDS.forEach(id=>{const el=document.getElementById(id); if(el) kept[id]=el.value;});
+  REBUILT_SELECT_IDS.forEach(id=>resetSelectOptions(id));
   allFields().forEach(f=>{
     const opt=document.createElement('option'); opt.value=f; opt.textContent=FIELD_LABELS[f] || f; document.getElementById('field-filter').appendChild(opt);
   });
@@ -362,16 +369,45 @@ function populateFilters(){
   populateSelect('filter-source', allComps.map(c=>c.source));
   populateSelect('filter-transaction', allComps.map(c=>c.transaction_type));
   populateSelect('filter-county', allComps.map(c=>c.county));
+  REBUILT_SELECT_IDS.forEach(id=>{
+    const el=document.getElementById(id), v=kept[id];
+    if(!el || !v) return;
+    if(![...el.options].some(o=>o.value===v)){ // keep the choice even if no comp currently has it
+      const opt=document.createElement('option'); opt.value=v; opt.textContent=(id==='field-filter' && FIELD_LABELS[v]) || v; el.appendChild(opt);
+    }
+    el.value=v;
+  });
   toggleUnitPriceFilters();
 }
+// Typed fields wait for a short pause before filtering; dropdowns and dates apply right away.
+const DEBOUNCED_FILTER_IDS = new Set(['search','field-value','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu']);
+const FILTER_DEBOUNCE_MS = 250;
+let filterTimer = null, filterListenersAdded = false;
+function scheduleFilters(delay){
+  clearTimeout(filterTimer);
+  if(!delay){ currentPage=1; applyFilters(); return; }
+  filterTimer = setTimeout(()=>{ currentPage=1; applyFilters(); }, delay);
+}
 function addFilterListeners(){
+  if(filterListenersAdded) return;
+  filterListenersAdded = true;
   ['search','field-filter','field-value','sale-date-from','sale-date-to','filter-type','filter-source','filter-elc','filter-transaction','filter-aerial','filter-county','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu'].forEach(id=>{
-    document.getElementById(id).addEventListener('input',()=>{if(id==='filter-type') toggleUnitPriceFilters(); currentPage=1;applyFilters();});
+    const el=document.getElementById(id);
+    el.addEventListener('input',()=>{if(id==='filter-type') toggleUnitPriceFilters(); scheduleFilters(DEBOUNCED_FILTER_IDS.has(id) ? FILTER_DEBOUNCE_MS : 0);});
+    // Enter in a typed field applies immediately instead of waiting.
+    if(DEBOUNCED_FILTER_IDS.has(id)) el.addEventListener('keydown',e=>{ if(e.key==='Enter') scheduleFilters(0); });
   });
+}
+// Cache each comp's searchable text so typing in Search doesn't rebuild it for every comp on every keystroke.
+const searchTextCache = new WeakMap();
+function compSearchText(c){
+  let t = searchTextCache.get(c);
+  if(t === undefined){ t = Object.values(c).filter(hasValue).join(' ').toLowerCase(); searchTextCache.set(c, t); }
+  return t;
 }
 function passesSearch(c,q){
   if(!q) return true;
-  return Object.values(c).filter(hasValue).join(' ').toLowerCase().includes(q);
+  return compSearchText(c).includes(q);
 }
 function passesFieldFilter(c,field,val){
   if(!field || !val) return true;
@@ -1042,7 +1078,7 @@ loadReport();
   // mirror the app's loadReport merge order, using a given repo copy
   function rebuildFrom(json) {
     baseMeta = json.meta || baseMeta || {};
-    const baseComps = mergeAerialsFromBackup(json.comps || [], []);
+    const baseComps = mergeAerialsFromBackup(json.comps || [], aerialBackupComps);
     const baseKeySet = new Set(baseComps.flatMap(compMatchKeys));
     const savedDeals = loadLocalDeals().map(normalizeComp)
       .filter(c => !isDuplicateLocalDeal(c, baseKeySet));
