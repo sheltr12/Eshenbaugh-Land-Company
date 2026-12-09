@@ -76,6 +76,13 @@ source         str   e.g. "Pasco Accela", "Hillsborough Zoning Hearings GIS + Le
 ```
 Unknown values -> None (never empty strings). Dates always ISO.
 
+## Fallback feeds (optional flags)
+When a primary portal refuses the server, an adapter may fall back to a thinner official feed
+(see adapters/_fallback_*.py). Such records may set `keep_status` (True, or a list of stored
+statuses to keep, e.g. ["Continued"]) and `keep_category` (True): for a record already in the
+database the pipeline then keeps the stored value instead of the feed's. Leave any field the
+feed cannot see as None so stored values are never overwritten.
+
 ## Testing
 Each adapter file must run standalone: `python3 adapters/<key>.py 2026-04-01` prints a JSON
 list to stdout (and a summary to stderr). Save a real sample to `samples/<key>.json`.

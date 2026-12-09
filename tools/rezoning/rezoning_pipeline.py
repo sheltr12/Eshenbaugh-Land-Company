@@ -193,6 +193,10 @@ def normalize(raw, adapter_key):
     r["adapter"] = adapter_key
     if not r["source"]:
         r["source"] = adapter_key
+    # fallback feeds that cannot see every field may ask to keep the stored value for an
+    # existing record (applied before filtering, then dropped)
+    # (True = keep always; a list = keep only when the stored value is one of them)
+    r["_keep"] = {k: raw[f"keep_{k}"] for k in ("status", "category") if raw.get(f"keep_{k}")}
     return r
 
 
@@ -523,8 +527,9 @@ def parcels_by_address(records, existing, budget=900):
     Kept only when exactly one parcel in the county has that house number and street name."""
     t0, looked, found, cache = time.time(), 0, 0, {}
     for r in records:
-        if r.get("parcel_ids") or r.get("lat") is not None or not r.get("address"):
-            continue
+        if r.get("parcel_ids") or not r.get("address") or \
+                (r.get("lat") is not None and r.get("acres") is not None):
+            continue  # (a map point without acreage, e.g. from a GIS fallback, still gets a lookup)
         co = FDOR_CO_NO.get(r.get("county") or "")
         old = existing.get(rec_id(r))
         if old and old.get("parcel_ids_source") == "site address" and old.get("parcel_ids"):
@@ -1132,6 +1137,13 @@ def main(argv=None):
         if r["acres"] is None and old and old.get("acres") is not None:
             r["acres"] = old["acres"]
             r["acres_source"] = old.get("acres_source")
+    for r in fresh:
+        old = existing.get(rec_id(r))
+        for k, how in (r.pop("_keep", None) or {}).items():
+            if old and old.get(k) and (how is True or old.get(k) in how):
+                r[k] = old[k]
+                if k == "status":
+                    r["status_raw"] = old.get("status_raw")
     fresh, dropped_cat, dropped_small = apply_filters(fresh)
     records, new_ids, changes = merge(db_records, fresh, run_date)
     records = sort_records(records)

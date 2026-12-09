@@ -245,11 +245,12 @@ def build_record(appnum, pts, polys, today):
     }
 
     # ---- Legistar
-    try:
-        matters = find_matters(appnum)
-    except Exception as e:  # noqa: BLE001
-        log(f"{appnum}: legistar lookup failed: {e}")
-        matters = []
+    matters = []
+    if not LEG_DOWN:
+        try:
+            matters = find_matters(appnum)
+        except Exception as e:  # noqa: BLE001
+            log(f"{appnum}: legistar lookup failed: {e}")
     info, hist = {}, []
     matter_status = None
     main = None
@@ -391,8 +392,71 @@ def build_record(appnum, pts, polys, today):
     return rec
 
 
+# ---------------------------------------------------------------- Legistar outage fallback
+# When Legistar refuses this server, filings and hearing dates still come from the county's
+# hearings GIS layer; approvals come from the county's adopted zoning map, which tags each
+# parcel with the rezoning (RZ) or major modification (MM) case number once it is adopted.
+LEG_DOWN = False
+ZONING_MAP = ("https://maps.hillsboroughcounty.org/arcgis/rest/services/"
+              "DSD_Viewer_Services/DSD_Viewer_Zoning_Regulatory/MapServer")
+
+
+def legistar_down():
+    try:
+        r = _session.get(f"{LEG}/bodies", timeout=30)
+        return r.status_code in (401, 403)
+    except Exception:  # noqa: BLE001
+        return True
+
+
+def adopted_cases():
+    """Case numbers shown on the adopted zoning map (2020 onward), minus ones marked WD."""
+    yrs = [f"{y % 100:02d}" for y in range(2020, dt.date.today().year + 2)]
+    found = set()
+    for layer, fields in ((0, ("RZ",)), (5, ("RZ", "MM"))):
+        where = " OR ".join(f"{f} LIKE '%{y}-%'" for f in fields for y in yrs)
+        offset = 0
+        while True:
+            d = get_json(f"{ZONING_MAP}/{layer}/query",
+                         {"where": where, "outFields": ",".join(fields), "returnGeometry": "false",
+                          "f": "json", "resultOffset": offset, "resultRecordCount": 1000})
+            feats = d.get("features") or []
+            for f in feats:
+                for fld in fields:
+                    for m in re.finditer(r"(\d{2}-\d{4})(\s*WD)?", f["attributes"].get(fld) or ""):
+                        if not m.group(2):
+                            found.add(m.group(1))
+            if not d.get("exceededTransferLimit") or not feats:
+                break
+            offset += len(feats)
+    return found
+
+
+def degrade(rec, adopted, known, today):
+    """Adjust a GIS-only record (Legistar unavailable) so it never overwrites better stored data."""
+    if rec["app_num"] in adopted:
+        rec["status"], rec["decision_date"] = "Approved", None
+        rec["status_raw"] = "Shown on the county's adopted zoning map (Legistar unavailable)"
+        rec["hearings"] = [h for h in rec["hearings"] if h["date"] < today]
+    elif rec["status"] == "Filed" and known:
+        rec["keep_status"] = True
+    elif rec["status"] == "Hearing Scheduled" and known:
+        rec["keep_status"] = ["Continued"]  # a rescheduled date does not end a continuance
+    if known:
+        for k in ("description", "applicant", "address", "acres", "from_zoning", "to_zoning",
+                  "from_flu", "to_flu", "url", "docs_url", "filed_date", "app_type"):
+            rec[k] = None
+        rec["parcel_ids"] = []  # stored list may include folios Legistar added
+    rec["source"] = "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable"
+    return rec
+
+
 def fetch(since, refresh):
+    global LEG_DOWN
     today = dt.date.today().isoformat()
+    LEG_DOWN = legistar_down()
+    if LEG_DOWN:
+        log("Legistar refuses this server; using GIS hearing layer + adopted zoning map only")
     types = ",".join(f"'{t}'" for t in TYPE_MAP)
     where = f"Type_ IN ({types}) AND created_date >= date '{since}'"
     pts = gis_query(0, where)
@@ -429,6 +493,18 @@ def fetch(since, refresh):
     for r in refresh:
         if r not in by_app:
             log(f"refresh id {r} not found in GIS layer")
+    if LEG_DOWN:
+        adopted = adopted_cases()
+        known = set(refresh)
+        out = [degrade(r, adopted, r["app_num"] in known, today) for r in out]
+        for an in sorted(known - set(by_app)):
+            if an in adopted:  # off the hearing layer but adopted: minimal record, stored details kept
+                out.append(degrade({"jurisdiction": "Hillsborough County", "county": "Hillsborough",
+                                    "app_num": an, "category": "Rezoning", "keep_category": True,
+                                    "parcel_ids": [], "hearings": [], "status": "Filed",
+                                    "lat": None, "lon": None}, adopted, True, today))
+        log(f"adopted zoning map: {len(adopted)} case numbers; "
+            f"{sum(1 for r in out if r['status'] == 'Approved')} returned records marked Approved")
     return out
 
 

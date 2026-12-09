@@ -132,7 +132,17 @@ def build(row, d, aca):
 
 
 CFG["prefilter"] = prefilter
-fetch = C.make_fetch(CFG, build)
+_accela_fetch = C.make_fetch(CFG, build)
+
+
+def fetch(since, refresh):
+    """Accela first; if the portal refuses this server (403), use the official GIS feed instead."""
+    try:
+        return _accela_fetch(since, refresh)
+    except C.Blocked as e:
+        print(f"[accela_polk] Accela blocked ({e}); using _fallback_polk", file=sys.stderr)
+        import _fallback_polk as FB
+        return FB.fetch(since, refresh)
 
 if __name__ == "__main__":
     C.run_cli(fetch)
