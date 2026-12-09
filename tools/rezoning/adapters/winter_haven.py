@@ -103,6 +103,7 @@ def list_meetings(start):
     h = get(PUBLISHER).text
     out = []
     for row in re.findall(r'<tr[^>]*class="listingRow"[^>]*>(.*?)</tr>', h, re.S):
+        row = re.sub(r'<span[^>]*class="visuallyHidden"[^>]*>.*?</span>', " ", row, flags=re.S)
         cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
         if len(cells) < 2:
             continue
