@@ -1,9 +1,9 @@
 {
  "meta": {
   "title": "ELC Rezoning Tracker",
-  "generated": "2026-12-08T19:22:02+00:00",
+  "generated": "2026-12-09T15:43:15+00:00",
   "run_date": "2026-12-08",
-  "record_count": 811,
+  "record_count": 813,
   "min_acres": 0.5,
   "categories": [
    "Rezoning",
@@ -24,7 +24,7 @@
     "Orange County": 53,
     "Pasco County": 53,
     "Osceola County": 49,
-    "City of Tampa": 36,
+    "City of Tampa": 38,
     "Hernando County": 35,
     "Marion County": 32,
     "Polk County": 32,
@@ -89,7 +89,7 @@
     "City of West Melbourne": 1
    },
    "county": {
-    "Hillsborough": 141,
+    "Hillsborough": 143,
     "Orange": 77,
     "Lake": 74,
     "Osceola": 69,
@@ -108,24 +108,24 @@
     "Citrus": 10
    },
    "category": {
+    "Rezoning": 294,
     "PD": 292,
-    "Rezoning": 292,
     "Comp Plan Amendment": 227
    },
    "status": {
+    "Approved": 247,
     "Filed": 246,
-    "Approved": 244,
-    "Hearing Scheduled": 221,
+    "Hearing Scheduled": 220,
     "Withdrawn": 43,
     "Continued": 38,
     "Denied": 19
    }
   },
-  "new_this_run": 18,
-  "new_this_run_recent": 18,
-  "status_changes_this_run": 48,
-  "fetched_this_run": 234,
-  "dropped_small_this_run": 5,
+  "new_this_run": 2,
+  "new_this_run_recent": 2,
+  "status_changes_this_run": 5,
+  "fetched_this_run": 257,
+  "dropped_small_this_run": 7,
   "adapter_health": [
    {
     "adapter": "accela_charlotte",
@@ -135,7 +135,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/BOCC/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26PAL&capID2=00000&capID3=00003&agencyCode=BOCC&IsToShowInspection=",
-    "seconds": 29.5,
+    "seconds": 32.3,
     "since": "2026-11-17",
     "refresh_count": 10
    },
@@ -147,7 +147,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01NV1&agencyCode=MANATEE&IsToShowInspection=",
-    "seconds": 90.3,
+    "seconds": 94.9,
     "since": "2026-11-17",
     "refresh_count": 24
    },
@@ -158,8 +158,8 @@
     ],
     "status": "failed",
     "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02CTQ&agencyCode=PASCO&IsToShowInspection=",
-    "seconds": 131.0,
+    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02E31&agencyCode=PASCO&IsToShowInspection=",
+    "seconds": 123.8,
     "since": "2026-11-17",
     "refresh_count": 39
    },
@@ -171,7 +171,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/PINELLAS/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00OAH&agencyCode=PINELLAS&IsToShowInspection=",
-    "seconds": 55.7,
+    "seconds": 46.0,
     "since": "2026-11-17",
     "refresh_count": 5
    },
@@ -180,10 +180,10 @@
     "jurisdictions": [
      "Polk County"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/POLKCO/Cap/CapDetail.aspx?Module=LandDev&TabName=LandDev&capID1=REC26&capID2=00000&capID3=01A5Q&agencyCode=POLKCO&IsToShowInspection=",
-    "seconds": 87.7,
+    "status": "ok",
+    "count": 4,
+    "error": null,
+    "seconds": 58.4,
     "since": "2026-11-17",
     "refresh_count": 23
    },
@@ -195,7 +195,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/SARASOTACO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=019PD&agencyCode=SARASOTACO&IsToShowInspection=",
-    "seconds": 33.1,
+    "seconds": 34.0,
     "since": "2026-11-17",
     "refresh_count": 9
    },
@@ -204,10 +204,10 @@
     "jurisdictions": [
      "City of Tampa"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=0325F&agencyCode=TAMPA&IsToShowInspection=",
-    "seconds": 71.7,
+    "status": "ok",
+    "count": 26,
+    "error": null,
+    "seconds": 72.8,
     "since": "2026-11-17",
     "refresh_count": 24
    },
@@ -219,9 +219,9 @@
     "status": "ok",
     "count": 6,
     "error": null,
-    "seconds": 2.2,
+    "seconds": 3.6,
     "since": "2026-11-17",
-    "refresh_count": 4
+    "refresh_count": 6
    },
    {
     "adapter": "altamonte_springs",
@@ -231,7 +231,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 18.5,
+    "seconds": 16.1,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -243,9 +243,9 @@
     "status": "ok",
     "count": 6,
     "error": null,
-    "seconds": 126.2,
+    "seconds": 103.0,
     "since": "2026-11-17",
-    "refresh_count": 2
+    "refresh_count": 6
    },
    {
     "adapter": "auburndale",
@@ -255,7 +255,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 10.4,
+    "seconds": 9.4,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -267,7 +267,7 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 109.6,
+    "seconds": 88.5,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -279,7 +279,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/BRADENTON/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=00AF7&agencyCode=BRADENTON&IsToShowInspection=",
-    "seconds": 14.0,
+    "seconds": 14.2,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -291,7 +291,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00576&agencyCode=BREVARD&IsToShowInspection=",
-    "seconds": 49.1,
+    "seconds": 44.4,
     "since": "2026-11-17",
     "refresh_count": 21
    },
@@ -303,9 +303,9 @@
     "status": "ok",
     "count": 1,
     "error": null,
-    "seconds": 29.7,
+    "seconds": 52.8,
     "since": "2026-11-17",
-    "refresh_count": 0
+    "refresh_count": 1
    },
    {
     "adapter": "citrus",
@@ -315,7 +315,7 @@
     "status": "ok",
     "count": 5,
     "error": null,
-    "seconds": 119.5,
+    "seconds": 121.8,
     "since": "2026-11-17",
     "refresh_count": 5
    },
@@ -327,7 +327,7 @@
     "status": "ok",
     "count": 1,
     "error": null,
-    "seconds": 66.4,
+    "seconds": 65.6,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -339,7 +339,7 @@
     "status": "ok",
     "count": 3,
     "error": null,
-    "seconds": 122.5,
+    "seconds": 129.6,
     "since": "2026-11-17",
     "refresh_count": 3
    },
@@ -351,7 +351,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 16.2,
+    "seconds": 12.4,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -363,7 +363,7 @@
     "status": "failed",
     "count": 0,
     "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/clearwater/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/clearwater/matters?%24filter=MatterIntroDate+ge+datetime%272026-10-03%27&%24top=1000&%24skip=0&%24select=MatterId%2CMatterFile%2CMatterName%2CMatterTitle%2CMatterTypeName%2CMatterIntroDate%2CMatterAgendaDate%2CMatterStatusName",
-    "seconds": 21.4,
+    "seconds": 21.1,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -375,7 +375,7 @@
     "status": "ok",
     "count": 8,
     "error": null,
-    "seconds": 101.5,
+    "seconds": 87.2,
     "since": "2026-11-17",
     "refresh_count": 8
    },
@@ -387,7 +387,7 @@
     "status": "ok",
     "count": 7,
     "error": null,
-    "seconds": 35.5,
+    "seconds": 60.4,
     "since": "2026-11-17",
     "refresh_count": 7
    },
@@ -399,7 +399,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 15.5,
+    "seconds": 15.0,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -411,7 +411,7 @@
     "status": "ok",
     "count": 13,
     "error": null,
-    "seconds": 43.9,
+    "seconds": 53.7,
     "since": "2026-11-17",
     "refresh_count": 12
    },
@@ -423,7 +423,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/DELAND/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=009ZT&agencyCode=DELAND&IsToShowInspection=",
-    "seconds": 257.5,
+    "seconds": 239.8,
     "since": "2026-11-17",
     "refresh_count": 13
    },
@@ -435,9 +435,9 @@
     "status": "ok",
     "count": 6,
     "error": null,
-    "seconds": 46.4,
+    "seconds": 46.8,
     "since": "2026-11-17",
-    "refresh_count": 5
+    "refresh_count": 6
    },
    {
     "adapter": "dunedin",
@@ -447,7 +447,7 @@
     "status": "ok",
     "count": 1,
     "error": null,
-    "seconds": 80.9,
+    "seconds": 81.9,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -459,7 +459,7 @@
     "status": "ok",
     "count": 3,
     "error": null,
-    "seconds": 81.4,
+    "seconds": 75.1,
     "since": "2026-11-17",
     "refresh_count": 3
    },
@@ -471,7 +471,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 24.9,
+    "seconds": 28.2,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -483,7 +483,7 @@
     "status": "ok",
     "count": 6,
     "error": null,
-    "seconds": 414.1,
+    "seconds": 316.7,
     "since": "2026-11-17",
     "refresh_count": 6
    },
@@ -495,7 +495,7 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 26.7,
+    "seconds": 26.2,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -507,7 +507,7 @@
     "status": "ok",
     "count": 21,
     "error": null,
-    "seconds": 100.3,
+    "seconds": 95.3,
     "since": "2026-11-17",
     "refresh_count": 24
    },
@@ -518,8 +518,8 @@
     ],
     "status": "failed",
     "count": 0,
-    "error": "timed out after 900s",
-    "seconds": 900.0,
+    "error": "RuntimeError: GET failed https://maps.hillsboroughcounty.org/arcgis/rest/services/DSD_Zoning_Hearings/Zoning_Hearings/FeatureServer/0/query: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "seconds": 46.0,
     "since": "2026-11-17",
     "refresh_count": 76
    },
@@ -531,7 +531,7 @@
     "status": "ok",
     "count": 1,
     "error": null,
-    "seconds": 33.9,
+    "seconds": 36.8,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -541,11 +541,11 @@
      "Lake County"
     ],
     "status": "ok",
-    "count": 11,
+    "count": 10,
     "error": null,
-    "seconds": 67.6,
+    "seconds": 77.7,
     "since": "2026-11-17",
-    "refresh_count": 12
+    "refresh_count": 11
    },
    {
     "adapter": "lake_mary",
@@ -555,9 +555,9 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 37.0,
+    "seconds": 54.2,
     "since": "2026-11-17",
-    "refresh_count": 0
+    "refresh_count": 2
    },
    {
     "adapter": "lake_wales",
@@ -567,7 +567,7 @@
     "status": "ok",
     "count": 5,
     "error": null,
-    "seconds": 70.2,
+    "seconds": 57.5,
     "since": "2026-11-17",
     "refresh_count": 5
    },
@@ -579,7 +579,7 @@
     "status": "ok",
     "count": 5,
     "error": null,
-    "seconds": 86.5,
+    "seconds": 62.3,
     "since": "2026-11-17",
     "refresh_count": 4
    },
@@ -591,7 +591,7 @@
     "status": "ok",
     "count": 1,
     "error": null,
-    "seconds": 14.0,
+    "seconds": 12.0,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -601,11 +601,11 @@
      "City of Leesburg"
     ],
     "status": "ok",
-    "count": 12,
+    "count": 7,
     "error": null,
-    "seconds": 174.0,
+    "seconds": 151.7,
     "since": "2026-11-17",
-    "refresh_count": 12
+    "refresh_count": 7
    },
    {
     "adapter": "marion",
@@ -615,7 +615,7 @@
     "status": "failed",
     "count": 0,
     "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/marionfl/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/marionfl/matters?%24filter=MatterIntroDate+ge+datetime%272026-11-17%27+and+%28MatterBodyId+eq+139+or+MatterBodyId+eq+138+or+MatterBodyId+eq+194+or+MatterBodyId+eq+229+or+MatterBodyId+eq+231%29&%24top=1000&%24skip=0&%24select=MatterId%2CMatterTitle%2CMatterIn",
-    "seconds": 12.7,
+    "seconds": 12.8,
     "since": "2026-11-17",
     "refresh_count": 18
    },
@@ -627,7 +627,7 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 56.3,
+    "seconds": 52.1,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -639,9 +639,9 @@
     "status": "ok",
     "count": 4,
     "error": null,
-    "seconds": 132.2,
+    "seconds": 113.3,
     "since": "2026-11-17",
-    "refresh_count": 3
+    "refresh_count": 4
    },
    {
     "adapter": "minneola",
@@ -651,7 +651,7 @@
     "status": "ok",
     "count": 3,
     "error": null,
-    "seconds": 53.3,
+    "seconds": 48.8,
     "since": "2026-11-17",
     "refresh_count": 3
    },
@@ -663,7 +663,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 84.2,
+    "seconds": 64.2,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -675,7 +675,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 2.1,
+    "seconds": 1.7,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -687,7 +687,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/NORTHPORT/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=00NBT&agencyCode=NORTHPORT&IsToShowInspection=",
-    "seconds": 31.6,
+    "seconds": 35.0,
     "since": "2026-11-17",
     "refresh_count": 4
    },
@@ -711,7 +711,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 102.2,
+    "seconds": 89.8,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -723,7 +723,7 @@
     "status": "ok",
     "count": 12,
     "error": null,
-    "seconds": 181.8,
+    "seconds": 150.5,
     "since": "2026-11-17",
     "refresh_count": 15
    },
@@ -735,7 +735,7 @@
     "status": "ok",
     "count": 4,
     "error": null,
-    "seconds": 203.2,
+    "seconds": 226.5,
     "since": "2026-11-17",
     "refresh_count": 3
    },
@@ -747,7 +747,7 @@
     "status": "ok",
     "count": 3,
     "error": null,
-    "seconds": 26.4,
+    "seconds": 23.3,
     "since": "2026-11-17",
     "refresh_count": 3
    },
@@ -759,7 +759,7 @@
     "status": "failed",
     "count": 0,
     "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/OSCEOLA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=00I4H&agencyCode=OSCEOLA&IsToShowInspection=",
-    "seconds": 98.5,
+    "seconds": 96.4,
     "since": "2026-11-17",
     "refresh_count": 34
    },
@@ -771,7 +771,7 @@
     "status": "ok",
     "count": 1,
     "error": null,
-    "seconds": 39.8,
+    "seconds": 37.1,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -783,7 +783,7 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 156.9,
+    "seconds": 152.8,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -795,7 +795,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 31.6,
+    "seconds": 27.5,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -807,7 +807,7 @@
     "status": "ok",
     "count": 6,
     "error": null,
-    "seconds": 74.7,
+    "seconds": 64.9,
     "since": "2026-11-17",
     "refresh_count": 9
    },
@@ -822,9 +822,9 @@
     "status": "ok",
     "count": 20,
     "error": null,
-    "seconds": 6.7,
+    "seconds": 6.9,
     "since": "2026-11-17",
-    "refresh_count": 19
+    "refresh_count": 20
    },
    {
     "adapter": "port_orange",
@@ -834,7 +834,7 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 137.3,
+    "seconds": 106.1,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -858,7 +858,7 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 40.5,
+    "seconds": 41.0,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -870,7 +870,7 @@
     "status": "ok",
     "count": 2,
     "error": null,
-    "seconds": 20.5,
+    "seconds": 16.6,
     "since": "2026-11-17",
     "refresh_count": 2
    },
@@ -882,7 +882,7 @@
     "status": "failed",
     "count": 0,
     "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/seminolecountyfl/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/seminolecountyfl/matters?%24filter=MatterBodyId+eq+183+and+MatterIntroDate+ge+datetime%272024-11-17%27&%24top=1000&%24skip=0",
-    "seconds": 12.9,
+    "seconds": 12.8,
     "since": "2026-11-17",
     "refresh_count": 8
    },
@@ -894,9 +894,9 @@
     "status": "ok",
     "count": 15,
     "error": null,
-    "seconds": 90.1,
+    "seconds": 62.8,
     "since": "2026-11-17",
-    "refresh_count": 9
+    "refresh_count": 15
    },
    {
     "adapter": "st_petersburg",
@@ -906,7 +906,7 @@
     "status": "ok",
     "count": 1,
     "error": null,
-    "seconds": 26.7,
+    "seconds": 23.2,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -918,7 +918,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 36.6,
+    "seconds": 25.3,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -930,7 +930,7 @@
     "status": "ok",
     "count": 7,
     "error": null,
-    "seconds": 70.1,
+    "seconds": 51.1,
     "since": "2026-11-17",
     "refresh_count": 7
    },
@@ -940,11 +940,11 @@
      "City of Titusville"
     ],
     "status": "ok",
-    "count": 4,
+    "count": 2,
     "error": null,
-    "seconds": 135.7,
+    "seconds": 113.2,
     "since": "2026-11-17",
-    "refresh_count": 4
+    "refresh_count": 2
    },
    {
     "adapter": "venice",
@@ -953,8 +953,8 @@
     ],
     "status": "failed",
     "count": 0,
-    "error": "RuntimeError: Venice Legistar unreachable: GET failed https://webapi.legistar.com/v1/venice/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/venice/matters?%24filter=MatterIntroDate+ge+datetime%272024-12-08%27+and+%28MatterTypeId+eq+72+or+MatterTypeId+eq+77+or+MatterTypeId+eq+53%29&%24orderby=MatterId&%24top=1000&%24skip=0",
-    "seconds": 13.2,
+    "error": "RuntimeError: Venice Legistar unreachable: GET failed https://webapi.legistar.com/v1/venice/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/venice/matters?%24filter=MatterIntroDate+ge+datetime%272024-12-09%27+and+%28MatterTypeId+eq+72+or+MatterTypeId+eq+77+or+MatterTypeId+eq+53%29&%24orderby=MatterId&%24top=1000&%24skip=0",
+    "seconds": 12.8,
     "since": "2026-11-17",
     "refresh_count": 3
    },
@@ -966,7 +966,7 @@
     "status": "ok",
     "count": 13,
     "error": null,
-    "seconds": 166.0,
+    "seconds": 203.6,
     "since": "2026-11-17",
     "refresh_count": 13
    },
@@ -978,9 +978,9 @@
     "status": "ok",
     "count": 3,
     "error": null,
-    "seconds": 60.2,
+    "seconds": 121.3,
     "since": "2026-11-17",
-    "refresh_count": 0
+    "refresh_count": 1
    },
    {
     "adapter": "winter_garden",
@@ -990,7 +990,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 110.3,
+    "seconds": 90.5,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -999,10 +999,10 @@
     "jurisdictions": [
      "City of Winter Haven"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "RuntimeError: no Winter Haven meetings found on Granicus",
-    "seconds": 1.3,
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 40.1,
     "since": "2026-11-17",
     "refresh_count": 1
    },
@@ -1014,7 +1014,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 6.7,
+    "seconds": 7.2,
     "since": "2026-11-17",
     "refresh_count": 0
    },
@@ -1026,7 +1026,7 @@
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 47.7,
+    "seconds": 32.2,
     "since": "2026-11-17",
     "refresh_count": 0
    }
@@ -1036,9 +1036,7 @@
    "accela_manatee",
    "accela_pasco",
    "accela_pinellas",
-   "accela_polk",
    "accela_sarasota",
-   "accela_tampa",
    "bradenton",
    "brevard",
    "clearwater",
@@ -1049,22 +1047,21 @@
    "ocala",
    "osceola",
    "seminole",
-   "venice",
-   "winter_haven"
+   "venice"
   ],
   "enrichment": {
    "status": "ok",
-   "lookups": 11,
-   "completed": 11,
-   "located": 14,
-   "seconds": 5.5
+   "lookups": 7,
+   "completed": 7,
+   "located": 4,
+   "seconds": 126.1
   },
   "apns": {
    "status": "ok",
-   "records": 23,
-   "converted": 71,
+   "records": 10,
+   "converted": 68,
    "unresolved": 8,
-   "seconds": 63.4
+   "seconds": 172.9
   },
   "covered_jurisdictions": [
    "Alachua County",
@@ -1221,12 +1218,12 @@
    "winter_springs",
    "zephyrhills"
   ],
-  "located_count": 737,
+  "located_count": 740,
   "db_source": "loaded",
-  "previous_run_date": "2026-11-30",
+  "previous_run_date": "2026-12-08",
   "site_status": {
-   "checked": 23,
-   "unknown": 8,
+   "checked": 3,
+   "unknown": 1,
    "run_date": "2026-12-08",
    "source": "Florida statewide cadastral (county property appraiser tax roll)"
   }
@@ -1304,8 +1301,8 @@
    "category": "Rezoning",
    "app_type": "Zoning Map Amendment",
    "project_name": "Hickory Tree Community Park",
-   "description": "specifically changing the zoning designation of approximately +/- 31.44 acres identified as Hickory Tree Community Park, Project #ZMA26-00015, generally east of Old Hickory Tree Road, south of Englewood Drive and west of Jan Lan Boulevard from “IN” Institutional, and “E-1” Estate (County) to \"OR\" Open Space and Recreation (City)",
-   "applicant": null,
+   "description": "The applicant is requesting consideration of a Zoning Map Amendment from “IN” Institutional and “E-1” Estate (County) to \"OR\" Open Space and Recreation (City) for approximately +/- 31.44 acres of land, known as Hickory Tree Community Park.",
+   "applicant": "City of Saint Cloud",
    "address": null,
    "from_zoning": "IN Institutional, and E-1 Estate (County)",
    "to_zoning": "OR Open Space and Recreation (City)",
@@ -1326,6 +1323,11 @@
     {
      "body": "City Council",
      "date": "2026-12-10",
+     "result": null
+    },
+    {
+     "body": "Planning Commission",
+     "date": "2026-12-15",
      "result": null
     }
    ],
@@ -1369,8 +1371,8 @@
    "category": "Rezoning",
    "app_type": "Zoning Map Amendment",
    "project_name": "Michigan Avenue Rezone",
-   "description": "Specifically Changing the Zoning Designation of Approximately +/- 4.45 Acres Identified as Michigan Avenue Rezone, Project #ZMA26-00010, from \"A\" Agriculture to \"I-2\" Industrial District 2",
-   "applicant": null,
+   "description": "The applicant is requesting consideration of a Zoning Map Amendment from “A” Agriculture to “I-2” Industrial District 2 for approximately +/- 4.45 acres of land.",
+   "applicant": "Tannath Design, Inc. c/o Bryan Potts, William Milton Campbell / Realty Cap",
    "address": null,
    "from_zoning": "A Agriculture",
    "to_zoning": "I-2 Industrial District 2",
@@ -1391,6 +1393,11 @@
     {
      "body": "City Council",
      "date": "2026-12-10",
+     "result": null
+    },
+    {
+     "body": "Planning Commission",
+     "date": "2026-12-15",
      "result": null
     }
    ],
@@ -1434,8 +1441,8 @@
    "category": "Rezoning",
    "app_type": "Zoning Map Amendment",
    "project_name": "Old Hickory Tree Multi-Family",
-   "description": "specifically changing the zoning designation of approximately +/- 9.21 acres identified as Old Hickory Tree Multi-Family, Project #ZMA26-00009, from \"CCP\" Community Center Perimeter (County) to \"CCP\" Community Center Perimeter (City)",
-   "applicant": null,
+   "description": "The applicant is requesting consideration of a Zoning Map Amendment from “CCP” Community Center Perimeter (County) to “CCP” Community Center Perimeter (City) for approximately +/- 9.21 acres of land.",
+   "applicant": "Boyd Civil Engineering c/o Addison Egeman, Real Track, Inc. c/o Aamir",
    "address": null,
    "from_zoning": "CCP Community Center Perimeter (County)",
    "to_zoning": "CCP Community Center Perimeter (City)",
@@ -1456,6 +1463,11 @@
     {
      "body": "City Council",
      "date": "2026-12-10",
+     "result": null
+    },
+    {
+     "body": "Planning Commission",
+     "date": "2026-12-15",
      "result": null
     }
    ],
@@ -1499,8 +1511,8 @@
    "category": "Comp Plan Amendment",
    "app_type": "Comprehensive Plan Amendment (Future Land Use Map)",
    "project_name": "Hickory Tree Community Park",
-   "description": "assigning a Future Land Use Designation of approximately +/- 31.44 acres identified as Hickory Tree Community Park, Project #CPA26-00015",
-   "applicant": null,
+   "description": "The applicant is requesting consideration of a Comprehensive Plan Map Amendment (Small-Scale) from Institutional (County) to Park/Open Space (City) for approximately +/- 31.44 acres of land, known as Hickory Tree Community Park.",
+   "applicant": "City of Saint Cloud",
    "address": null,
    "from_zoning": null,
    "to_zoning": null,
@@ -1521,6 +1533,11 @@
     {
      "body": "City Council",
      "date": "2026-12-10",
+     "result": null
+    },
+    {
+     "body": "Planning Commission",
+     "date": "2026-12-15",
      "result": null
     }
    ],
@@ -1564,8 +1581,8 @@
    "category": "Comp Plan Amendment",
    "app_type": "Comprehensive Plan Amendment (Future Land Use Map)",
    "project_name": "Old Hickory Tree Multi-Family",
-   "description": "assigning a Future Land Use Designation of approximately +/- 9.21 acres identified as Old Hickory Tree Multi-Family, Project #CPA26-00012",
-   "applicant": null,
+   "description": "The applicant is requesting consideration of a Comprehensive Plan Amendment from Community Center (County) to JPA Community Center (City) for approximately +/- 9.21 acres of land.",
+   "applicant": "Boyd Civil Engineering c/o Addison Egeman, Real Track, Inc. c/o Aamir",
    "address": null,
    "from_zoning": null,
    "to_zoning": null,
@@ -1586,6 +1603,11 @@
     {
      "body": "City Council",
      "date": "2026-12-10",
+     "result": null
+    },
+    {
+     "body": "Planning Commission",
+     "date": "2026-12-15",
      "result": null
     }
    ],
@@ -1890,7 +1912,7 @@
    "to_flu": "IND (Industrial)",
    "filed_date": "2026-12-09",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning and Zoning Board 2026-12-09",
+   "status_raw": "Planning and Zoning Board 2026-12-09 held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://www.westmelbourne.gov/AgendaCenter/ViewFile/Agenda/_12092026-738",
    "docs_url": "https://www.westmelbourne.gov/AgendaCenter/ViewFile/Agenda/_12092026-738",
@@ -1963,6 +1985,71 @@
    }
   },
   {
+   "jurisdiction": "City of Tampa",
+   "county": "Hillsborough",
+   "app_num": "REZ-27-0000022",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Westshore rezoning",
+   "description": null,
+   "applicant": null,
+   "address": "7700 W Courtney Campbell Cswy, Tampa, FL",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-04",
+   "status": "Filed",
+   "status_raw": "Open data: Open",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=03209&agencyCode=TAMPA",
+   "docs_url": null,
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
+   "parcel_ids": [
+    "172914ZZZ000005347000A"
+   ],
+   "acres": 3.17,
+   "lat": 27.967437,
+   "lon": -82.567999,
+   "hearings": [],
+   "acres_source": "parcels",
+   "location_source": "source",
+   "adapter": "accela_tampa",
+   "parcel_ids_source": "site address",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "City of Tampa|REZ-27-0000022",
+   "slug": "city-of-tampa-rez-27-0000022",
+   "acres_unknown": false,
+   "next_hearing": null,
+   "last_hearing": null,
+   "apns": [
+    "A-14-29-17-ZZZ-000005-34700.0"
+   ],
+   "apns_src": [
+    "172914ZZZ000005347000A"
+   ],
+   "site_status": {
+    "status": "Improved",
+    "detail": "2 buildings, 156,501 sf, built 1974. Use: hotel or motel.",
+    "parcels_found": 1,
+    "parcels_total": 1,
+    "roll_year": 2026,
+    "checked": "2026-12-08",
+    "ids": "172914ZZZ000005347000A",
+    "method": "parcel id"
+   }
+  },
+  {
    "jurisdiction": "City of Lake Mary",
    "county": "Seminole",
    "app_num": "2026-RZ-02",
@@ -1983,10 +2070,12 @@
    "url": "https://lakemaryfl.portal.civicclerk.com/event/1029/files",
    "docs_url": null,
    "source": "Lake Mary CivicClerk (P&Z Board + City Commission agendas and minutes)",
-   "parcel_ids": [],
-   "acres": null,
-   "lat": null,
-   "lon": null,
+   "parcel_ids": [
+    "162030300020B0000"
+   ],
+   "acres": 5.02,
+   "lat": 28.7551281,
+   "lon": -81.3277326,
    "hearings": [
     {
      "body": "Planning & Zoning Board",
@@ -1994,8 +2083,8 @@
      "result": null
     }
    ],
-   "acres_source": null,
-   "location_source": null,
+   "acres_source": "parcels",
+   "location_source": "parcels",
    "adapter": "lake_mary",
    "first_seen": "2026-12-08",
    "last_seen": "2026-12-08",
@@ -2010,22 +2099,28 @@
    "backfilled": false,
    "id": "City of Lake Mary|2026-RZ-02",
    "slug": "city-of-lake-mary-2026-rz-02",
-   "acres_unknown": true,
+   "acres_unknown": false,
    "next_hearing": {
     "body": "Planning & Zoning Board",
     "date": "2026-12-08"
    },
    "last_hearing": null,
    "site_status": {
-    "status": "Unknown",
-    "detail": "No parcel number posted with the application.",
-    "parcels_found": 0,
-    "parcels_total": 0,
-    "roll_year": null,
+    "status": "Vacant",
+    "detail": "No buildings on the tax roll. Use: vacant commercial.",
+    "parcels_found": 1,
+    "parcels_total": 1,
+    "roll_year": 2026,
     "checked": "2026-12-08",
-    "ids": "",
-    "method": "none"
-   }
+    "ids": "162030300020B0000",
+    "method": "parcel id"
+   },
+   "apns": [
+    "16-20-30-300-020B-0000"
+   ],
+   "apns_src": [
+    "162030300020B0000"
+   ]
   },
   {
    "jurisdiction": "City of Lake Mary",
@@ -2664,6 +2759,62 @@
     "checked": "2026-12-08",
     "ids": "203263-6000",
     "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "City of Tampa",
+   "county": "Hillsborough",
+   "app_num": "REZ-27-0000021",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Westshore Palms rezoning",
+   "description": null,
+   "applicant": null,
+   "address": "4306 W Carmen St, Tampa, FL",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-11-27",
+   "status": "Filed",
+   "status_raw": "Open data: Open",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=030K5&agencyCode=TAMPA",
+   "docs_url": null,
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": 27.949407,
+   "lon": -82.516192,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": "source",
+   "adapter": "accela_tampa",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "City of Tampa|REZ-27-0000021",
+   "slug": "city-of-tampa-rez-27-0000021",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-08",
+    "ids": "",
+    "method": "none"
    }
   },
   {
@@ -4266,103 +4417,6 @@
    }
   },
   {
-   "jurisdiction": "City of Brooksville",
-   "county": "Hernando",
-   "app_num": "RZ 2026-01",
-   "category": "PD",
-   "app_type": "Rezoning to Planned Development",
-   "project_name": "Freedom Capital Alliance, LLC",
-   "description": "**Quasi-Judicial, Ex-parte procedures apply **Ordinance Number 1031-RZ 2026-01 - Coastal Engineering, LLC on the behalf of Coastal Waste and Recycling Inc., requesting rezoning from Brooksville C-2, Hernando County C-3, and Hernando County R-1C to Brooksville PDP-I (Ordinance No. 1031)",
-   "applicant": "Mike Ung on behalf of Freedom Capital Alliance, LLC",
-   "address": "the north side of Mondon Hill Road approximately 290 feet west of McIntyre Road",
-   "from_zoning": "Brooksville C-2, Hernando County C-3, and Hernando County R-1C",
-   "to_zoning": "Brooksville PDP-I",
-   "from_flu": null,
-   "to_flu": null,
-   "filed_date": "2026-11-18",
-   "status": "Hearing Scheduled",
-   "status_raw": "Planning & Zoning Commission 2026-11-18 held; minutes not yet posted",
-   "decision_date": "2026-06-15",
-   "url": "https://destinyhosted.com/agenda_publish.cfm?id=27665&mt=ALL&get_month=11&get_year=2026&dsp=agm&seq=2522&rev=0&ag=341&ln=9585&nseq=&nrev=&pseq=2520&prev=0",
-   "docs_url": "https://destinyhosted.com/agenda_publish.cfm?id=27665&mt=ALL&get_month=11&get_year=2026&dsp=ag&seq=341",
-   "source": "Brooksville Destiny AgendaQuick (P&Z Commission + City Council agendas, memos and minutes)",
-   "parcel_ids": [
-    "149565",
-    "149645"
-   ],
-   "acres": 8.83,
-   "lat": 28.5442501,
-   "lon": -82.3869388,
-   "hearings": [
-    {
-     "body": "Planning & Zoning Commission",
-     "date": "2026-05-13",
-     "result": "Recommended Approval"
-    },
-    {
-     "body": "City Council (first reading)",
-     "date": "2026-06-01",
-     "result": "Approved on first reading"
-    },
-    {
-     "body": "City Council (second reading)",
-     "date": "2026-06-15",
-     "result": "Approved"
-    },
-    {
-     "body": "Planning & Zoning Commission",
-     "date": "2026-11-18",
-     "result": null
-    }
-   ],
-   "acres_source": "application",
-   "location_source": "parcels",
-   "adapter": "brooksville",
-   "first_seen": "2026-11-09",
-   "last_seen": "2026-12-08",
-   "status_changed": "2026-12-08",
-   "history": [
-    {
-     "date": "2026-11-09",
-     "status": "Approved",
-     "from": null
-    },
-    {
-     "date": "2026-12-08",
-     "status": "Hearing Scheduled",
-     "from": "Approved"
-    }
-   ],
-   "backfilled": true,
-   "id": "City of Brooksville|RZ 2026-01",
-   "slug": "city-of-brooksville-rz-2026-01",
-   "acres_unknown": false,
-   "next_hearing": null,
-   "last_hearing": {
-    "body": "Planning & Zoning Commission",
-    "date": "2026-11-18",
-    "result": null
-   },
-   "apns": [
-    "R27 222 19 3020 0000 0140",
-    "R27 222 19 3020 0000 0240"
-   ],
-   "apns_src": [
-    "149565",
-    "149645"
-   ],
-   "site_status": {
-    "status": "Improved",
-    "detail": "4 buildings, 19,972 sf, built 1934 to 1985. Main use: open storage.",
-    "parcels_found": 2,
-    "parcels_total": 2,
-    "roll_year": 2026,
-    "checked": "2026-12-08",
-    "ids": "149565|149645",
-    "method": "parcel id"
-   }
-  },
-  {
    "jurisdiction": "Marion County",
    "county": "Marion",
    "app_num": "261208ZP",
@@ -4970,7 +5024,7 @@
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02YN7&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "173646-0000",
     "173617-0000",
@@ -4984,7 +5038,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -5406,7 +5460,7 @@
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02YE7&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "117387-0000"
    ],
@@ -5418,7 +5472,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -5554,7 +5608,7 @@
    "status": "Approved",
    "status_raw": "Second reading / adoption on 2026-12-07 City Commission agenda (outcome inferred from agenda)",
    "decision_date": "2026-12-07",
-   "url": "https://sarasota.granicusideas.com/meetings/8152-regular-city-commission-meeting/agenda_items/6b05cbc9f2b670d96600a161-vii-dot-6-adoption-re-second-reading-of-proposed-ord",
+   "url": "https://sarasota.granicusideas.com/meetings/8152-regular-city-commission-meeting/agenda_items/6b1952d17d7965809d003509-vii-dot-6-adoption-re-second-reading-of-proposed-ord",
    "docs_url": null,
    "source": "City of Sarasota Granicus meeting pages (City Commission agendas)",
    "parcel_ids": [
@@ -5638,18 +5692,18 @@
    "app_type": "PUD",
    "project_name": null,
    "description": "A request to amend an existing (expired) Planned Unit Development to allow for an expansion of a skilled nursing facility, pursuant to Section 4300, Planned Unit Developments , as specified in the Citrus County Land Development Code.",
-   "applicant": "Architectural Concepts, Inc. for 124 W Norvell Bryant RE, LLC",
+   "applicant": ") Architectural Concepts, Inc. for 124 W. Norvell Bryant RE, LLC",
    "address": "124 W. Norvell Bryant Hwy., Hernando, FL",
    "from_zoning": null,
    "to_zoning": null,
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-11-16",
-   "status": "Filed",
-   "status_raw": "PDC 2026-11-19: heard; BCC hearing not yet scheduled",
+   "status": "Hearing Scheduled",
+   "status_raw": "next BOCC 2026-12-15",
    "decision_date": null,
-   "url": "https://citrusclerk.portal.civicclerk.com/event/8994/files",
-   "docs_url": "https://citrusclerk.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=11563,plainText=false)",
+   "url": "https://citrusclerk.portal.civicclerk.com/event/9039/files",
+   "docs_url": "https://citrusclerk.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=11612,plainText=false)",
    "source": "Citrus County CivicClerk (PDC + BCC agendas, BCC minutes)",
    "parcel_ids": [
     "3229805"
@@ -5661,6 +5715,11 @@
     {
      "body": "Planning and Development Commission",
      "date": "2026-11-19",
+     "result": "Recommended Approval"
+    },
+    {
+     "body": "BOCC",
+     "date": "2026-12-15",
      "result": null
     }
    ],
@@ -5669,7 +5728,7 @@
    "adapter": "citrus",
    "first_seen": "2026-11-16",
    "last_seen": "2026-12-08",
-   "status_changed": "2026-11-23",
+   "status_changed": "2026-12-08",
    "history": [
     {
      "date": "2026-11-16",
@@ -5680,17 +5739,25 @@
      "date": "2026-11-23",
      "status": "Filed",
      "from": "Hearing Scheduled"
+    },
+    {
+     "date": "2026-12-08",
+     "status": "Hearing Scheduled",
+     "from": "Filed"
     }
    ],
    "backfilled": false,
    "id": "Citrus County|PUD-2026-00013",
    "slug": "citrus-county-pud-2026-00013",
    "acres_unknown": false,
-   "next_hearing": null,
+   "next_hearing": {
+    "body": "BOCC",
+    "date": "2026-12-15"
+   },
    "last_hearing": {
     "body": "Planning and Development Commission",
     "date": "2026-11-19",
-    "result": null
+    "result": "Recommended Approval"
    },
    "apns": [
     "18E-18S-24-21110-00B0"
@@ -5958,12 +6025,12 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-11-13",
-   "status": "Filed",
-   "status_raw": "Awaiting Client Reply",
+   "status": "Hearing Scheduled",
+   "status_raw": "Open data: In Process; tentative hearing 2027-03-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02Y1V&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "194001-0000",
     "183653-0000",
@@ -5991,25 +6058,39 @@
    "acres": 98.0,
    "lat": 27.9471427,
    "lon": -82.466982,
-   "hearings": [],
+   "hearings": [
+    {
+     "body": "City Council",
+     "date": "2027-03-11",
+     "result": null
+    }
+   ],
    "acres_source": "application",
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-30",
-   "status_changed": null,
+   "last_seen": "2026-12-08",
+   "status_changed": "2026-12-08",
    "history": [
     {
      "date": "2026-11-16",
      "status": "Filed",
      "from": null
+    },
+    {
+     "date": "2026-12-08",
+     "status": "Hearing Scheduled",
+     "from": "Filed"
     }
    ],
    "backfilled": false,
    "id": "City of Tampa|REZ-27-0000015",
    "slug": "city-of-tampa-rez-27-0000015",
    "acres_unknown": false,
-   "next_hearing": null,
+   "next_hearing": {
+    "body": "City Council",
+    "date": "2027-03-11"
+   },
    "last_hearing": null,
    "apns": [
     "A-24-29-18-4ZU-000001-00003.0",
@@ -6086,11 +6167,11 @@
    "to_flu": null,
    "filed_date": "2026-11-13",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-03-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02XWO&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "139420-0000",
     "35923.0000"
@@ -6109,7 +6190,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-30",
    "history": [
     {
@@ -6535,11 +6616,11 @@
    "to_flu": null,
    "filed_date": "2026-11-11",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-03-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02XIN&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "188639-0000"
    ],
@@ -6557,7 +6638,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -7922,7 +8003,7 @@
    "status": "Filed",
    "status_raw": "Application",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000F978358B10C5E3D4B7631D65FFFCA117E26C618637DDD9352814D7611C8216C2BF87DEF53835F70EA37F8D8D01E0AF28FFE5AA63C112FE4D3C37BF3E62B2D2F3BBD7BD69B941594BB9C3EDB7DDFBFF54813189B352EAE36A6F0317B1FD2EAF96",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000007D3AD7447E018713AA673B4FD1181776CB907AA4A8358C604969B36808BF7C7E5DCCDAEEE51F3C9628E2C4F8F469135159BEB2C256B231CCBE256806A93D39D4E7838017B5245531ABEDDE92D133B633FCB85EE419D93CE473D8D6B21C94655F",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -7986,7 +8067,7 @@
    "status": "Filed",
    "status_raw": "Application",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000092D3DDAFB0E29DA94F04E58A0FA0575567A820E4B1DFBB270F6A034C6092D3FB7C3320AC00BA3330E1C6E024DC42A0EC4E15DE0F0DFBC4EBE818B0F7EAFC887DDD7723B90AE11E813E5229ACF8DB18F1521DA588638765A682A0B19E878069CC",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000028E27A3728BE7A87404560DFE0504ECB49CA7E757E47D3305783B6708B1978FD473A56D393703D69542C49033B3C3327E45B853CF89F6D9DAAC6E81B9543FD2E288A0590BEAD41B24E761913D26FCB6483428DFB7734977A66298A4412B204C1",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -9829,9 +9910,9 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-10-29",
-   "status": "Hearing Scheduled",
-   "status_raw": "City Council (final hearing) 2026-12-08 held; outcome not yet published",
-   "decision_date": null,
+   "status": "Approved",
+   "status_raw": "City Council (final hearing) 2026-12-08: APPROVED (Summary of Actions)",
+   "decision_date": "2026-12-08",
    "url": "https://clermontfl.portal.civicclerk.com/event/1719/files",
    "docs_url": "https://clermontfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5894,plainText=false)",
    "source": "Clermont CivicClerk (P&Z + City Council agendas, staff analyses, Summary of Actions)",
@@ -9855,7 +9936,7 @@
     {
      "body": "City Council (final hearing)",
      "date": "2026-12-08",
-     "result": null
+     "result": "Approved"
     }
    ],
    "acres_source": "application",
@@ -9879,16 +9960,18 @@
      "date": "2026-12-08",
      "status": "Hearing Scheduled",
      "from": "Filed"
+    },
+    {
+     "date": "2026-12-08",
+     "status": "Approved",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Clermont|Ordinance No. 2026-042",
    "slug": "city-of-clermont-ordinance-no-2026-042",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "City Council (final hearing)",
-    "date": "2026-12-08"
-   },
+   "next_hearing": null,
    "last_hearing": {
     "body": "City Council (first reading)",
     "date": "2026-11-10",
@@ -9926,9 +10009,9 @@
    "from_flu": "Lake County Planned Unit Development",
    "to_flu": "City of Clermont Commercial",
    "filed_date": "2026-10-29",
-   "status": "Hearing Scheduled",
-   "status_raw": "City Council (final hearing) 2026-12-08 held; outcome not yet published",
-   "decision_date": null,
+   "status": "Approved",
+   "status_raw": "City Council (final hearing) 2026-12-08: APPROVED (Summary of Actions)",
+   "decision_date": "2026-12-08",
    "url": "https://clermontfl.portal.civicclerk.com/event/1719/files",
    "docs_url": "https://clermontfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5894,plainText=false)",
    "source": "Clermont CivicClerk (P&Z + City Council agendas, staff analyses, Summary of Actions)",
@@ -9952,7 +10035,7 @@
     {
      "body": "City Council (final hearing)",
      "date": "2026-12-08",
-     "result": null
+     "result": "Approved"
     }
    ],
    "acres_source": "application",
@@ -9976,16 +10059,18 @@
      "date": "2026-12-08",
      "status": "Hearing Scheduled",
      "from": "Filed"
+    },
+    {
+     "date": "2026-12-08",
+     "status": "Approved",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Clermont|Ordinance No. 2026-041",
    "slug": "city-of-clermont-ordinance-no-2026-041",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "City Council (final hearing)",
-    "date": "2026-12-08"
-   },
+   "next_hearing": null,
    "last_hearing": {
     "body": "City Council",
     "date": "2026-11-10",
@@ -12864,11 +12949,11 @@
    "to_flu": null,
    "filed_date": "2026-10-20",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-03-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02QWD&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "116596-0000"
    ],
@@ -12886,7 +12971,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-02",
    "history": [
     {
@@ -15184,11 +15269,11 @@
    "to_flu": null,
    "filed_date": "2026-10-09",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-02-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02OOR&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "180784-0000"
    ],
@@ -15206,7 +15291,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -17079,7 +17164,7 @@
    "status": "Hearing Scheduled",
    "status_raw": "City Commission (second reading) 2026-11-23 held; minutes not yet posted",
    "decision_date": null,
-   "url": "https://winterhaven-fl.granicus.com/AgendaViewer.php?view_id=1&event_id=346",
+   "url": "https://winterhaven-fl.granicus.com/AgendaViewer.php?view_id=1&clip_id=649",
    "docs_url": "https://winterhaven-fl.granicus.com/services/legistar/download/pdf/4486289/Summary_-_Ordinance_O-26-24.pdf",
    "source": "Winter Haven Granicus (City Commission agendas, ordinance fact sheets, draft minutes)",
    "parcel_ids": [
@@ -17110,7 +17195,7 @@
    "adapter": "winter_haven",
    "parcel_ids_source": "site address",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-11-23",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -18167,11 +18252,11 @@
    "to_flu": null,
    "filed_date": "2026-09-30",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-02-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02KTW&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "183341-0174"
    ],
@@ -18189,7 +18274,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -20036,7 +20121,7 @@
    "status": "Hearing Scheduled",
    "status_raw": "PLDRC",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000003A762D7E61D081E7858D2EAFBF59057720EDB310967395FFF57FD50085478ACCE09FAB08AEE60FDA4EA99198D2BB8DD3868515F9BFA050B550724DEA49D99FF2C0E0E244CABFB3F75938C0AEF6645003B6C973C7D15D11D2F48F81D20CBDC3F6",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000D9EE3A42F9084805604A1603C6BBDC48DDAD32F023F4CF0D7CB901777A1248E76129D44F202B3388CC9BBAC70C81F6BB13623A74A3EC9945B0ACFA58EAA658633E9446D129191D2B488DB672B8F44C259600FEF6ADC3E6318DC2B6B57C2A9F1B",
    "docs_url": "https://vcservices.vcgov.org/PLDRCAgenda/agendas/20261119/Z-26-129.pdf",
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -20568,11 +20653,11 @@
    "to_flu": null,
    "filed_date": "2026-09-23",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-02-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02JLS&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "162471-0000"
    ],
@@ -20590,7 +20675,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -20641,11 +20726,11 @@
    "to_flu": null,
    "filed_date": "2026-09-23",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-02-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02JAI&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "124997-0000",
     "125476-0000",
@@ -20666,7 +20751,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -20723,11 +20808,11 @@
    "to_flu": null,
    "filed_date": "2026-09-23",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-01-14",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02J46&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "191420-0000",
     "191419-0000",
@@ -20747,7 +20832,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -20802,11 +20887,11 @@
    "to_flu": null,
    "filed_date": "2026-09-23",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-02-11",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=02J3M&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "177201-0000"
    ],
@@ -20824,7 +20909,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -22734,7 +22819,7 @@
    "status": "Filed",
    "status_raw": "Completeness Check",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000083C40C04B305EE06DA64272E4843F0DEE2920C998D3DA541F9D7811B68269878EF96F927EA14582D68A30DDBF793881E082319E1F415BB5F41A2FC261AAE4D824AEF4568AF5B65006E058AE21004F5A810AE9320121DA92FC0DF80D9094A00F3",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000540BFF6E60577EA71630ACE8AA7E9DD2EEA364251D74777722FFB54545B9B8463976F41E01AA610FB2BF8569C12DFDC060923659E3465DC911F81144E4E16C87F3B14A74EDA2FE8A41139788DC5CBAF7CF4B2BDBB578B30967C9B217D9B6A37B",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -22807,7 +22892,7 @@
    "status": "Filed",
    "status_raw": "Application",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000C2928C6B795CB9D854B3039CF5AB5372070AD90ECDEA35D148160A2DAE9C93C06E88D1DAC2BF923B801722E9E1A16F839F826E10F09A260C5A0E21F329A24FBF724D461D5ED26FCFA73A39B5F50F908E153B43159CA03A0811A6CF46A78C0C60",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000009A3F2666AF4AEB63A008529840B90E4C9242A7479ACB13003B0B94A940D50B106C085509BC1232AFDAEF969EDCBB732CAE14E18F38B7E5DEE821D7EB4B68B808E9542ACEFEF362005C75FD0CA59769EF97F1D70D448C9BE48BA14661A45A2E18",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -24533,7 +24618,7 @@
    "decision_date": null,
    "url": "https://aca-prod.accela.com/POLKCO/Cap/CapDetail.aspx?Module=LandDev&TabName=LandDev&capID1=REC26&capID2=00000&capID3=010LO&agencyCode=POLKCO&IsToShowInspection=",
    "docs_url": null,
-   "source": "Polk Accela",
+   "source": "Polk County Public Hearing Case Locations GIS; Accela unavailable",
    "parcel_ids": [
     "23-29-27-000000-012020"
    ],
@@ -24550,18 +24635,13 @@
      "body": "Planning Commission",
      "date": "2026-12-02",
      "result": null
-    },
-    {
-     "body": "BOCC",
-     "date": "2027-01-19",
-     "result": null
     }
    ],
    "acres_source": "application",
    "location_source": "parcels",
    "adapter": "accela_polk",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -24574,10 +24654,7 @@
    "id": "Polk County|LDPD-2026-15",
    "slug": "polk-county-ldpd-2026-15",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "BOCC",
-    "date": "2027-01-19"
-   },
+   "next_hearing": null,
    "last_hearing": {
     "body": "Planning Commission",
     "date": "2026-12-02",
@@ -28111,7 +28188,7 @@
    "status": "Filed",
    "status_raw": "PLDRC Review",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000018E8F62815088C0D20EB3C04452B0D3BCAFDF8EF4959D7E5048DE48E708D5EDF6730A1F3CBF48FDA7FCF2DF50FB91BD708A64E43E3F8107E207772549F6FBBBD4865251713CE5F3DE4B7166DBCFEE6327D40109BA8977028E9526372773DFDAA",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000007774ED8942D6F5FA20C10CEB49AF21863ACB9C967EFB1AA3D2AACB36BDF6A0D0EDE6A4B441FAE4D46020E8453CF6A2D1758BDCABCAF1946235876B468CCBE2B40F79248634BECFB05D3AF1A0A088AA74F8C2EE27F9DE982FB169BF90635CEC72",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -28260,11 +28337,11 @@
    "to_flu": null,
    "filed_date": "2026-08-24",
    "status": "Hearing Scheduled",
-   "status_raw": "Approved for Hearing",
+   "status_raw": "Public hearing layer; next BOCC 2027-01-19",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/POLKCO/Cap/CapDetail.aspx?Module=LandDev&TabName=LandDev&capID1=REC26&capID2=00000&capID3=00YV5&agencyCode=POLKCO&IsToShowInspection=",
    "docs_url": null,
-   "source": "Polk Accela",
+   "source": "Polk County Public Hearing Case Locations GIS; Accela unavailable",
    "parcel_ids": [
     "23-30-14-000000-011030"
    ],
@@ -28292,7 +28369,7 @@
    "location_source": "parcels",
    "adapter": "accela_polk",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -28676,11 +28753,11 @@
    "to_flu": null,
    "filed_date": "2026-08-21",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-01-14",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=026ZC&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "182924504000000000010A"
    ],
@@ -28698,7 +28775,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -28959,11 +29036,11 @@
    "to_flu": null,
    "filed_date": "2026-08-20",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-01-14",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=025D6&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "112652-0000"
    ],
@@ -28981,7 +29058,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -29034,7 +29111,7 @@
    "status": "Filed",
    "status_raw": "App Incomplete",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000008A1DD5E84272FAA2580B48AC876388692D3ED4F946FFAF05B9F337FC5CF59F40C6A0F0B57E29E2B357D422BDD316C3BA59DE04D5E2D90C22BEADE7F302BBA1618426E085287F471DE4AFF065CE603CDDE47664CA2A84CB4260372CEE4D5F006B",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000877B717C86E665DDAA03FD0A49D22C4622FBB2BC5C5F1C75E8357AAB1FDF70ED4CF01A337C9BE502CC6189CE71B951A28D4AB79D28258B5BD3698ACAE893F38113DCA21ED5233403165B46DBCD8B706070AF940B4802A39F3832503C9BE6AB89",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -32495,7 +32572,7 @@
    "decision_date": null,
    "url": "https://aca-prod.accela.com/POLKCO/Cap/CapDetail.aspx?Module=LandDev&TabName=LandDev&capID1=REC26&capID2=00000&capID3=00W9P&agencyCode=POLKCO&IsToShowInspection=",
    "docs_url": null,
-   "source": "Polk Accela",
+   "source": "Polk County Public Hearing Case Locations GIS; Accela unavailable",
    "parcel_ids": [
     "23-29-24-141870-002581"
    ],
@@ -32518,7 +32595,7 @@
    "location_source": "parcels",
    "adapter": "accela_polk",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-05",
    "history": [
     {
@@ -35074,7 +35151,7 @@
    "status": "Filed",
    "status_raw": "PLDRC Review",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000A4DDEC67054410C45A40C9AE6A476C11F286094706706C5743AFD6CCDF50A00E0456E99FB4E61A295BEE0C817DF6C26708752559CF5637766992B9D73061F37753017235D5B0D1BD20F6632EF18C23DCCFF7AF679F20578FEAA82454DF4382D1",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000502B0E4AA5C30DFC2E20194A26481C23358C10DB12549E919A65ABDA3CBBF5743AE5E19BA23EC699E284A066B3D95C608763C8D4412A51D84F4AAB40C3E7BCA0FA2C3A585C986E4D6F82B5E870F623FEF37D7463F95D1F5EB969D5B008499849",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -35138,7 +35215,7 @@
    "status": "Filed",
    "status_raw": "Pending",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000002464D4527776CB860F4682D07C0CB6D0583ADFF56354ED0CA6F7ADE5F683CD4351BDAC3B44DD7D3ACD0BD7AF6AFB9A63E522A94F7D864750E5222646FD1931E562DB6AC3296BC28A2253A78725E23EDF54DB19AFF0C3662483AA15EB9CC12286",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000003CD0321ABF8BDC81F26451EFE8BB3AAFEB215A80774F55EB5C9D42F66E76B342FD4D74F8CB5EFDF5D06CB005BE0A046E67B34B6AFD29C8F00B602C09464A6A4DD26B2AF6B2B4EB1A37C86BEE75C8D341AE500E0C62F9EE93DDA6D231471F6A82",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -36394,11 +36471,11 @@
    "to_flu": null,
    "filed_date": "2026-07-30",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-01-14",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=01ZE9&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "156781-0000",
     "192905ZZZ000005758600A",
@@ -36418,7 +36495,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -37426,11 +37503,11 @@
    "to_flu": null,
    "filed_date": "2026-07-29",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2026-12-10",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=01YWQ&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "192384-0000"
    ],
@@ -37448,7 +37525,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -39370,11 +39447,11 @@
    "to_flu": null,
    "filed_date": "2026-07-22",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2026-12-10",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=01YUB&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "140483-0000"
    ],
@@ -39392,7 +39469,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -40629,11 +40706,11 @@
    "to_flu": null,
    "filed_date": "2026-07-16",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2027-01-14",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=01XQ8&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "32901.0908"
    ],
@@ -40651,7 +40728,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -43318,11 +43395,11 @@
    "to_flu": null,
    "filed_date": "2026-07-08",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2026-12-10",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=01VV7&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "111838-0000"
    ],
@@ -43340,7 +43417,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -43725,7 +43802,7 @@
    "to_flu": "Commercial (C)",
    "filed_date": "2026-07-07",
    "status": "Hearing Scheduled",
-   "status_raw": "BCC 2026-12-01: result not yet posted | FastTrack status: BCC",
+   "status_raw": "BCC 2026-12-01: result not yet posted | FastTrack status: Approved",
    "decision_date": null,
    "url": "https://fasttrack.ocfl.net/onlineservices/folderinformation.aspx?referencefile=SS-26-08-064",
    "docs_url": "https://occompt.legistar.com/LegislationDetail.aspx?ID=8304228&GUID=D24C99A8-9C99-4388-9349-BF299CBD0A19&G=671217FC-A8C9-41BD-BA90-3804D546A607",
@@ -43804,7 +43881,7 @@
    "to_flu": null,
    "filed_date": "2026-07-07",
    "status": "Hearing Scheduled",
-   "status_raw": "BCC 2026-12-01: result not yet posted | FastTrack status: BCC",
+   "status_raw": "BCC 2026-12-01: result not yet posted | FastTrack status: Approved",
    "decision_date": null,
    "url": "https://fasttrack.ocfl.net/onlineservices/folderinformation.aspx?referencefile=RZ-26-08-064",
    "docs_url": "https://occompt.legistar.com/LegislationDetail.aspx?ID=8304228&GUID=D24C99A8-9C99-4388-9349-BF299CBD0A19&G=671217FC-A8C9-41BD-BA90-3804D546A607",
@@ -43819,7 +43896,7 @@
     {
      "body": "Planning and Zoning Commission",
      "date": "2026-10-15",
-     "result": null
+     "result": "Recommended Approval"
     },
     {
      "body": "BCC",
@@ -44317,7 +44394,7 @@
    "status": "Filed",
    "status_raw": "PLDRC Review",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000008FAC81E100779672365D98FB5187D902F13F7C0546D6505E6837148FAAF052F783C1DB5B986C8F07EC397FC608FC0EAD74EDCF317B732026724FA05899B7D9DAEAEF4B46381768643738DB92D442A3F10C5F1D9F82BECB0B90490601DC1EED49",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000005FBFD3F049A21235483D77AFE1775D799849DCF95B60BCC643A5BE5F7149FE70C713FE69650DF9B5B528DEB644E21A813963731A5D8CB59E8251BCB1906FE420BE50019DFA668A2A4441F1FA62B7CD3A8113D55F273D13BD6D7194949254D35D",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -44749,11 +44826,11 @@
    "to_flu": "BPC-2",
    "filed_date": "2026-07-01",
    "status": "Hearing Scheduled",
-   "status_raw": "Approved for Hearing",
+   "status_raw": "Public hearing layer; next BOCC 2026-12-15",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/POLKCO/Cap/CapDetail.aspx?Module=LandDev&TabName=LandDev&capID1=REC26&capID2=00000&capID3=00QA6&agencyCode=POLKCO&IsToShowInspection=",
    "docs_url": null,
-   "source": "Polk Accela",
+   "source": "Polk County Public Hearing Case Locations GIS; Accela unavailable",
    "parcel_ids": [
     "24-28-14-000000-041040"
    ],
@@ -44781,7 +44858,7 @@
    "location_source": "parcels",
    "adapter": "accela_polk",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -49810,7 +49887,7 @@
    "status": "Hearing Scheduled",
    "status_raw": "County Council",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000006BBFA0EEB980C60195C782748B0BBA19B42F681B0D772355A691784508D1BAFFDD2216AC1AD272E7EA2E804C7FB3B270E64EDBEC13C000738007661661854DFFE05ABCF27DBF72FEAFD010242876BF4B57C9F5CB57D036FB763D65DC9153D972",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000091650F9BE103564FE2086669C9BA7E4F0C2CA6945870E4B36EEAC19DA3B837787E76C2578E16A8D6CDE1F3EE408A076EA48D72A70A177C177C50C460B15B186CC2550C121A750C17A106720E31491993A9E30FCF8704865EA60DA83F86FB9DED",
    "docs_url": "https://vcservices.vcgov.org/PLDRCAgenda/agendas/20261015/7.%20PUD-26-111.pdf",
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -52815,11 +52892,11 @@
    "to_flu": null,
    "filed_date": "2026-06-09",
    "status": "Hearing Scheduled",
-   "status_raw": "In Process",
+   "status_raw": "Open data: In Process; tentative hearing 2026-12-10",
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00TN3&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "99939.0000",
     "099938-0000",
@@ -52840,7 +52917,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -56295,7 +56372,7 @@
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00SE4&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "171123-0000"
    ],
@@ -56313,7 +56390,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -57672,7 +57749,7 @@
    "decision_date": null,
    "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00SDN&agencyCode=TAMPA&IsToShowInspection=",
    "docs_url": null,
-   "source": "City of Tampa Accela",
+   "source": "City of Tampa open data (Development Coordination Locations); Accela unavailable",
    "parcel_ids": [
     "115603-0000"
    ],
@@ -57690,7 +57767,7 @@
    "location_source": "parcels",
    "adapter": "accela_tampa",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -59914,6 +59991,108 @@
     "roll_year": 2026,
     "checked": "2026-11-09",
     "ids": "23835-000-00",
+    "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "City of Brooksville",
+   "county": "Hernando",
+   "app_num": "RZ 2026-01",
+   "category": "PD",
+   "app_type": "Rezoning to Planned Development",
+   "project_name": "Freedom Capital Alliance, LLC",
+   "description": "**Quasi-Judicial, Ex-parte procedures apply **Ordinance Number 1031-RZ 2026-01 - Coastal Engineering, LLC on the behalf of Coastal Waste and Recycling Inc., requesting rezoning from Brooksville C-2, Hernando County C-3, and Hernando County R-1C to Brooksville PDP-I (Ordinance No. 1016)",
+   "applicant": "Mike Ung on behalf of Freedom Capital Alliance, LLC",
+   "address": "the north side of Mondon Hill Road approximately 290 feet west of McIntyre Road",
+   "from_zoning": "Brooksville C-2, Hernando County C-3, and Hernando County R-1C",
+   "to_zoning": "Brooksville PDP-I",
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-05-13",
+   "status": "Approved",
+   "status_raw": "City Council (second reading) 2026-06-15: approved (minutes)",
+   "decision_date": "2026-06-15",
+   "url": "https://destinyhosted.com/agenda_publish.cfm?id=27665&mt=ALL&get_month=11&get_year=2026&dsp=agm&seq=2522&rev=0&ag=341&ln=9585&nseq=&nrev=&pseq=2520&prev=0",
+   "docs_url": "https://destinyhosted.com/agenda_publish.cfm?id=27665&mt=ALL&get_month=11&get_year=2026&dsp=ag&seq=341",
+   "source": "Brooksville Destiny AgendaQuick (P&Z Commission + City Council agendas, memos and minutes)",
+   "parcel_ids": [
+    "149565",
+    "149645"
+   ],
+   "acres": 8.83,
+   "lat": 28.5442501,
+   "lon": -82.3869388,
+   "hearings": [
+    {
+     "body": "Planning & Zoning Commission",
+     "date": "2026-05-13",
+     "result": "Recommended Approval"
+    },
+    {
+     "body": "City Council (first reading)",
+     "date": "2026-06-01",
+     "result": "Approved on first reading"
+    },
+    {
+     "body": "City Council (second reading)",
+     "date": "2026-06-15",
+     "result": "Approved"
+    },
+    {
+     "body": "Planning & Zoning Commission",
+     "date": "2026-11-18",
+     "result": null
+    }
+   ],
+   "acres_source": "application",
+   "location_source": "parcels",
+   "adapter": "brooksville",
+   "first_seen": "2026-11-09",
+   "last_seen": "2026-12-08",
+   "status_changed": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-11-09",
+     "status": "Approved",
+     "from": null
+    },
+    {
+     "date": "2026-12-08",
+     "status": "Hearing Scheduled",
+     "from": "Approved"
+    },
+    {
+     "date": "2026-12-08",
+     "status": "Approved",
+     "from": "Hearing Scheduled"
+    }
+   ],
+   "backfilled": true,
+   "id": "City of Brooksville|RZ 2026-01",
+   "slug": "city-of-brooksville-rz-2026-01",
+   "acres_unknown": false,
+   "next_hearing": null,
+   "last_hearing": {
+    "body": "Planning & Zoning Commission",
+    "date": "2026-11-18",
+    "result": null
+   },
+   "apns": [
+    "R27 222 19 3020 0000 0140",
+    "R27 222 19 3020 0000 0240"
+   ],
+   "apns_src": [
+    "149565",
+    "149645"
+   ],
+   "site_status": {
+    "status": "Improved",
+    "detail": "4 buildings, 19,972 sf, built 1934 to 1985. Main use: open storage.",
+    "parcels_found": 2,
+    "parcels_total": 2,
+    "roll_year": 2026,
+    "checked": "2026-12-08",
+    "ids": "149565|149645",
     "method": "parcel id"
    }
   },
