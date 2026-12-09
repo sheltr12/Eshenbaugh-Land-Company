@@ -1,9 +1,9 @@
 {
  "meta": {
   "title": "ELC Rezoning Tracker",
-  "generated": "2026-12-09T15:43:15+00:00",
+  "generated": "2026-12-09T18:36:06+00:00",
   "run_date": "2026-12-08",
-  "record_count": 813,
+  "record_count": 816,
   "min_acres": 0.5,
   "categories": [
    "Rezoning",
@@ -20,7 +20,7 @@
   ],
   "counts": {
    "jurisdiction": {
-    "Hillsborough County": 101,
+    "Hillsborough County": 104,
     "Orange County": 53,
     "Pasco County": 53,
     "Osceola County": 49,
@@ -89,7 +89,7 @@
     "City of West Melbourne": 1
    },
    "county": {
-    "Hillsborough": 143,
+    "Hillsborough": 146,
     "Orange": 77,
     "Lake": 74,
     "Osceola": 69,
@@ -108,24 +108,24 @@
     "Citrus": 10
    },
    "category": {
-    "Rezoning": 294,
+    "Rezoning": 297,
     "PD": 292,
     "Comp Plan Amendment": 227
    },
    "status": {
     "Approved": 247,
     "Filed": 246,
-    "Hearing Scheduled": 220,
-    "Withdrawn": 43,
+    "Hearing Scheduled": 222,
+    "Withdrawn": 44,
     "Continued": 38,
     "Denied": 19
    }
   },
-  "new_this_run": 2,
-  "new_this_run_recent": 2,
-  "status_changes_this_run": 5,
-  "fetched_this_run": 257,
-  "dropped_small_this_run": 7,
+  "new_this_run": 3,
+  "new_this_run_recent": 3,
+  "status_changes_this_run": 1,
+  "fetched_this_run": 78,
+  "dropped_small_this_run": 0,
   "adapter_health": [
    {
     "adapter": "accela_charlotte",
@@ -516,10 +516,10 @@
     "jurisdictions": [
      "Hillsborough County"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "RuntimeError: GET failed https://maps.hillsboroughcounty.org/arcgis/rest/services/DSD_Zoning_Hearings/Zoning_Hearings/FeatureServer/0/query: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "seconds": 46.0,
+    "status": "ok",
+    "count": 78,
+    "error": null,
+    "seconds": 4.1,
     "since": "2026-11-17",
     "refresh_count": 76
    },
@@ -1041,7 +1041,6 @@
    "brevard",
    "clearwater",
    "deland",
-   "hillsborough",
    "marion",
    "north_port",
    "ocala",
@@ -1051,17 +1050,15 @@
   ],
   "enrichment": {
    "status": "ok",
-   "lookups": 7,
-   "completed": 7,
-   "located": 4,
-   "seconds": 126.1
+   "lookups": 0,
+   "located": 0
   },
   "apns": {
    "status": "ok",
-   "records": 10,
-   "converted": 68,
+   "records": 11,
+   "converted": 71,
    "unresolved": 8,
-   "seconds": 172.9
+   "seconds": 63.3
   },
   "covered_jurisdictions": [
    "Alachua County",
@@ -1218,12 +1215,12 @@
    "winter_springs",
    "zephyrhills"
   ],
-  "located_count": 740,
+  "located_count": 743,
   "db_source": "loaded",
   "previous_run_date": "2026-12-08",
   "site_status": {
    "checked": 3,
-   "unknown": 1,
+   "unknown": 0,
    "run_date": "2026-12-08",
    "source": "Florida statewide cadastral (county property appraiser tax roll)"
   }
@@ -1985,6 +1982,79 @@
    }
   },
   {
+   "jurisdiction": "Hillsborough County",
+   "county": "Hillsborough",
+   "app_num": "27-0247",
+   "category": "Rezoning",
+   "app_type": "RZ-STD",
+   "project_name": null,
+   "description": "Standard rezoning, 2.17 ac",
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-04",
+   "status": "Hearing Scheduled",
+   "status_raw": "next hearing Zoning Hearing Master 2027-01-26",
+   "decision_date": null,
+   "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.590610%2C28.122495%2C4326,scale:4000",
+   "docs_url": null,
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
+   "parcel_ids": [
+    "001795-0000"
+   ],
+   "acres": 2.17,
+   "lat": 28.122495,
+   "lon": -82.59061,
+   "hearings": [
+    {
+     "body": "Zoning Hearing Master",
+     "date": "2027-01-26",
+     "result": null
+    }
+   ],
+   "acres_source": "application",
+   "location_source": "source",
+   "adapter": "hillsborough",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "Hearing Scheduled",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Hillsborough County|27-0247",
+   "slug": "hillsborough-county-27-0247",
+   "acres_unknown": false,
+   "next_hearing": {
+    "body": "Zoning Hearing Master",
+    "date": "2027-01-26"
+   },
+   "last_hearing": null,
+   "apns": [
+    "U-22-27-17-ZZZ-000000-14650.0"
+   ],
+   "apns_src": [
+    "001795-0000"
+   ],
+   "site_status": {
+    "status": "Improved",
+    "detail": "1 building, 3,466 sf, built 1971. Use: single family home.",
+    "parcels_found": 1,
+    "parcels_total": 1,
+    "roll_year": 2026,
+    "checked": "2026-12-08",
+    "ids": "001795-0000",
+    "method": "parcel id"
+   }
+  },
+  {
    "jurisdiction": "City of Tampa",
    "county": "Hillsborough",
    "app_num": "REZ-27-0000022",
@@ -2185,6 +2255,168 @@
     "checked": "2026-12-08",
     "ids": "",
     "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Hillsborough County",
+   "county": "Hillsborough",
+   "app_num": "27-0255",
+   "category": "Rezoning",
+   "app_type": "RZ-STD",
+   "project_name": null,
+   "description": "Standard rezoning, 6.43 ac",
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-03",
+   "status": "Hearing Scheduled",
+   "status_raw": "next hearing Zoning Hearing Master 2027-01-26",
+   "decision_date": null,
+   "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.385355%2C27.895948%2C4326,scale:4000",
+   "docs_url": null,
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
+   "parcel_ids": [
+    "048938-0000"
+   ],
+   "acres": 6.43,
+   "lat": 27.895948,
+   "lon": -82.385355,
+   "hearings": [
+    {
+     "body": "Zoning Hearing Master",
+     "date": "2027-01-26",
+     "result": null
+    },
+    {
+     "body": "BOCC",
+     "date": "2027-03-09",
+     "result": null
+    }
+   ],
+   "acres_source": "application",
+   "location_source": "source",
+   "adapter": "hillsborough",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "Hearing Scheduled",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Hillsborough County|27-0255",
+   "slug": "hillsborough-county-27-0255",
+   "acres_unknown": false,
+   "next_hearing": {
+    "body": "Zoning Hearing Master",
+    "date": "2027-01-26"
+   },
+   "last_hearing": null,
+   "apns": [
+    "U-02-30-19-663-000001-67190.3"
+   ],
+   "apns_src": [
+    "048938-0000"
+   ],
+   "site_status": {
+    "status": "Vacant",
+    "detail": "No buildings on the tax roll; some site improvements such as paving, fencing or wells ($52,266). Use: open storage.",
+    "parcels_found": 1,
+    "parcels_total": 1,
+    "roll_year": 2026,
+    "checked": "2026-12-08",
+    "ids": "048938-0000",
+    "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "Hillsborough County",
+   "county": "Hillsborough",
+   "app_num": "27-0233",
+   "category": "Rezoning",
+   "app_type": "RZ-STD",
+   "project_name": null,
+   "description": "Standard rezoning, 10.2 ac",
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-03",
+   "status": "Hearing Scheduled",
+   "status_raw": "next hearing Zoning Hearing Master 2027-01-26",
+   "decision_date": null,
+   "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.304288%2C27.838016%2C4326,scale:4000",
+   "docs_url": null,
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
+   "parcel_ids": [
+    "076872-0500",
+    "076872-0550",
+    "076872-0700"
+   ],
+   "acres": 10.2,
+   "lat": 27.838016,
+   "lon": -82.304288,
+   "hearings": [
+    {
+     "body": "Zoning Hearing Master",
+     "date": "2027-01-26",
+     "result": null
+    },
+    {
+     "body": "BOCC",
+     "date": "2027-03-09",
+     "result": null
+    }
+   ],
+   "acres_source": "application",
+   "location_source": "source",
+   "adapter": "hillsborough",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "Hearing Scheduled",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Hillsborough County|27-0233",
+   "slug": "hillsborough-county-27-0233",
+   "acres_unknown": false,
+   "next_hearing": {
+    "body": "Zoning Hearing Master",
+    "date": "2027-01-26"
+   },
+   "last_hearing": null,
+   "apns": [
+    "U-28-30-20-ZZZ-000003-05540.0",
+    "U-28-30-20-ZZZ-000003-05550.0",
+    "U-28-30-20-ZZZ-000003-05570.0"
+   ],
+   "apns_src": [
+    "076872-0500",
+    "076872-0550",
+    "076872-0700"
+   ],
+   "site_status": {
+    "status": "Improved",
+    "detail": "7 buildings, 8,713 sf, built 1979 to 1987. Main use: mobile home.",
+    "parcels_found": 3,
+    "parcels_total": 3,
+    "roll_year": 2026,
+    "checked": "2026-12-08",
+    "ids": "076872-0500|076872-0550|076872-0700",
+    "method": "parcel id"
    }
   },
   {
@@ -3031,7 +3263,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.345217%2C27.795756%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077557-0000",
     "077558-0000",
@@ -3056,7 +3288,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -3666,7 +3898,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.349388%2C28.040611%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "061249-0000"
    ],
@@ -3689,7 +3921,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -3744,7 +3976,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.350135%2C28.027030%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "061440-0100"
    ],
@@ -3767,7 +3999,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -3822,7 +4054,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.328062%2C27.842057%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077064-0000"
    ],
@@ -3845,7 +4077,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -3900,7 +4132,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.446662%2C28.128444%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "033846-0000",
     "033849-0000"
@@ -3924,7 +4156,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -3981,7 +4213,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.475958%2C28.114482%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "015297-6346",
     "015297-6350"
@@ -4005,7 +4237,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -4062,7 +4294,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.304241%2C27.998994%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "063016-0200",
     "063016-0600"
@@ -4086,7 +4318,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -4143,7 +4375,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.276568%2C27.726736%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077998-0000",
     "078007-0000"
@@ -4167,7 +4399,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -6762,7 +6994,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.239005%2C27.938776%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "085566-0000",
     "085573-0000",
@@ -6787,7 +7019,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -11934,7 +12166,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.387317%2C27.968743%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "041964-0000",
     "159511-0000",
@@ -11959,7 +12191,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12014,11 +12246,11 @@
    "to_flu": null,
    "filed_date": "2026-10-21",
    "status": "Hearing Scheduled",
-   "status_raw": "next hearing Zoning Hearing Master 2026-12-14",
+   "status_raw": "next hearing Zoning Hearing Master 2027-01-26",
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.335978%2C27.995743%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "065211-0000"
    ],
@@ -12028,12 +12260,12 @@
    "hearings": [
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
+     "date": "2027-01-26",
      "result": null
     },
     {
      "body": "BOCC",
-     "date": "2027-02-09",
+     "date": "2027-03-09",
      "result": null
     }
    ],
@@ -12041,7 +12273,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12056,7 +12288,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-01-26"
    },
    "last_hearing": null,
    "apns": [
@@ -12096,7 +12328,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.395118%2C27.890619%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "049005-0000"
    ],
@@ -12119,7 +12351,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12391,7 +12623,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.271281%2C27.910638%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "072584-0000",
     "072588-0000",
@@ -12417,7 +12649,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12478,7 +12710,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.421112%2C28.079880%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "034902-0000"
    ],
@@ -12496,7 +12728,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12551,7 +12783,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.141199%2C28.049254%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "090015-0000"
    ],
@@ -12574,7 +12806,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12624,12 +12856,12 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-10-20",
-   "status": "Hearing Scheduled",
-   "status_raw": "next hearing Zoning Hearing Master 2026-12-14",
+   "status": "Withdrawn",
+   "status_raw": "Inactive in GIS hearing layer (no Legistar outcome)",
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.331223%2C27.848063%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077140-0000"
    ],
@@ -12652,23 +12884,25 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "status_changed": null,
+   "last_seen": "2026-12-08",
+   "status_changed": "2026-12-08",
    "history": [
     {
      "date": "2026-10-26",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-08",
+     "status": "Withdrawn",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "Hillsborough County|27-0065",
    "slug": "hillsborough-county-27-0065",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": null,
    "apns": [
     "U-29-30-20-2TR-000001-00001.0"
@@ -12707,7 +12941,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.366900%2C27.836604%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "050676-0000",
     "050679-0000",
@@ -12733,7 +12967,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12794,7 +13028,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.503161%2C28.085728%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "016355-0200"
    ],
@@ -12817,7 +13051,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -12872,7 +13106,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.336517%2C27.980291%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "065507-2672",
     "065507-2675"
@@ -12896,7 +13130,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -13550,7 +13784,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.342090%2C28.053256%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "061098-0000",
     "061099-0000"
@@ -13574,7 +13808,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -13631,7 +13865,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.358841%2C28.045897%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "037558-0000",
     "037566-0000",
@@ -13656,7 +13890,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -13715,7 +13949,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.324871%2C27.925233%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "071936-0030"
    ],
@@ -13738,7 +13972,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -13941,7 +14175,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.248722%2C27.896278%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "087308-0000"
    ],
@@ -13964,7 +14198,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-09",
    "history": [
     {
@@ -14021,7 +14255,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.332731%2C27.714576%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "078895-0025"
    ],
@@ -14044,7 +14278,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -14471,7 +14705,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.557758%2C27.982025%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "009360-0000",
     "009361-0000",
@@ -14497,7 +14731,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -14558,7 +14792,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.516801%2C28.021422%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "027243-0000"
    ],
@@ -14581,7 +14815,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -15616,7 +15850,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.353848%2C28.003162%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "040537-0000",
     "040539-0000"
@@ -15640,7 +15874,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -17530,7 +17764,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.326204%2C27.848858%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077058-0275"
    ],
@@ -17553,7 +17787,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -20346,11 +20580,11 @@
    "to_flu": null,
    "filed_date": "2026-09-23",
    "status": "Withdrawn",
-   "status_raw": "Withdrawn",
+   "status_raw": "Inactive in GIS hearing layer (no Legistar outcome)",
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316202&GUID=96BD3964-57A1-4189-8087-6D27CEAD6135&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/090bb95e-b216-4043-9c15-cf06b227ef08.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077434-0700"
    ],
@@ -20368,7 +20602,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -20425,11 +20659,11 @@
    "to_flu": null,
    "filed_date": "2026-09-23",
    "status": "Hearing Scheduled",
-   "status_raw": "Legistar: Held; next hearing BOCC 2027-01-12",
+   "status_raw": "next hearing BOCC 2027-01-12",
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316201&GUID=E709B22B-FF94-4815-8FFB-39050EA7B9EE&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/eb75cb6d-63ad-4650-bf2b-44fe948df0e9.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "063523-0000"
    ],
@@ -20452,7 +20686,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -20507,11 +20741,11 @@
    "to_flu": null,
    "filed_date": "2026-09-23",
    "status": "Withdrawn",
-   "status_raw": "Withdrawn",
+   "status_raw": "Inactive in GIS hearing layer (no Legistar outcome)",
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316200&GUID=2CC91BD2-DE23-4279-B07A-E26EF537999D&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/b00fbe84-f450-42eb-857d-fd561e61fc98.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "033846-0000",
     "033849-0000"
@@ -20530,7 +20764,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -23128,7 +23362,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.259407%2C28.092568%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "059694-0000"
    ],
@@ -23151,7 +23385,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -23206,7 +23440,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.251657%2C28.013718%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "082924-0000"
    ],
@@ -23224,7 +23458,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -23352,7 +23586,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.385933%2C27.936365%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "046507-5042",
     "046507-5044",
@@ -23377,7 +23611,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -23436,7 +23670,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.347374%2C27.675135%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "079715-4020",
     "079637-0100",
@@ -23461,7 +23695,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -23520,7 +23754,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316199&GUID=49B418E0-EFFF-4D7E-9480-37D180C09FE4&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/0abee6a0-4da7-4551-b18c-4472cd629498.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "014273-0000"
    ],
@@ -23543,7 +23777,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -24941,7 +25175,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.316694%2C27.982402%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "064822-0000",
     "064830-0300"
@@ -24965,7 +25199,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -25018,11 +25252,11 @@
    "to_flu": null,
    "filed_date": "2026-09-03",
    "status": "Hearing Scheduled",
-   "status_raw": "next hearing Zoning Hearing Master 2026-12-14",
+   "status_raw": "next hearing Zoning Hearing Master 2027-01-26",
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.336428%2C27.989214%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "065281-0000"
    ],
@@ -25032,12 +25266,12 @@
    "hearings": [
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
+     "date": "2027-01-26",
      "result": null
     },
     {
      "body": "BOCC",
-     "date": "2027-02-09",
+     "date": "2027-03-09",
      "result": null
     }
    ],
@@ -25045,7 +25279,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -25060,7 +25294,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-01-26"
    },
    "last_hearing": null,
    "apns": [
@@ -25607,7 +25841,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.057266%2C27.966835%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "092044-0550"
    ],
@@ -25625,7 +25859,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -25680,7 +25914,7 @@
    "decision_date": null,
    "url": "https://experience.arcgis.com/experience/870491f64f9744dca53c9f54ed4b7407/#widget_29=center:-82.347742%2C27.786972%2C4326,scale:4000",
    "docs_url": null,
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077730-0000"
    ],
@@ -25703,7 +25937,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -27190,7 +27424,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286537&GUID=D4264F71-3AB3-46C7-BC51-650AC7805983&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/45ec74d9-68f6-43fd-b1a5-424199864afb.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "075080-0000"
    ],
@@ -27213,7 +27447,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -27272,7 +27506,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286536&GUID=07CEA1AD-77D0-4BB6-8033-ACB8E414F10F&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/d9957705-e3a1-4b05-95d5-b66494323dec.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "059834-0010"
    ],
@@ -27295,7 +27529,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-10-26",
    "history": [
     {
@@ -27359,7 +27593,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286535&GUID=F3B26C28-C9DE-46CD-9254-17E8AF7A1A4D&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/91042759-8797-4312-a2e4-517a0a4c4304.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "079670-7842"
    ],
@@ -27382,7 +27616,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -27441,7 +27675,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286534&GUID=62211DA0-1B8F-4544-AE61-EC8960413E53&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/2b6521e1-4c52-477d-b7af-351180d0d203.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "036032-0000",
     "036033-0000"
@@ -27470,7 +27704,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-10-26",
    "history": [
     {
@@ -31561,7 +31795,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316198&GUID=F8E4D342-59D3-4F2A-9F46-6EC28BD35846&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/ce9654c5-bce6-420b-a8ea-985fa7013b74.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "063010-5000",
     "063013-0000",
@@ -31578,7 +31812,7 @@
     },
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
+     "date": "2027-01-26",
      "result": null
     }
    ],
@@ -31586,7 +31820,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -31606,7 +31840,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-01-26"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
@@ -31650,11 +31884,11 @@
    "to_flu": null,
    "filed_date": "2026-08-11",
    "status": "Hearing Scheduled",
-   "status_raw": "Legistar: Held; next hearing BOCC 2027-01-12",
+   "status_raw": "next hearing BOCC 2027-01-12",
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316196&GUID=60874FDC-F830-4F76-A3DC-B2568A83ACD3&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/54dcd754-e5bd-4ea4-bb98-61b98b1effe4.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "017070-0100"
    ],
@@ -31677,7 +31911,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -31796,11 +32030,11 @@
    "to_flu": null,
    "filed_date": "2026-08-10",
    "status": "Hearing Scheduled",
-   "status_raw": "Legistar: Held; next hearing BOCC 2027-01-14",
+   "status_raw": "next hearing BOCC 2027-01-14",
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316197&GUID=785B9B50-4D7B-4ADB-A366-981E1EF5B829&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/7a7c995c-d23a-4970-9333-ebf3e949782a.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "032727-0000"
    ],
@@ -31823,7 +32057,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -31882,7 +32116,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316195&GUID=55E9CFFD-91F7-4E39-BB95-6D56EDC41498&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/71f7336c-83e2-440a-917a-c208759955f7.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "070463-0000"
    ],
@@ -31897,12 +32131,12 @@
     },
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
+     "date": "2027-02-22",
      "result": null
     },
     {
      "body": "BOCC",
-     "date": "2027-02-09",
+     "date": "2027-04-13",
      "result": null
     }
    ],
@@ -31910,7 +32144,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -31930,7 +32164,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-02-22"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
@@ -31970,11 +32204,11 @@
    "to_flu": null,
    "filed_date": "2026-08-10",
    "status": "Hearing Scheduled",
-   "status_raw": "Legistar: Held; next hearing BOCC 2027-01-12",
+   "status_raw": "next hearing BOCC 2027-01-12",
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316194&GUID=D8CE8C5F-85FD-4566-8DA4-CBCADFB55187&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/2565be0d-e5d9-4e5a-8eb5-d6f8026c7007.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "082914-0000"
    ],
@@ -31997,7 +32231,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -33167,7 +33401,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223488&GUID=5CCC9196-214E-48B8-8AEA-CB7797020AB9&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/8874a581-4e23-49df-a993-0669f88944c6.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "088736-0800",
     "088736-0850"
@@ -33191,7 +33425,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -33252,7 +33486,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286533&GUID=61E4AE95-7C03-4087-B8EB-E9D651A9C478&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/3ae9991c-32a1-4595-b842-376e18f3dae7.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "086002-0000"
    ],
@@ -33275,7 +33509,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -33341,7 +33575,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8316193&GUID=F3E2F1F4-6C70-42BB-B784-1D6100B63D10&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/5704e287-b535-4399-af42-f8b9b161a748.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "038202-0000"
    ],
@@ -33361,7 +33595,7 @@
     },
     {
      "body": "BOCC",
-     "date": "2027-02-09",
+     "date": "2027-01-12",
      "result": null
     }
    ],
@@ -33369,7 +33603,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -35361,11 +35595,11 @@
    "to_flu": null,
    "filed_date": "2026-08-03",
    "status": "Hearing Scheduled",
-   "status_raw": "Legistar: Held; next hearing BOCC 2027-01-12",
+   "status_raw": "next hearing BOCC 2027-02-09",
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223485&GUID=D488EC27-098E-427E-B495-A1860180C2A7&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/44452eab-b4e8-45eb-9d51-759c02305a7a.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "016151-0000"
    ],
@@ -35380,7 +35614,7 @@
     },
     {
      "body": "BOCC",
-     "date": "2027-01-12",
+     "date": "2027-02-09",
      "result": null
     }
    ],
@@ -35388,7 +35622,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -35403,7 +35637,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "BOCC",
-    "date": "2027-01-12"
+    "date": "2027-02-09"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
@@ -35447,7 +35681,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223484&GUID=33DD5B0C-3C38-4D28-839E-1DF8C10FB99A&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/dd8a4c43-f20e-4d9c-9fa2-968677d633c4.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "061554-0400"
    ],
@@ -35475,7 +35709,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -40529,7 +40763,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223482&GUID=89ACCD18-09F6-4E12-A94D-40227E819BE1&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/1369b31e-d31c-44b2-adf0-b538ea88dff9.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "048936-0000"
    ],
@@ -40567,7 +40801,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -40862,7 +41096,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286532&GUID=44784CB9-DA4A-4ADA-BDEA-181CC65EF290&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/6e1bf200-46fe-4cb7-978e-317f0729d306.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "085742-0010",
     "085744-0000"
@@ -40883,7 +41117,7 @@
     },
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
+     "date": "2027-01-26",
      "result": null
     }
    ],
@@ -40891,7 +41125,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-10-26",
    "history": [
     {
@@ -40911,7 +41145,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-01-26"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
@@ -40957,7 +41191,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286531&GUID=09DBCACF-5C01-4D50-8F03-06A43D8AF294&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/2897e4b9-9a21-4db1-9a7a-aeee66bc4a6d.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "061568-0000",
     "061679-0000",
@@ -40980,12 +41214,7 @@
     },
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
-     "result": null
-    },
-    {
-     "body": "BOCC",
-     "date": "2027-02-09",
+     "date": "2027-01-26",
      "result": null
     }
    ],
@@ -40993,7 +41222,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-10-26",
    "history": [
     {
@@ -41013,7 +41242,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-01-26"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
@@ -41063,7 +41292,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286530&GUID=7EE0AC79-5B9E-4B84-AC37-CA15F82DA76D&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/45302794-5205-46a9-bd0c-05168c8d3150.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077760-0050",
     "077760-0100",
@@ -41094,7 +41323,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-10-26",
    "history": [
     {
@@ -41164,7 +41393,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286529&GUID=31FFBE5F-B86A-4F43-8901-FF10B4A3B19E&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/97c2b94d-6d81-40d3-8d79-4097955d1408.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "055491-0000",
     "055515-0000"
@@ -41193,7 +41422,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-10-26",
    "history": [
     {
@@ -41259,7 +41488,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286528&GUID=CFF0D115-2642-4D7E-A1DC-74086205B3C5&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/751ad8fe-33db-4e11-98b5-72d97095e5e2.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "015383-0000",
     "015386-0000",
@@ -41284,7 +41513,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -43299,7 +43528,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8286526&GUID=CD0D77B0-E584-41C5-9FA6-864989B4C312&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/464147d2-da73-484d-82f8-0778bba2ce70.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "065264-0000",
     "065266-0000"
@@ -43333,7 +43562,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": "2026-10-26",
    "history": [
     {
@@ -47897,7 +48126,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223481&GUID=9ECCCB01-CC4F-4EE1-BF17-A22D5F4D38A8&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/d0fe03bf-e684-41b9-bb5a-e759c622cc63.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "023797-0000",
     "023797-0050",
@@ -47937,7 +48166,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -48000,7 +48229,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223479&GUID=D5A36DDD-7549-499E-AFED-3ADF827E6D27&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/3b2ec476-2b00-43f8-8cc5-8ebb3065db7d.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "077244-0010",
     "077244-0015"
@@ -48029,7 +48258,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -48692,7 +48921,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223480&GUID=B92A966D-5BE1-4032-97F0-12B8405FD574&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/7c7b8ed2-90db-415c-920b-0db4f68a5991.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "061122-0000",
     "061150-0000",
@@ -48722,7 +48951,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -48785,7 +49014,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223478&GUID=5E7D5B52-7D3F-408F-A06F-9AC0CC547F21&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/7e19ebbc-cf8e-4e4e-9d82-dad69eb8087e.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "040406-0000",
     "065237-0000",
@@ -48814,12 +49043,12 @@
     },
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
+     "date": "2027-01-26",
      "result": null
     },
     {
      "body": "BOCC",
-     "date": "2027-02-09",
+     "date": "2027-03-09",
      "result": null
     }
    ],
@@ -48827,7 +49056,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -48842,7 +49071,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-01-26"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
@@ -48894,7 +49123,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223477&GUID=48D37E9E-2A08-4DA1-A0EE-C6C1BA62E1C2&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/1067cdb3-ca0d-4a17-bece-0ec5dc133e1a.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "062773-0000"
    ],
@@ -48922,7 +49151,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -48981,7 +49210,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223476&GUID=3376882E-9CE2-4D06-8CD4-7E6B35AD129F&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/3bd7c19c-e7b2-40fc-a4d0-e6831287ea5d.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "040821-0000"
    ],
@@ -49004,7 +49233,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -49063,7 +49292,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223475&GUID=483750D9-CD4C-4199-885E-FAC4B7654C87&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/00943419-95ca-41f8-a00b-9954e03a579b.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "083311-0000"
    ],
@@ -49096,7 +49325,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -49155,7 +49384,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223474&GUID=900A2FFE-97D9-47CA-8ED2-12BB60873FCF&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/adaed7f0-2085-4634-abf1-f82e31f00e0e.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "060140-0000"
    ],
@@ -49188,7 +49417,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -53827,7 +54056,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223473&GUID=F38CF1A3-DEF0-451D-97CC-AAF7A1AEB2ED&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/80304ecf-ca32-41c6-89ab-3da13aea7f7b.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "038318-0000"
    ],
@@ -53847,12 +54076,12 @@
     },
     {
      "body": "Zoning Hearing Master",
-     "date": "2026-12-14",
+     "date": "2027-02-22",
      "result": null
     },
     {
      "body": "BOCC",
-     "date": "2027-02-09",
+     "date": "2027-04-13",
      "result": null
     }
    ],
@@ -53860,7 +54089,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -53875,7 +54104,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2027-02-22"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
@@ -54939,7 +55168,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223472&GUID=4A9320BA-6232-4056-9F44-2420F3907609&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/945247d4-33de-45c4-a73b-01effbcc8b77.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "060796-0150"
    ],
@@ -54967,7 +55196,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -55026,7 +55255,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8223471&GUID=BC3E93D8-D778-45FC-822D-5B470EB50548&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/3a9e4912-0410-4bb1-b97c-27947eefe6e5.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "060794-0000"
    ],
@@ -55054,7 +55283,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -56835,7 +57064,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8176091&GUID=8035A543-6F90-40BB-A955-1F92BE5D7F39&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/a8d5df4e-f1c2-4e9e-83ac-7599aeb74392.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "027367-0000",
     "027368-0000",
@@ -56870,7 +57099,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -59173,7 +59402,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8176092&GUID=95C1978D-5680-4799-9919-3DAF5863C7A2&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/2a187bc9-8a60-4eac-ac4b-839ac4c7edcd.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "071593-0100"
    ],
@@ -59211,7 +59440,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
@@ -64899,7 +65128,7 @@
    "decision_date": null,
    "url": "https://hillsboroughcounty.legistar.com/LegislationDetail.aspx?ID=8136337&GUID=B9D4103A-F159-4E3F-964F-56B6FFB15A93&G=3144BC14-0EA0-4A0F-BC83-C4F8B333D0E8",
    "docs_url": "https://hillsboroughcounty.legistar1.com/hillsboroughcounty/attachments/6fbb0be1-381d-42b0-a351-4d6fdcc01456.pdf",
-   "source": "Hillsborough Zoning Hearings GIS + Legistar",
+   "source": "Hillsborough Zoning Hearings GIS + adopted zoning map; Legistar unavailable",
    "parcel_ids": [
     "047921-0000",
     "049072-0000",
@@ -64944,7 +65173,7 @@
    "location_source": "source",
    "adapter": "hillsborough",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-08",
    "status_changed": null,
    "history": [
     {
