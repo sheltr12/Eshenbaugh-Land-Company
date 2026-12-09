@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Hernando Vacant Land Comps 2026-12-09</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#f6f5f1;--fg:#1d2a22;--mut:#5b6b60;--line:#d9dcd3;--acc:#2f6b45;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a17;--fg:#e8ece6;--mut:#9aa89e;--line:#2c352f;--acc:#7cc59a;--card:#1d2420}}
+:root[data-theme="dark"]{--bg:#151a17;--fg:#e8ece6;--mut:#9aa89e;--line:#2c352f;--acc:#7cc59a;--card:#1d2420}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:16px}h1{margin:0 0 4px;font-size:20px}.sub{color:var(--mut)}
+#map{height:60vh;min-height:360px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{padding:12px 16px 32px}.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:1200px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;user-select:none;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+th:after{content:" \2195";opacity:.4}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--acc)}.lbl{background:rgba(0,0,0,.72);color:#fff;border:0;box-shadow:none;font-size:11px;padding:2px 5px}
+.leaflet-popup-content{font-size:13px;min-width:240px}.pp b{display:inline-block;min-width:92px;color:#555}
+.note{color:var(--mut);font-size:12px;margin-top:10px}
+</style></head><body>
+<header><h1>Hernando County Vacant Land Comps</h1>
+<div class="sub">2 new deeds added 2026-12-09 &middot; price over $500,000 &middot; acreage over 0.5 summed per deed &middot; Source: Hernando County Property Appraiser &middot; Total $1,984,200 on 4.22 ac</div></header>
+<div id="map"></div>
+<div class="wrap"><div class="tbl"><table id="t"><thead><tr>
+<th>Sale date</th><th>Address</th><th>Grantor to Grantee</th><th>Price</th><th>Acres</th><th>$/Acre</th><th>Deed type</th><th>Land use</th><th>OR Bk/Pg</th><th>Parcel ID (PA link)</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="note">Acreage is the sum of county GIS parcel polygon areas for every parcel on the deed. Grantor is the prior PA owner of record; the PA sales history lists the grantee only. Markers sit on the exact parcel centroid of the primary parcel from the Hernando PA GIS layer (not geocoded). Imagery: Esri World Imagery.</p></div>
+<script>
+var comps=[{"parcel_id": "R18 222 18 0557 0000 1410", "property_name": "11157 DUCKLING WAY, Weeki Wachee, FL", "address": "11157 DUCKLING WAY, Weeki Wachee, FL", "sale_date": "Oct 28 2026", "sale_date_iso": "2026-10-28", "price": 965300, "acreage": 2.2, "price_per_acre": 438191, "transaction_type": "Sale", "grantor": "HAWK LAKE HIDEAWAY LLC", "grantee": "D R HORTON INC", "deed_type": "SW", "property_type": "Land", "zoning": null, "land_use": "00 - VACANT RESIDENTIAL", "source": "Hernando County PA", "county": "Hernando", "county_fips": "12053", "date_added": "2026-12-09", "lat": 28.575790894492876, "lon": -82.54001257621208, "aerial": "https://propsearch.hernandocountypa-florida.us/parcel/1852668", "book_page": "4780/1857", "elc_deal": null, "comments": "OR Bk/Pg 4780/1857; 12 parcels under one deed (1 coded vacant at sale, 11 coded improved at sale, none with buildings on the PA roll; all DOR 00 vacant residential); PA alt key 1852668; PA sale qualification code M; acreage = sum of county GIS parcel polygon areas; also includes: R18 222 18 0557 0000 1430 (00 - VACANT RESIDENTIAL, 0.24ac); R18 222 18 0557 0000 1390 (00 - VACANT RESIDENTIAL, 0.21ac); R18 222 18 0557 0000 1460 (00 - VACANT RESIDENTIAL, 0.21ac); R18 222 18 0557 0000 1400 (00 - VACANT RESIDENTIAL, 0.19ac); R18 222 18 0557 0000 1470 (00 - VACANT RESIDENTIAL, 0.19ac); R18 222 18 0557 0000 1700 (00 - VACANT RESIDENTIAL, 0.18ac); R18 222 18 0557 0000 1690 (00 - VACANT RESIDENTIAL, 0.16ac); R12 222 17 0555 0000 0860 (00 - VACANT RESIDENTIAL, 0.11ac); R12 222 17 0555 0000 0870 (00 - VACANT RESIDENTIAL, 0.11ac); R12 222 17 0555 0000 0260 (00 - VACANT RESIDENTIAL, 0.11ac); R12 222 17 0555 0000 0250 (00 - VACANT RESIDENTIAL, 0.11ac); grantor = prior PA owner of record (HAWK LAKE HIDEAWAY LLC, OR 4074/1867); clerk instrument # and recording date not published in PA data"}, {"parcel_id": "R20 222 18 3036 0000 0270", "property_name": "12264 KELLY ANN LOOP, Brooksville, FL", "address": "12264 KELLY ANN LOOP, Brooksville, FL", "sale_date": "Oct 22 2026", "sale_date_iso": "2026-10-22", "price": 1018900, "acreage": 2.02, "price_per_acre": 504493, "transaction_type": "Sale", "grantor": "TAMPA PINES I LLC", "grantee": "WILLIAM RYAN HOMES FLORIDA INC", "deed_type": "SW", "property_type": "Land", "zoning": null, "land_use": "00 - VACANT RESIDENTIAL", "source": "Hernando County PA", "county": "Hernando", "county_fips": "12053", "date_added": "2026-12-09", "lat": 28.551944688193753, "lon": -82.52276768917575, "aerial": "https://propsearch.hernandocountypa-florida.us/parcel/1841458", "book_page": "4781/491", "elc_deal": null, "comments": "OR Bk/Pg 4781/491; 13 parcels under one deed (13 coded vacant at sale, 0 coded improved at sale); PA alt key 1841458; PA sale qualification code M; acreage = sum of county GIS parcel polygon areas; also includes: R20 222 18 3036 0000 0590 (00 - VACANT RESIDENTIAL, 0.20ac); R20 222 18 3036 0000 1450 (00 - VACANT RESIDENTIAL, 0.16ac); R20 222 18 3036 0000 0500 (00 - VACANT RESIDENTIAL, 0.15ac); R20 222 18 3036 0000 0300 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 1430 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 1420 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 0320 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 0330 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 1160 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 0310 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 1440 (00 - VACANT RESIDENTIAL, 0.14ac); R20 222 18 3036 0000 0510 (00 - VACANT RESIDENTIAL, 0.14ac); grantor = prior PA owner of record (TAMPA PINES I LLC, OR 4213/10); clerk instrument # and recording date not published in PA data"}];
+var map=L.map('map');
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:20}).addTo(map);
+function esc(s){return s==null?'n/a':String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function money(n){return n==null?'n/a':'$'+Math.round(n).toLocaleString();}
+var g=L.featureGroup().addTo(map);
+comps.forEach(function(c){
+ if(c.lat==null)return;
+ var pop='<div class="pp"><b>Grantor</b> '+esc(c.grantor)+'<br><b>Grantee</b> '+esc(c.grantee)+'<br><b>Price</b> '+money(c.price)+'<br><b>Acreage</b> '+c.acreage+' ac<br><b>$/Acre</b> '+money(c.price_per_acre)+'<br><b>Deed type</b> '+esc(c.deed_type)+'<br><b>Sale date</b> '+esc(c.sale_date)+'<br><b>Land use</b> '+esc(c.land_use)+'<br><b>OR Bk/Pg</b> '+esc(c.book_page)+'<br><b>Parcel ID</b> '+esc(c.parcel_id)+'<br><b>Address</b> '+esc(c.address)+'<br><a href="'+c.aerial+'" target="_blank" rel="noopener">PA parcel page</a></div>';
+ L.circleMarker([c.lat,c.lon],{radius:9,color:'#fff',weight:2,fillColor:'#e8590c',fillOpacity:.95}).bindPopup(pop).bindTooltip(money(c.price)+' / '+c.acreage+' ac',{permanent:true,direction:'right',className:'lbl'}).addTo(g);
+});
+if(g.getLayers().length) map.fitBounds(g.getBounds().pad(0.5),{maxZoom:16}); else map.setView([28.55,-82.45],10);
+var tb=document.querySelector('#t tbody');
+function render(){tb.innerHTML=comps.map(function(c){return '<tr><td data-v="'+c.sale_date_iso+'">'+esc(c.sale_date)+'</td><td>'+esc(c.address)+'</td><td>'+esc(c.grantor)+' to '+esc(c.grantee)+'</td><td class="n" data-v="'+c.price+'">'+money(c.price)+'</td><td class="n" data-v="'+c.acreage+'">'+c.acreage+'</td><td class="n" data-v="'+c.price_per_acre+'">'+money(c.price_per_acre)+'</td><td>'+esc(c.deed_type)+'</td><td>'+esc(c.land_use)+'</td><td>'+esc(c.book_page)+'</td><td><a href="'+c.aerial+'" target="_blank" rel="noopener">'+esc(c.parcel_id)+'</a></td></tr>';}).join('');}
+render();
+var keys=['sale_date_iso','address','grantor','price','acreage','price_per_acre','deed_type','land_use','book_page','parcel_id'],dir={};
+document.querySelectorAll('#t th').forEach(function(th,i){th.onclick=function(){var k=keys[i];dir[k]=!dir[k];comps.sort(function(a,b){var x=a[k],y=b[k];return (x>y?1:x<y?-1:0)*(dir[k]?1:-1);});render();};});
+</script></body></html>
