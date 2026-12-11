@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volusia County Vacant Land Comps, 2026-12-11</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1d2a20;background:#f6f5f1}
+header{padding:16px 22px;background:#24412e;color:#fff}
+header h1{margin:0;font-size:20px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+#map{height:520px}
+.wrap{padding:16px 22px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid #e2e0d8;text-align:left;vertical-align:top}
+th{background:#ece9df;cursor:pointer;user-select:none;white-space:nowrap}
+th:after{content:" \2195";opacity:.4}
+td.n{text-align:right;white-space:nowrap}
+.pop b{display:inline-block;min-width:88px}
+.note{font-size:12px;color:#555;margin-top:10px}
+</style></head><body>
+<header><h1>Volusia County Vacant Land Comps</h1>
+<p>Run 2026-12-11. Source: Volusia County Property Appraiser sales extract. Deeds over $500,000 with summed GIS acreage over 0.5 ac. 2 new comps.</p></header>
+<div id="map"></div>
+<div class="wrap">
+<table id="t"><thead><tr>
+<th data-k="date">Sale Date</th><th data-k="addr">Address</th><th data-k="grantor">Grantor</th><th data-k="grantee">Grantee</th>
+<th data-k="price" data-n="1">Price</th><th data-k="acreage" data-n="1">Acres</th><th data-k="ppa" data-n="1">Price / Acre</th>
+<th data-k="deed">Deed Type</th><th data-k="pid">Parcel ID</th><th data-k="use">PA Class</th><th>PA Page</th></tr></thead><tbody></tbody></table>
+<p class="note">Acreage is the GIS parcel-polygon total for every parcel on the deed. Deed type and Book/Page are not shown because the PA page requires accepting a disclaimer.</p>
+</div>
+<script>
+const rows = [{"grantor": "890 N US HWY 1 LLC", "grantee": "TRACTOR SUPPLY COMPANY", "price": 3200000, "acreage": 5.19, "ppa": 616467, "deed": "Not available", "pid": "324200000281", "date": "2026-10-19", "addr": "890 N US HWY 1, ORMOND BEACH, FL 32174", "use": "VACANT COMM", "url": "https://vcpa.vcgov.org/parcel/summary/?altkey=8034251", "lat": 29.301129, "lon": -81.090851, "comments": "1 parcel on deed. PA class of primary parcel: 1000 VACANT COMM. Acreage is GIS parcel-polygon total."}, {"grantor": "STRADA DEVELOPMENT LLC", "grantee": "MARONDA HOMES LLC", "price": 523300, "acreage": 0.76, "ppa": 687812, "deed": "Not available", "pid": "792307002130", "date": "2026-11-20", "addr": "1583 KYLIE LOOP, DELAND, FL 32720", "use": "VACANT RES", "url": "https://vcpa.vcgov.org/parcel/summary/?altkey=8034163", "lat": 29.008818, "lon": -81.367271, "comments": "4 parcels on deed. Secondary parcels: 792307002080, 792307002060, 792307000670. PA class of primary parcel: 0000 VACANT RES. Acreage is GIS parcel-polygon total."}];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = n => '$' + Math.round(n).toLocaleString();
+const map = L.map('map');
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Tiles &copy; Esri'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19}).addTo(map);
+const b = [];
+rows.forEach(r => {
+  const m = L.circleMarker([r.lat, r.lon], {radius: 9, color: '#fff', weight: 2, fillColor: '#e8a33d', fillOpacity: .95}).addTo(map);
+  m.bindPopup(`<div class="pop"><div style="font-weight:600;margin-bottom:4px">${esc(r.addr)}</div>
+  <b>Grantor</b> ${esc(r.grantor)}<br><b>Grantee</b> ${esc(r.grantee)}<br><b>Price</b> ${$(r.price)}<br>
+  <b>Acreage</b> ${r.acreage}<br><b>Price/acre</b> ${$(r.ppa)}<br><b>Deed type</b> ${esc(r.deed)}<br>
+  <b>Parcel ID</b> ${esc(r.pid)}<br><b>Sale date</b> ${esc(r.date)}<br><a href="${r.url}" target="_blank" rel="noopener">PA page</a></div>`);
+  b.push([r.lat, r.lon]);
+});
+if (b.length > 1) map.fitBounds(b, {padding: [50, 50]}); else map.setView(b[0], 15);
+const tb = document.querySelector('#t tbody');
+function draw() {
+  tb.innerHTML = rows.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.addr)}</td><td>${esc(r.grantor)}</td><td>${esc(r.grantee)}</td>
+  <td class="n">${$(r.price)}</td><td class="n">${r.acreage}</td><td class="n">${$(r.ppa)}</td><td>${esc(r.deed)}</td>
+  <td>${esc(r.pid)}</td><td>${esc(r.use)}</td><td><a href="${r.url}" target="_blank" rel="noopener">PA page</a></td></tr>`).join('');
+}
+let sk = null, sd = 1;
+document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
+  const k = th.dataset.k, n = th.dataset.n; sd = (sk === k) ? -sd : 1; sk = k;
+  rows.sort((a, c) => n ? (a[k] - c[k]) * sd : String(a[k]).localeCompare(String(c[k])) * sd); draw();
+});
+draw();
+</script></body></html>
