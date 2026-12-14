@@ -1,9 +1,9 @@
 {
  "meta": {
   "title": "ELC Rezoning Tracker",
-  "generated": "2026-12-14T14:46:37+00:00",
+  "generated": "2026-12-14T21:41:38+00:00",
   "run_date": "2026-12-14",
-  "record_count": 828,
+  "record_count": 852,
   "min_acres": 0.5,
   "categories": [
    "Rezoning",
@@ -21,16 +21,16 @@
   "counts": {
    "jurisdiction": {
     "Hillsborough County": 107,
+    "Pasco County": 59,
     "Orange County": 53,
-    "Pasco County": 53,
-    "Osceola County": 49,
+    "Osceola County": 52,
+    "Brevard County": 39,
     "City of Tampa": 39,
     "Hernando County": 35,
     "Marion County": 32,
     "Polk County": 32,
-    "Brevard County": 31,
+    "Manatee County": 29,
     "City of Daytona Beach": 24,
-    "Manatee County": 24,
     "City of Leesburg": 20,
     "Lake County": 20,
     "City of St. Cloud": 19,
@@ -40,10 +40,10 @@
     "City of DeLand": 13,
     "City of Lake Wales": 13,
     "City of Clermont": 12,
+    "Sarasota County": 11,
     "Charlotte County": 10,
     "Citrus County": 10,
     "City of Pinellas Park": 10,
-    "Sarasota County": 10,
     "City of Groveland": 9,
     "City of Orlando": 9,
     "Alachua County": 8,
@@ -62,6 +62,7 @@
     "City of New Port Richey": 4,
     "City of North Port": 4,
     "City of Ormond Beach": 4,
+    "City of Bradenton": 3,
     "City of Clearwater": 3,
     "City of Eustis": 3,
     "City of Minneola": 3,
@@ -73,7 +74,6 @@
     "City of Winter Haven": 3,
     "City of Alachua": 2,
     "City of Bartow": 2,
-    "City of Bradenton": 2,
     "City of Dunedin": 2,
     "City of Haines City": 2,
     "City of Lake Mary": 2,
@@ -93,50 +93,50 @@
     "Hillsborough": 150,
     "Orange": 77,
     "Lake": 76,
-    "Osceola": 69,
+    "Osceola": 72,
+    "Pasco": 70,
     "Volusia": 67,
     "Polk": 65,
-    "Pasco": 64,
+    "Brevard": 56,
     "Marion": 49,
-    "Brevard": 48,
     "Hernando": 36,
-    "Manatee": 28,
+    "Manatee": 34,
     "Pinellas": 26,
-    "Sarasota": 24,
+    "Sarasota": 25,
     "Seminole": 18,
     "Alachua": 11,
     "Charlotte": 10,
     "Citrus": 10
    },
    "category": {
-    "PD": 300,
-    "Rezoning": 299,
-    "Comp Plan Amendment": 229
+    "Rezoning": 313,
+    "PD": 307,
+    "Comp Plan Amendment": 232
    },
    "status": {
+    "Filed": 273,
     "Approved": 252,
-    "Filed": 249,
     "Hearing Scheduled": 221,
     "Withdrawn": 53,
     "Continued": 34,
     "Denied": 19
    }
   },
-  "new_this_run": 12,
-  "new_this_run_recent": 12,
-  "status_changes_this_run": 23,
-  "fetched_this_run": 333,
-  "dropped_small_this_run": 5,
+  "new_this_run": 24,
+  "new_this_run_recent": 24,
+  "status_changes_this_run": 0,
+  "fetched_this_run": 28,
+  "dropped_small_this_run": 2,
   "adapter_health": [
    {
     "adapter": "accela_charlotte",
     "jurisdictions": [
      "Charlotte County"
     ],
-    "status": "failed",
+    "status": "ok",
     "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/BOCC/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26PAL&capID2=00000&capID3=00003&agencyCode=BOCC&IsToShowInspection=",
-    "seconds": 29.3,
+    "error": null,
+    "seconds": 33.8,
     "since": "2026-11-23",
     "refresh_count": 10
    },
@@ -145,923 +145,130 @@
     "jurisdictions": [
      "Manatee County"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01NV1&agencyCode=MANATEE&IsToShowInspection=",
-    "seconds": 94.3,
+    "status": "ok",
+    "count": 5,
+    "error": "5 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
+    "seconds": 109.3,
     "since": "2026-11-23",
-    "refresh_count": 24
+    "refresh_count": 24,
+    "partial": 5
    },
    {
     "adapter": "accela_pasco",
     "jurisdictions": [
      "Pasco County"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02E31&agencyCode=PASCO&IsToShowInspection=",
-    "seconds": 126.7,
+    "status": "ok",
+    "count": 6,
+    "error": "6 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
+    "seconds": 150.3,
     "since": "2026-11-23",
-    "refresh_count": 39
+    "refresh_count": 39,
+    "partial": 6
    },
    {
     "adapter": "accela_pinellas",
     "jurisdictions": [
      "Pinellas County"
     ],
-    "status": "failed",
+    "status": "ok",
     "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/PINELLAS/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00OAH&agencyCode=PINELLAS&IsToShowInspection=",
-    "seconds": 49.6,
+    "error": null,
+    "seconds": 51.6,
     "since": "2026-11-23",
     "refresh_count": 5
-   },
-   {
-    "adapter": "accela_polk",
-    "jurisdictions": [
-     "Polk County"
-    ],
-    "status": "ok",
-    "count": 4,
-    "error": null,
-    "seconds": 64.3,
-    "since": "2026-11-23",
-    "refresh_count": 23
    },
    {
     "adapter": "accela_sarasota",
     "jurisdictions": [
      "Sarasota County"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/SARASOTACO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01QAE&agencyCode=SARASOTACO&IsToShowInspection=",
-    "seconds": 30.7,
-    "since": "2026-11-23",
-    "refresh_count": 9
-   },
-   {
-    "adapter": "accela_tampa",
-    "jurisdictions": [
-     "City of Tampa"
-    ],
     "status": "ok",
-    "count": 26,
-    "error": null,
-    "seconds": 85.4,
+    "count": 1,
+    "error": "1 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
+    "seconds": 34.2,
     "since": "2026-11-23",
-    "refresh_count": 25
-   },
-   {
-    "adapter": "alachua",
-    "jurisdictions": [
-     "Alachua County"
-    ],
-    "status": "ok",
-    "count": 5,
-    "error": null,
-    "seconds": 2.8,
-    "since": "2026-11-23",
-    "refresh_count": 5
-   },
-   {
-    "adapter": "altamonte_springs",
-    "jurisdictions": [
-     "City of Altamonte Springs"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 16.4,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "apopka",
-    "jurisdictions": [
-     "City of Apopka"
-    ],
-    "status": "ok",
-    "count": 6,
-    "error": null,
-    "seconds": 117.7,
-    "since": "2026-11-23",
-    "refresh_count": 6
-   },
-   {
-    "adapter": "auburndale",
-    "jurisdictions": [
-     "City of Auburndale"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 13.5,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "bartow",
-    "jurisdictions": [
-     "City of Bartow"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 103.5,
-    "since": "2026-11-23",
-    "refresh_count": 2
+    "refresh_count": 9,
+    "partial": 1
    },
    {
     "adapter": "bradenton",
     "jurisdictions": [
      "City of Bradenton"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/BRADENTON/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=00AF7&agencyCode=BRADENTON&IsToShowInspection=",
-    "seconds": 14.7,
+    "status": "ok",
+    "count": 1,
+    "error": "1 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
+    "seconds": 15.7,
     "since": "2026-11-23",
-    "refresh_count": 2
+    "refresh_count": 2,
+    "partial": 1
    },
    {
     "adapter": "brevard",
     "jurisdictions": [
      "Brevard County"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00576&agencyCode=BREVARD&IsToShowInspection=",
-    "seconds": 44.6,
-    "since": "2026-11-23",
-    "refresh_count": 21
-   },
-   {
-    "adapter": "brooksville",
-    "jurisdictions": [
-     "City of Brooksville"
-    ],
     "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 28.7,
+    "count": 10,
+    "error": "10 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
+    "seconds": 47.5,
     "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "citrus",
-    "jurisdictions": [
-     "Citrus County"
-    ],
-    "status": "ok",
-    "count": 5,
-    "error": null,
-    "seconds": 111.2,
-    "since": "2026-11-23",
-    "refresh_count": 5
-   },
-   {
-    "adapter": "city_of_alachua",
-    "jurisdictions": [
-     "City of Alachua"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 70.7,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "city_of_sarasota",
-    "jurisdictions": [
-     "City of Sarasota"
-    ],
-    "status": "ok",
-    "count": 3,
-    "error": null,
-    "seconds": 123.8,
-    "since": "2026-11-23",
-    "refresh_count": 3
-   },
-   {
-    "adapter": "city_of_seminole",
-    "jurisdictions": [
-     "City of Seminole"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 12.4,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "clearwater",
-    "jurisdictions": [
-     "City of Clearwater"
-    ],
-    "status": "failed",
-    "count": 0,
-    "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/clearwater/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/clearwater/matters?%24filter=MatterIntroDate+ge+datetime%272026-10-09%27&%24top=1000&%24skip=0&%24select=MatterId%2CMatterFile%2CMatterName%2CMatterTitle%2CMatterTypeName%2CMatterIntroDate%2CMatterAgendaDate%2CMatterStatusName",
-    "seconds": 21.1,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "clermont",
-    "jurisdictions": [
-     "City of Clermont"
-    ],
-    "status": "ok",
-    "count": 4,
-    "error": null,
-    "seconds": 89.2,
-    "since": "2026-11-23",
-    "refresh_count": 4
-   },
-   {
-    "adapter": "dade_city",
-    "jurisdictions": [
-     "City of Dade City"
-    ],
-    "status": "ok",
-    "count": 7,
-    "error": null,
-    "seconds": 31.0,
-    "since": "2026-11-23",
-    "refresh_count": 7
-   },
-   {
-    "adapter": "davenport",
-    "jurisdictions": [
-     "City of Davenport"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 15.2,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "daytona_beach",
-    "jurisdictions": [
-     "City of Daytona Beach"
-    ],
-    "status": "ok",
-    "count": 13,
-    "error": null,
-    "seconds": 43.4,
-    "since": "2026-11-23",
-    "refresh_count": 12
+    "refresh_count": 21,
+    "partial": 10
    },
    {
     "adapter": "deland",
     "jurisdictions": [
      "City of DeLand"
     ],
-    "status": "failed",
+    "status": "ok",
     "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/DELAND/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=0070F&agencyCode=DELAND&IsToShowInspection=",
-    "seconds": 255.4,
+    "error": null,
+    "seconds": 268.1,
     "since": "2026-11-23",
     "refresh_count": 13
-   },
-   {
-    "adapter": "deltona",
-    "jurisdictions": [
-     "City of Deltona"
-    ],
-    "status": "ok",
-    "count": 6,
-    "error": null,
-    "seconds": 48.4,
-    "since": "2026-11-23",
-    "refresh_count": 6
-   },
-   {
-    "adapter": "dunedin",
-    "jurisdictions": [
-     "City of Dunedin"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 81.9,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "eustis",
-    "jurisdictions": [
-     "City of Eustis"
-    ],
-    "status": "ok",
-    "count": 3,
-    "error": null,
-    "seconds": 83.6,
-    "since": "2026-11-23",
-    "refresh_count": 3
-   },
-   {
-    "adapter": "gainesville",
-    "jurisdictions": [
-     "City of Gainesville"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 32.9,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "groveland",
-    "jurisdictions": [
-     "City of Groveland"
-    ],
-    "status": "ok",
-    "count": 6,
-    "error": null,
-    "seconds": 390.3,
-    "since": "2026-11-23",
-    "refresh_count": 6
-   },
-   {
-    "adapter": "haines_city",
-    "jurisdictions": [
-     "City of Haines City"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 28.7,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "hernando",
-    "jurisdictions": [
-     "Hernando County"
-    ],
-    "status": "ok",
-    "count": 21,
-    "error": null,
-    "seconds": 98.0,
-    "since": "2026-11-23",
-    "refresh_count": 24
-   },
-   {
-    "adapter": "hillsborough",
-    "jurisdictions": [
-     "Hillsborough County"
-    ],
-    "status": "ok",
-    "count": 80,
-    "error": null,
-    "seconds": 5.2,
-    "since": "2026-11-23",
-    "refresh_count": 78
-   },
-   {
-    "adapter": "kissimmee",
-    "jurisdictions": [
-     "City of Kissimmee"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 37.9,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "lake",
-    "jurisdictions": [
-     "Lake County"
-    ],
-    "status": "ok",
-    "count": 10,
-    "error": null,
-    "seconds": 68.4,
-    "since": "2026-11-23",
-    "refresh_count": 11
-   },
-   {
-    "adapter": "lake_mary",
-    "jurisdictions": [
-     "City of Lake Mary"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 50.1,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "lake_wales",
-    "jurisdictions": [
-     "City of Lake Wales"
-    ],
-    "status": "ok",
-    "count": 10,
-    "error": null,
-    "seconds": 73.8,
-    "since": "2026-11-23",
-    "refresh_count": 5
-   },
-   {
-    "adapter": "lakeland",
-    "jurisdictions": [
-     "City of Lakeland"
-    ],
-    "status": "ok",
-    "count": 5,
-    "error": null,
-    "seconds": 74.4,
-    "since": "2026-11-23",
-    "refresh_count": 4
-   },
-   {
-    "adapter": "largo",
-    "jurisdictions": [
-     "City of Largo"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 20.5,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "leesburg",
-    "jurisdictions": [
-     "City of Leesburg"
-    ],
-    "status": "ok",
-    "count": 7,
-    "error": null,
-    "seconds": 125.9,
-    "since": "2026-11-23",
-    "refresh_count": 5
-   },
-   {
-    "adapter": "marion",
-    "jurisdictions": [
-     "Marion County"
-    ],
-    "status": "failed",
-    "count": 0,
-    "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/marionfl/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/marionfl/matters?%24filter=MatterIntroDate+ge+datetime%272026-11-23%27+and+%28MatterBodyId+eq+139+or+MatterBodyId+eq+138+or+MatterBodyId+eq+194+or+MatterBodyId+eq+229+or+MatterBodyId+eq+231%29&%24top=1000&%24skip=0&%24select=MatterId%2CMatterTitle%2CMatterIn",
-    "seconds": 13.2,
-    "since": "2026-11-23",
-    "refresh_count": 18
-   },
-   {
-    "adapter": "mascotte",
-    "jurisdictions": [
-     "City of Mascotte"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 54.9,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "melbourne",
-    "jurisdictions": [
-     "City of Melbourne"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 107.5,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "minneola",
-    "jurisdictions": [
-     "City of Minneola"
-    ],
-    "status": "ok",
-    "count": 3,
-    "error": null,
-    "seconds": 53.1,
-    "since": "2026-11-23",
-    "refresh_count": 3
-   },
-   {
-    "adapter": "mount_dora",
-    "jurisdictions": [
-     "City of Mount Dora"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 66.8,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "new_port_richey",
-    "jurisdictions": [
-     "City of New Port Richey"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 1.9,
-    "since": "2026-11-23",
-    "refresh_count": 2
    },
    {
     "adapter": "north_port",
     "jurisdictions": [
      "City of North Port"
     ],
-    "status": "failed",
+    "status": "ok",
     "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/NORTHPORT/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=00NBT&agencyCode=NORTHPORT&IsToShowInspection=",
-    "seconds": 22.8,
+    "error": null,
+    "seconds": 24.4,
     "since": "2026-11-23",
     "refresh_count": 4
-   },
-   {
-    "adapter": "ocala",
-    "jurisdictions": [
-     "City of Ocala"
-    ],
-    "status": "failed",
-    "count": 0,
-    "error": "RuntimeError: Ocala Legistar unreachable: GET failed https://webapi.legistar.com/v1/ocala/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/ocala/matters?%24filter=MatterIntroDate+ge+datetime%272026-10-24%27+and+%28MatterBodyId+eq+186+or+MatterBodyId+eq+138+or+MatterBodyId+eq+237%29&%24top=1000&%24skip=0&%24select=MatterId%2CMatterTitle%2CMatterIntroDate",
-    "seconds": 12.8,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "ocoee",
-    "jurisdictions": [
-     "City of Ocoee"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 88.4,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "orange",
-    "jurisdictions": [
-     "Orange County"
-    ],
-    "status": "ok",
-    "count": 12,
-    "error": null,
-    "seconds": 153.3,
-    "since": "2026-11-23",
-    "refresh_count": 15
-   },
-   {
-    "adapter": "orlando",
-    "jurisdictions": [
-     "City of Orlando"
-    ],
-    "status": "ok",
-    "count": 3,
-    "error": null,
-    "seconds": 28.6,
-    "since": "2026-11-23",
-    "refresh_count": 3
-   },
-   {
-    "adapter": "ormond_beach",
-    "jurisdictions": [
-     "City of Ormond Beach"
-    ],
-    "status": "ok",
-    "count": 3,
-    "error": null,
-    "seconds": 26.3,
-    "since": "2026-11-23",
-    "refresh_count": 3
    },
    {
     "adapter": "osceola",
     "jurisdictions": [
      "Osceola County"
     ],
-    "status": "failed",
-    "count": 0,
-    "error": "accela_core.Blocked: 403 at https://aca-prod.accela.com/OSCEOLA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=00I4H&agencyCode=OSCEOLA&IsToShowInspection=",
-    "seconds": 96.4,
-    "since": "2026-11-23",
-    "refresh_count": 34
-   },
-   {
-    "adapter": "oviedo",
-    "jurisdictions": [
-     "City of Oviedo"
-    ],
     "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 42.5,
+    "count": 5,
+    "error": "5 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
+    "seconds": 115.9,
     "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "palm_bay",
-    "jurisdictions": [
-     "City of Palm Bay"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 138.2,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "palmetto",
-    "jurisdictions": [
-     "City of Palmetto"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 31.1,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "pinellas_park",
-    "jurisdictions": [
-     "City of Pinellas Park"
-    ],
-    "status": "ok",
-    "count": 6,
-    "error": null,
-    "seconds": 65.1,
-    "since": "2026-11-23",
-    "refresh_count": 9
-   },
-   {
-    "adapter": "plan_hillsborough",
-    "jurisdictions": [
-     "Hillsborough County",
-     "City of Tampa",
-     "City of Plant City",
-     "City of Temple Terrace"
-    ],
-    "status": "ok",
-    "count": 20,
-    "error": null,
-    "seconds": 6.9,
-    "since": "2026-11-23",
-    "refresh_count": 20
-   },
-   {
-    "adapter": "port_orange",
-    "jurisdictions": [
-     "City of Port Orange"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 123.5,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "punta_gorda",
-    "jurisdictions": [
-     "City of Punta Gorda"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 1.9,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "safety_harbor",
-    "jurisdictions": [
-     "City of Safety Harbor"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 42.8,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "sanford",
-    "jurisdictions": [
-     "City of Sanford"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 20.9,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "seminole",
-    "jurisdictions": [
-     "Seminole County"
-    ],
-    "status": "failed",
-    "count": 0,
-    "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/seminolecountyfl/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/seminolecountyfl/matters?%24filter=MatterBodyId+eq+183+and+MatterIntroDate+ge+datetime%272024-11-23%27&%24top=1000&%24skip=0",
-    "seconds": 12.7,
-    "since": "2026-11-23",
-    "refresh_count": 8
-   },
-   {
-    "adapter": "st_cloud",
-    "jurisdictions": [
-     "City of St. Cloud"
-    ],
-    "status": "ok",
-    "count": 15,
-    "error": null,
-    "seconds": 70.0,
-    "since": "2026-11-23",
-    "refresh_count": 15
-   },
-   {
-    "adapter": "st_petersburg",
-    "jurisdictions": [
-     "City of St. Petersburg"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 26.6,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "tarpon_springs",
-    "jurisdictions": [
-     "City of Tarpon Springs"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 28.0,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "tavares",
-    "jurisdictions": [
-     "City of Tavares"
-    ],
-    "status": "ok",
-    "count": 7,
-    "error": null,
-    "seconds": 54.2,
-    "since": "2026-11-23",
-    "refresh_count": 7
-   },
-   {
-    "adapter": "titusville",
-    "jurisdictions": [
-     "City of Titusville"
-    ],
-    "status": "ok",
-    "count": 2,
-    "error": null,
-    "seconds": 109.7,
-    "since": "2026-11-23",
-    "refresh_count": 2
-   },
-   {
-    "adapter": "venice",
-    "jurisdictions": [
-     "City of Venice"
-    ],
-    "status": "failed",
-    "count": 0,
-    "error": "RuntimeError: Venice Legistar unreachable: GET failed https://webapi.legistar.com/v1/venice/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/venice/matters?%24filter=MatterIntroDate+ge+datetime%272024-12-14%27+and+%28MatterTypeId+eq+72+or+MatterTypeId+eq+77+or+MatterTypeId+eq+53%29&%24orderby=MatterId&%24top=1000&%24skip=0",
-    "seconds": 13.2,
-    "since": "2026-11-23",
-    "refresh_count": 3
-   },
-   {
-    "adapter": "volusia",
-    "jurisdictions": [
-     "Volusia County"
-    ],
-    "status": "ok",
-    "count": 13,
-    "error": null,
-    "seconds": 188.4,
-    "since": "2026-11-23",
-    "refresh_count": 13
-   },
-   {
-    "adapter": "west_melbourne",
-    "jurisdictions": [
-     "City of West Melbourne"
-    ],
-    "status": "ok",
-    "count": 3,
-    "error": null,
-    "seconds": 134.4,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "winter_garden",
-    "jurisdictions": [
-     "City of Winter Garden"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 87.5,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "winter_haven",
-    "jurisdictions": [
-     "City of Winter Haven"
-    ],
-    "status": "ok",
-    "count": 1,
-    "error": null,
-    "seconds": 38.3,
-    "since": "2026-11-23",
-    "refresh_count": 1
-   },
-   {
-    "adapter": "winter_springs",
-    "jurisdictions": [
-     "City of Winter Springs"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 7.0,
-    "since": "2026-11-23",
-    "refresh_count": 0
-   },
-   {
-    "adapter": "zephyrhills",
-    "jurisdictions": [
-     "City of Zephyrhills"
-    ],
-    "status": "ok",
-    "count": 0,
-    "error": null,
-    "seconds": 33.5,
-    "since": "2026-11-23",
-    "refresh_count": 0
+    "refresh_count": 34,
+    "partial": 5
    }
   ],
-  "failed_sources": [
-   "accela_charlotte",
-   "accela_manatee",
-   "accela_pasco",
-   "accela_pinellas",
-   "accela_sarasota",
-   "bradenton",
-   "brevard",
-   "clearwater",
-   "deland",
-   "marion",
-   "north_port",
-   "ocala",
-   "osceola",
-   "seminole",
-   "venice"
-  ],
+  "failed_sources": [],
   "enrichment": {
    "status": "ok",
-   "lookups": 9,
-   "completed": 9,
-   "located": 12,
-   "seconds": 22.0
+   "lookups": 2,
+   "completed": 2,
+   "located": 3,
+   "seconds": 2.0
   },
   "apns": {
    "status": "ok",
-   "records": 19,
-   "converted": 75,
+   "records": 9,
+   "converted": 66,
    "unresolved": 8,
-   "seconds": 63.3
+   "seconds": 61.5
   },
   "covered_jurisdictions": [
    "Alachua County",
@@ -1218,12 +425,12 @@
    "winter_springs",
    "zephyrhills"
   ],
-  "located_count": 755,
+  "located_count": 756,
   "db_source": "loaded",
-  "previous_run_date": "2026-12-08",
+  "previous_run_date": "2026-12-14",
   "site_status": {
-   "checked": 14,
-   "unknown": 3,
+   "checked": 24,
+   "unknown": 23,
    "run_date": "2026-12-14",
    "source": "Florida statewide cadastral (county property appraiser tax roll)"
   }
@@ -1645,6 +852,295 @@
     "roll_year": 2026,
     "checked": "2026-12-14",
     "ids": "272933000000012010|272933000000012020|272934000000034100",
+    "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "Sarasota County",
+   "county": "Sarasota",
+   "app_num": "PLN-REZSE-26-000030",
+   "category": "Rezoning",
+   "app_type": "Rezone / Special Exception",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": null,
+   "status": "Filed",
+   "status_raw": "Sufficiency Plan Review",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/SARASOTACO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01QAE&agencyCode=SARASOTACO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Sarasota County Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_sarasota",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Sarasota County|PLN-REZSE-26-000030",
+   "slug": "sarasota-county-pln-rezse-26-000030",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "COMPPL-2026-00021",
+   "category": "Comp Plan Amendment",
+   "app_type": "Comprehensive Plan Amendment",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": null,
+   "status": "Filed",
+   "status_raw": "In Review",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02C98&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|COMPPL-2026-00021",
+   "slug": "pasco-county-comppl-2026-00021",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Osceola County",
+   "county": "Osceola",
+   "app_num": "PD26-00032",
+   "category": "PD",
+   "app_type": "Planned Development",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": null,
+   "status": "Filed",
+   "status_raw": "Awaiting Documents",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/OSCEOLA/Cap/CapDetail.aspx?Module=Zoning&TabName=Zoning&capID1=CPL26&capID2=00000&capID3=04848&agencyCode=OSCEOLA&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Osceola Accela + OnBase Agenda Online (PC / BCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "osceola",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Osceola County|PD26-00032",
+   "slug": "osceola-county-pd26-00032",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "City of Bradenton",
+   "county": "Manatee",
+   "app_num": "PLN-PPD-26-0002",
+   "category": "PD",
+   "app_type": "Preliminary Planned Development Project",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": null,
+   "status": "Filed",
+   "status_raw": "New",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BRADENTON/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=00AF7&agencyCode=BRADENTON&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Bradenton Accela + Granicus agendas (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "bradenton",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "City of Bradenton|PLN-PPD-26-0002",
+   "slug": "city-of-bradenton-pln-ppd-26-0002",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00068",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Rezoning/Pablo & Ana DeLeon",
+   "description": null,
+   "applicant": null,
+   "address": "7010 N COURTENAY PKWY, MERRITT ISLAND FL 32953",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-14",
+   "status": "Filed",
+   "status_raw": "Received",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00594&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [
+    "23 3613-00-520"
+   ],
+   "acres": 1.23,
+   "lat": 28.4796099,
+   "lon": -80.6849668,
+   "hearings": [],
+   "acres_source": "parcels",
+   "location_source": "parcels",
+   "adapter": "brevard",
+   "parcel_ids_source": "site address",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00068",
+   "slug": "brevard-county-26z00068",
+   "acres_unknown": false,
+   "next_hearing": null,
+   "last_hearing": null,
+   "apns": [
+    "23 3613-00-520"
+   ],
+   "apns_src": [
+    "23 3613-00-520"
+   ],
+   "site_status": {
+    "status": "Vacant",
+    "detail": "No buildings on the tax roll. Use: vacant residential.",
+    "parcels_found": 1,
+    "parcels_total": 1,
+    "roll_year": 2026,
+    "checked": "2026-12-14",
+    "ids": "23 3613-00-520",
     "method": "parcel id"
    }
   },
@@ -2736,6 +2232,118 @@
    }
   },
   {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "REZONE-2026-00024",
+   "category": "Rezoning",
+   "app_type": "Rezoning (Standard Euclidean)",
+   "project_name": "52 San Antonio Rezoning",
+   "description": null,
+   "applicant": null,
+   "address": "30904 COUNTY ROAD 52, SAN ANTONIO FL 33576",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-09",
+   "status": "Filed",
+   "status_raw": "Awaiting Documents",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02E5X&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|REZONE-2026-00024",
+   "slug": "pasco-county-rezone-2026-00024",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "MPUD-2026-00056",
+   "category": "PD",
+   "app_type": "Rezoning (MPUD)",
+   "project_name": "Sienna Village II",
+   "description": "Rezoning from expired MPUD and PO1 to MPUD.",
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-09",
+   "status": "Filed",
+   "status_raw": "Awaiting Documents",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02E31&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|MPUD-2026-00056",
+   "slug": "pasco-county-mpud-2026-00056",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
    "jurisdiction": "City of West Melbourne",
    "county": "Brevard",
    "app_num": "SSA-2026-02",
@@ -2885,6 +2493,342 @@
     "body": "City Commission (first reading)",
     "date": "2026-12-14"
    },
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Osceola County",
+   "county": "Osceola",
+   "app_num": "ZMA26-0055",
+   "category": "Rezoning",
+   "app_type": "Zoning Map Amendment",
+   "project_name": null,
+   "description": "RE ZONE TO US",
+   "applicant": null,
+   "address": "0 STORY RD, SAINT CLOUD FL 34772",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-08",
+   "status": "Filed",
+   "status_raw": "Sufficiency Review",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/OSCEOLA/Cap/CapDetail.aspx?Module=Zoning&TabName=Zoning&capID1=CPL26&capID2=00000&capID3=04842&agencyCode=OSCEOLA&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Osceola Accela + OnBase Agenda Online (PC / BCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "osceola",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Osceola County|ZMA26-0055",
+   "slug": "osceola-county-zma26-0055",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Manatee County",
+   "county": "Manatee",
+   "app_num": "PLN2612-0062",
+   "category": "Comp Plan Amendment",
+   "app_type": "A08 - Comprehensive Plan Amendment",
+   "project_name": "Friends of the Pelicans",
+   "description": null,
+   "applicant": null,
+   "address": "305 25TH ST W PALMETTO 34221",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-08",
+   "status": "Filed",
+   "status_raw": "Case Manager Assigned",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01Q7T&agencyCode=MANATEE&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Manatee Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_manatee",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Manatee County|PLN2612-0062",
+   "slug": "manatee-county-pln2612-0062",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Manatee County",
+   "county": "Manatee",
+   "app_num": "PLN2612-0052",
+   "category": "PD",
+   "app_type": "A02 - Planned Development",
+   "project_name": "Palmetto Grocery",
+   "description": null,
+   "applicant": null,
+   "address": "9806 BUD RHODEN RD PALMETTO 34221",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-08",
+   "status": "Filed",
+   "status_raw": "File Validation Issues",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01Q36&agencyCode=MANATEE&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Manatee Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_manatee",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Manatee County|PLN2612-0052",
+   "slug": "manatee-county-pln2612-0052",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Manatee County",
+   "county": "Manatee",
+   "app_num": "PLN2612-0051",
+   "category": "PD",
+   "app_type": "A02 - Planned Development",
+   "project_name": "Parrish Lakes IIB Commercial – Unit 6A & 6B Modification",
+   "description": null,
+   "applicant": null,
+   "address": "8225 MOCCASIN WALLOW RD PARRISH 34219",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-08",
+   "status": "Filed",
+   "status_raw": "Completeness Review Version 1",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01Q32&agencyCode=MANATEE&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Manatee Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_manatee",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Manatee County|PLN2612-0051",
+   "slug": "manatee-county-pln2612-0051",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "REZONE-2026-00023",
+   "category": "Rezoning",
+   "app_type": "Rezoning (Standard Euclidean)",
+   "project_name": "La Pratt Parcel Rezoning",
+   "description": null,
+   "applicant": null,
+   "address": "14929 LA PRATT LANE, HUDSON FL 34667",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-07",
+   "status": "Filed",
+   "status_raw": "Awaiting Documents",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02DJ7&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|REZONE-2026-00023",
+   "slug": "pasco-county-rezone-2026-00023",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "REZONE-2026-00022",
+   "category": "Rezoning",
+   "app_type": "Rezoning (Standard Euclidean)",
+   "project_name": "12119 Duck Lake",
+   "description": null,
+   "applicant": null,
+   "address": "12119 DUCK LAKE CANAL ROAD, DADE CITY FL 33525",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-07",
+   "status": "Filed",
+   "status_raw": "Incomplete Submittal",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02DIP&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|REZONE-2026-00022",
+   "slug": "pasco-county-rezone-2026-00022",
+   "acres_unknown": true,
+   "next_hearing": null,
    "last_hearing": null,
    "site_status": {
     "status": "Unknown",
@@ -3227,6 +3171,118 @@
     "parcels_total": 0,
     "roll_year": null,
     "checked": "2026-12-08",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00066",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "BASS/Rezoning",
+   "description": null,
+   "applicant": null,
+   "address": "of America",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-04",
+   "status": "Filed",
+   "status_raw": "Pending Payment",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00576&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00066",
+   "slug": "brevard-county-26z00066",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Manatee County",
+   "county": "Manatee",
+   "app_num": "PLN2612-0030",
+   "category": "PD",
+   "app_type": "A02 - Planned Development",
+   "project_name": "Gateway Commons",
+   "description": null,
+   "applicant": null,
+   "address": "9694 BUFFALO RD PALMETTO 34221",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-03",
+   "status": "Filed",
+   "status_raw": "Awaiting Required Documents",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01PCD&agencyCode=MANATEE&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Manatee Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_manatee",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Manatee County|PLN2612-0030",
+   "slug": "manatee-county-pln2612-0030",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
     "ids": "",
     "method": "none"
    }
@@ -3754,6 +3810,174 @@
    }
   },
   {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00065",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Rezoning/RWOC_2405165",
+   "description": null,
+   "applicant": null,
+   "address": "2140 COX RD, COCOA FL 32926",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-03",
+   "status": "Filed",
+   "status_raw": "Review In-Progress",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00574&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00065",
+   "slug": "brevard-county-26z00065",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00064",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Rezoning/null",
+   "description": null,
+   "applicant": null,
+   "address": "420 S PLUMOSA ST, MERRITT ISLAND FL 32952",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-03",
+   "status": "Filed",
+   "status_raw": "Need Additional Info",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00573&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00064",
+   "slug": "brevard-county-26z00064",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26SS00016",
+   "category": "Comp Plan Amendment",
+   "app_type": "Comp Plan - Small Scale (SSCP)",
+   "project_name": "SSCPA/null",
+   "description": null,
+   "applicant": null,
+   "address": "420 S PLUMOSA ST, MERRITT ISLAND FL 32952",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-03",
+   "status": "Filed",
+   "status_raw": "Awaiting Client Feedback",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00572&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26SS00016",
+   "slug": "brevard-county-26ss00016",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
    "jurisdiction": "City of Dade City",
    "county": "Pasco",
    "app_num": "Ordinance 2026-32",
@@ -3908,6 +4132,230 @@
    }
   },
   {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00063",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "BASS/Rezoning",
+   "description": null,
+   "applicant": null,
+   "address": "5955 S HIGHWAY 1, ROCKLEDGE FL 32955",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-02",
+   "status": "Filed",
+   "status_raw": "Review In-Progress",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00571&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00063",
+   "slug": "brevard-county-26z00063",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00062",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Rezoning/RWOC_2001347",
+   "description": null,
+   "applicant": null,
+   "address": "4640 KNOST DR, MIMS FL 32754",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-02",
+   "status": "Filed",
+   "status_raw": "Review In-Progress",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00569&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00062",
+   "slug": "brevard-county-26z00062",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "REZONE-2026-00021",
+   "category": "Rezoning",
+   "app_type": "Rezoning (Standard Euclidean)",
+   "project_name": "2014 Gunn Hwy Euclidean C-2 Rezoning",
+   "description": null,
+   "applicant": null,
+   "address": "2026 GUNN HIGHWAY, ODESSA FL 33556",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-01",
+   "status": "Filed",
+   "status_raw": "Fees Due",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02C8G&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|REZONE-2026-00021",
+   "slug": "pasco-county-rezone-2026-00021",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Osceola County",
+   "county": "Osceola",
+   "app_num": "ZMA26-0054",
+   "category": "Rezoning",
+   "app_type": "Zoning Map Amendment",
+   "project_name": "Zoning Change 2037 E Irlo",
+   "description": "Request to change the zoning district from PD to CT.",
+   "applicant": null,
+   "address": "2037 IRLO BRONSON MEM HWY, KISSIMMEE FL 34744",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-01",
+   "status": "Filed",
+   "status_raw": "In Review",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/OSCEOLA/Cap/CapDetail.aspx?Module=Zoning&TabName=Zoning&capID1=CPL26&capID2=00000&capID3=04720&agencyCode=OSCEOLA&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Osceola Accela + OnBase Agenda Online (PC / BCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "osceola",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Osceola County|ZMA26-0054",
+   "slug": "osceola-county-zma26-0054",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
    "jurisdiction": "City of Plant City",
    "county": "Hillsborough",
    "app_num": "PC/CPA-26-05",
@@ -3969,6 +4417,118 @@
     "checked": "2026-12-08",
     "ids": "203263-6000",
     "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00061",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Rezoning/null",
+   "description": null,
+   "applicant": null,
+   "address": "1800 LAKE DR, COCOA FL 32926",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-01",
+   "status": "Filed",
+   "status_raw": "Need Additional Info",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00566&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00061",
+   "slug": "brevard-county-26z00061",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Manatee County",
+   "county": "Manatee",
+   "app_num": "PLN2612-0061",
+   "category": "PD",
+   "app_type": "A02 - Planned Development",
+   "project_name": "Friends of the Pelicans Veterinary Hospital",
+   "description": null,
+   "applicant": null,
+   "address": "305 25TH ST W PALMETTO 34221",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-11-30",
+   "status": "Filed",
+   "status_raw": "Required Documents Submitted",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01Q7N&agencyCode=MANATEE&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Manatee Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_manatee",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Manatee County|PLN2612-0061",
+   "slug": "manatee-county-pln2612-0061",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-14",
+    "ids": "",
+    "method": "none"
    }
   },
   {
