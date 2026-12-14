@@ -505,7 +505,17 @@ def fetch(since, refresh):
         agenda = {}
 
     out = []
+    blocked = None
+    n_so = 0
+    so_cfg = {"jurisdiction": JUR, "county": COUNTY, "source": SOURCE, "types": {}}
     for num, r in sorted(rows.items()):
+        if blocked is not None and not r.get("_html"):
+            if not r.get("_refresh"):
+                rec = C.search_only_record(r, so_cfg, since, category=category_of(num))
+                if rec is not None:
+                    out.append(rec)
+                    n_so += 1
+            continue
         try:
             aca = acas[r["_mod"]]
             if r.get("url") and "CapDetail" in r["url"]:
@@ -526,10 +536,19 @@ def fetch(since, refresh):
             if not r.get("_refresh") and rec["filed_date"] and rec["filed_date"] < since:
                 continue
             out.append(rec)
-        except C.Blocked:
-            raise
+        except C.Blocked as e:
+            if blocked is None:
+                blocked = e
+                log(f"detail pages refused ({e}); keeping search results only for the remaining candidates")
+            if not r.get("_refresh"):
+                rec = C.search_only_record(r, so_cfg, since, category=category_of(num))
+                if rec is not None:
+                    out.append(rec)
+                    n_so += 1
         except Exception as e:  # noqa: BLE001
             log(f"{num}: skipped ({type(e).__name__}: {e})")
+    if blocked is not None:
+        log(f"{n_so} records from search results only (detail pages refused)")
     log(f"{len(out)} records in {time.time() - t0:.0f}s")
     return out
 

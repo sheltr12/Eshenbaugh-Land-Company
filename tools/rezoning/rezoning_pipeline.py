@@ -197,6 +197,7 @@ def normalize(raw, adapter_key):
     # existing record (applied before filtering, then dropped)
     # (True = keep always; a list = keep only when the stored value is one of them)
     r["_keep"] = {k: raw[f"keep_{k}"] for k in ("status", "category") if raw.get(f"keep_{k}")}
+    r["_search_only"] = bool(raw.get("search_only"))
     return r
 
 
@@ -454,6 +455,18 @@ def run_adapters(adapters, db_records, known_juris, covered_adapters, run_date, 
                 h.update(status="ok", count=len(recs))
                 if len(recs) < len(raw):
                     h["error"] = f"{len(raw) - len(recs)} malformed records skipped"
+                n_so = sum(1 for x in raw if isinstance(x, dict) and x.get("search_only"))
+                refused = False
+                try:
+                    with open(os.path.join(workdir, f"{key}.log"), errors="replace") as lf:
+                        refused = "detail pages refused" in lf.read()
+                except OSError:
+                    pass
+                if n_so or refused:
+                    h["partial"] = n_so or True
+                    h["error"] = (f"portal refused detail pages; {n_so} new records from search results only "
+                                  f"(no acreage, applicant or hearings); status updates for existing records unavailable, "
+                                  f"kept as stored")
             except Exception as e:  # noqa: BLE001
                 h["error"] = f"bad output: {e}"[:400]
         log(f"adapter {key}: {h['status']} count={h['count']} {h['seconds']}s {h['error'] or ''}")
@@ -949,7 +962,7 @@ def build_digest(records, new_ids, changes, health, run_date, enrich_info):
             if d and run_date <= d <= end:
                 upcoming.append(digest_item(r, h))
     upcoming.sort(key=lambda x: (x["next_hearing"]["date"], x["jurisdiction"] or "", x["app_num"] or ""))
-    problems = [h for h in health if h["status"] != "ok" or h["count"] == 0]
+    problems = [h for h in health if h["status"] != "ok" or h["count"] == 0 or h.get("partial")]
     return {
         "title": "ELC Rezoning Tracker Weekly Digest",
         "run_date": iso(run_date),
@@ -1055,6 +1068,8 @@ def digest_text(d):
         j = ", ".join(h.get("jurisdictions") or []) or h["adapter"]
         if h["status"] != "ok":
             out.append(f"  FAILED  {h['adapter']} ({j}): {h.get('error') or 'unknown error'}")
+        elif h.get("partial"):
+            out.append(f"  PARTIAL {h['adapter']} ({j}): {h.get('error')}")
         else:
             out.append(f"  ZERO    {h['adapter']} ({j}): returned 0 records "
                        f"(since {h.get('since')}, {h.get('refresh_count')} refresh ids)")
@@ -1121,6 +1136,14 @@ def main(argv=None):
     fetched = len(fresh)
     fresh = [r for r in fresh if r["category"] in CATEGORIES]
     existing = {r.get("id") or rec_id(r): r for r in db_records if r.get("jurisdiction")}
+    # a search-results-only row (portal refused the detail page) never replaces what the
+    # database already holds for that case; it only adds cases the database does not have
+    n_so_dup = sum(1 for r in fresh if r.get("_search_only") and rec_id(r) in existing)
+    fresh = [r for r in fresh if not (r.get("_search_only") and rec_id(r) in existing)]
+    for r in fresh:
+        r.pop("_search_only", None)
+    if n_so_dup:
+        log(f"search-only rows for cases already in the database ignored: {n_so_dup}")
     try:
         addr_info = parcels_by_address(fresh, existing)
     except Exception as e:  # noqa: BLE001

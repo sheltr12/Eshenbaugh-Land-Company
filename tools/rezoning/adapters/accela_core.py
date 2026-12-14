@@ -923,8 +923,9 @@ def make_fetch(cfg: dict, build: Callable[[dict, dict, ACA], dict | None]):
                         break
                 else:
                     log(f"[{cfg['jurisdiction']}] refresh id not found: {num}")
-        out = []
-        for num, r in seen.items():
+        def full_record(num, r):
+            """Detail page + workflow -> finished record, or None. Raises Blocked when the
+            portal refuses the detail page."""
             try:
                 # always (re)load the detail page right before its workflow call: ACA keeps the
                 # "current record" for GetProcessingData in the server-side session.
@@ -934,10 +935,10 @@ def make_fetch(cfg: dict, build: Callable[[dict, dict, ACA], dict | None]):
                     d = aca.detail_from_html(r["_html"], r.get("url") or aca.home_url, workflow=False)
                 else:
                     log(f"[{cfg['jurisdiction']}] no detail link for {num}; skipping")
-                    continue
+                    return None
                 pre = cfg.get("prefilter")
                 if pre is not None and not pre(r, d):
-                    continue
+                    return None
                 d["workflow"] = []
                 if cfg.get("workflow", True):
                     try:
@@ -946,19 +947,99 @@ def make_fetch(cfg: dict, build: Callable[[dict, dict, ACA], dict | None]):
                         log(f"  workflow fetch failed for {num}: {e}")
                 rec = build(r, d, aca)
                 if rec is None:
-                    continue
+                    return None
                 if not r.get("_refresh") and rec.get("filed_date") and rec["filed_date"] < since:
-                    continue
-                out.append(finalize(rec, cfg))
+                    return None
+                return finalize(rec, cfg)
             except Blocked:
                 raise
             except Exception as e:  # noqa: BLE001
                 log(f"[{cfg['jurisdiction']}] failed on {num}: {type(e).__name__}: {e}")
+                return None
+
+        refresh_set = set(refresh)
+        out = []
+        blocked_at = None
+        n_search_only = 0
+        for num, r in seen.items():
+            # once the portal refuses detail pages, stop asking for them (except a single-hit
+            # search whose detail HTML is already in hand)
+            if blocked_at is None or r.get("_html"):
+                try:
+                    rec = full_record(num, r)
+                    if rec is not None:
+                        out.append(rec)
+                    continue
+                except Blocked as e:
+                    if blocked_at is None:
+                        blocked_at = str(e)
+                        log(f"[{cfg['jurisdiction']}] detail pages refused ({e}); "
+                            f"keeping search results only for the remaining candidates")
+            if num in refresh_set or r.get("_refresh"):
+                continue  # already in the database: keep its stored details and status
+            rec = search_only_record(r, cfg, since)
+            if rec is not None:
+                out.append(rec)
+                n_search_only += 1
         log(f"[{cfg['jurisdiction']}] {len(out)} in-scope records ({len(seen)} candidates) "
-            f"in {time.time() - t0:.0f}s")
+            f"in {time.time() - t0:.0f}s"
+            + (f"; {n_search_only} from search results only (detail pages refused)" if blocked_at else ""))
         return out
 
     return fetch
+
+
+_SO_SKIP = re.compile(r"non[- ]?substantial|\bNS[- ]?mod|scrivener|text (?:amendment|change)|"
+                      r"no change in (?:approved )?entitlements|development agreement|\bDA amendment|"
+                      r"\b(?:TMP|draft)\b", re.I)
+
+
+def _guess_category(*texts) -> str | None:
+    t = " ".join(x for x in texts if x).lower()
+    if re.search(r"\b(cpa|comp(?:rehensive)? plan|fluma?|future land use|land use (?:map|amend))", t):
+        return "Comp Plan Amendment"
+    if re.search(r"\b(pd|pud|mpud|rpud|cpd|pdd|planned (?:unit )?development|major mod)", t):
+        return "PD"
+    if "rezon" in t or "zoning map" in t or "zoning change" in t or "district change" in t:
+        return "Rezoning"
+    return None
+
+
+def search_only_record(row: dict, cfg: dict, since: str, category: str | None = None) -> dict | None:
+    """A new application whose detail page the portal refused: keep what the search results
+    row shows (number, type, date, project name, description, address, status). Acreage,
+    parcels, applicant and hearings stay empty; the pipeline's address-to-parcel lookup fills
+    parcel and acreage where it can."""
+    num = row.get("app_num")
+    if not num:
+        return None
+    if row.get("date") and row["date"] < since:
+        return None
+    cat = category or (cfg.get("types") or {}).get(row.get("_tval"))
+    if cat is None:
+        cat = _guess_category(row.get("type"), row.get("project_name"), row.get("description"))
+    if cat is None:
+        return None
+    if _SO_SKIP.search(" ".join(x for x in (row.get("type"), row.get("project_name"),
+                                              row.get("description")) if x)):
+        return None  # administrative amendments the adapters normally skip
+    rec = {
+        "jurisdiction": cfg["jurisdiction"], "county": cfg["county"], "app_num": num,
+        "category": cat, "app_type": row.get("type"),
+        "project_name": row.get("project_name"),
+        "description": one_line(row.get("description")),
+        "applicant": None, "parcel_ids": [],
+        "address": one_line(clean_address(row.get("address"))),
+        "acres": None, "from_zoning": None, "to_zoning": None, "from_flu": None, "to_flu": None,
+        "filed_date": row.get("date"), "status_raw": row.get("status"), "hearings": [],
+        "decision_date": None, "url": row.get("url"), "docs_url": None, "lat": None, "lon": None,
+        "source": f"{cfg['source']} (search results only; detail page refused)",
+    }
+    out = finalize(rec, cfg)
+    out["keep_status"] = True     # never let a search row overwrite a stored status
+    out["keep_category"] = True
+    out["search_only"] = True     # counted by the pipeline for SOURCE HEALTH
+    return out
 
 
 SCHEMA_KEYS = ["jurisdiction", "county", "app_num", "category", "app_type", "project_name", "description",

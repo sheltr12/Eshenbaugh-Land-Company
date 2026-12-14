@@ -496,17 +496,30 @@ def fetch(since, refresh):
     log(f"{len(seen)} Accela candidates")
 
     details = {}
+    blocked = None
     for num, r in seen.items():
         if not r.get("url"):
             continue
         try:
             details[num] = aca.detail(r["url"], workflow=True)
-        except C.Blocked:
-            raise
+        except C.Blocked as e:
+            blocked = e
+            log(f"detail pages refused ({e}); keeping search results only for the remaining candidates")
+            break
         except Exception as e:  # noqa: BLE001
             log(f"{num}: detail failed ({type(e).__name__}: {e})")
+    so_recs = []
+    if blocked is not None:
+        cfg = {"jurisdiction": JURISDICTIONS[0], "county": "Brevard", "source": SOURCE, "types": TYPES}
+        for num, r in seen.items():
+            if num in details or r.get("_refresh"):
+                continue  # already in the database: keep its stored details and status
+            rec = C.search_only_record(r, cfg, since)
+            if rec is not None:
+                so_recs.append(rec)
+        log(f"{len(so_recs)} records from search results only (detail pages refused)")
     if not details:
-        return []
+        return so_recs
 
     dates = [r.get("date") for r in seen.values() if r.get("date")] + \
         [C.earliest_workflow_date(d) for d in details.values() if C.earliest_workflow_date(d)]
@@ -545,6 +558,7 @@ def fetch(since, refresh):
             if isinstance(v, str) and not v.strip():
                 rec[k] = None
         out.append(rec)
+    out += so_recs
     log(f"{len(out)} records in {time.time() - t0:.0f}s")
     return out
 
