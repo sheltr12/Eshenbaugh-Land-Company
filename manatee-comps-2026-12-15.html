@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Manatee County Vacant Land Comps &mdash; 2026-12-15</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<style>
+:root{--ink:#1a2b3c;--accent:#2e6b4f;--line:#dfe4e8;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f6f8f9}
+header{background:var(--accent);color:#fff;padding:16px 22px}
+header h1{margin:0;font-size:19px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+#map{height:60vh;min-height:420px;width:100%}
+.wrap{padding:14px 18px 40px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef3f0;position:sticky;top:0}
+tr:nth-child(even){background:#fafbfc}
+a{color:var(--accent)}
+.num{text-align:right;white-space:nowrap}
+.pop b{color:var(--accent)}
+.pop{font-size:12.5px;line-height:1.5}
+.legend{font-size:12px;color:#5a6b7a;margin:8px 0}
+.lbl{font-size:10.5px;padding:1px 4px;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
+</style></head><body>
+<header><h1>Manatee County Vacant Land Comps</h1><p>Run date 2026-12-15 &middot; Sale dates 2026-09-30 to 2026-10-19 &middot; &gt;0.5 ac &amp; &gt;$500k &middot; 5 new comps &middot; Source: Manatee County PA sales file + PA GIS</p></header>
+<div id="map"></div>
+<div class="wrap">
+<p class="legend">Click any marker for full detail. Coordinates are exact parcel centroids from the Manatee County PA GIS endpoint, not geocoded addresses.<span class="dot" style="background:#1f9d55"></span>Vacant land deed<span class="dot" style="background:#e8871e"></span>Mixed deed (vacant + improved parcels &mdash; price includes improvements)</p>
+<table id="tbl"><thead><tr>
+<th>#</th><th>Sale Date</th><th>Address</th><th>Grantor (Seller)</th><th>Grantee (Buyer)</th>
+<th class="num">Price</th><th class="num">Acres</th><th class="num">$/Acre</th><th>Deed</th><th>Land Use</th><th>Zoning</th><th>Parcel ID</th><th>Book/Page</th><th>PA Page</th><th>Notes</th>
+</tr></thead><tbody></tbody></table>
+</div>
+<script>
+var comps=[{"parcel_id": "608576009", "property_name": "9869 HIDDEN HAMMOCK LOOP, PARRISH, FL 34219", "address": "9869 HIDDEN HAMMOCK LOOP, PARRISH, FL 34219", "sale_date": "Sep 30 2026", "sale_date_iso": "2026-09-30", "price": 1824700, "acreage": 3.2713, "price_per_acre": 557790, "transaction_type": "Sale", "grantor": "WAOFT LLC", "grantee": "ASHTON TAMPA RESIDENTIAL LLC", "deed_type": "SW", "property_type": "Land", "zoning": null, "land_use": "Vacant Residential Platted (1554)", "source": "Manatee County PA", "county": "Manatee", "county_fips": "12081", "date_added": "2026-12-15", "lat": 27.6183997, "lon": -82.4646255, "aerial": "https://www.manateepao.gov/parcel/?parid=608576009", "book_page": "202641120327", "elc_deal": null, "comments": "15 parcels under one deed (Instrument 202641120327); summed acreage 3.2713. Primary 608576009. Also incl: 608570459 (Vacant Residential Platted ~0.1994ac); 608570659 (Vacant Residential Platted ~0.1983ac); 608570709 (Vacant Residential Platted ~0.2079ac); 608571459 (Vacant Residential Platted ~0.2089ac); 608572559 (Vacant Residential Platted ~0.1791ac); 608572609 (Vacant Residential Platted ~0.1791ac); 608572659 (Vacant Residential Platted ~0.1906ac); 608572759 (Vacant Residential Platted ~0.2281ac) (+6 more) Homebuilder lot takedown."}, {"parcel_id": "6627700054", "property_name": "7010 15TH ST E, SARASOTA, FL 34243", "address": "7010 15TH ST E, SARASOTA, FL 34243", "sale_date": "Oct 09 2026", "sale_date_iso": "2026-10-09", "price": 4100000, "acreage": 2.52, "price_per_acre": 1626984, "transaction_type": "Sale", "grantor": "DESSY, MARK J", "grantee": "7010 15TH ST LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "Vacant Industrial (1555)", "source": "Manatee County PA", "county": "Manatee", "county_fips": "12081", "date_added": "2026-12-15", "lat": 27.4162088, "lon": -82.5477754, "aerial": "https://www.manateepao.gov/parcel/?parid=6627700054", "book_page": "202641121224", "elc_deal": null, "comments": "Single-parcel deed (Instrument 202641121224)."}, {"parcel_id": "400518659", "property_name": "11825 FULL MOON LOOP, PARRISH, FL 34219", "address": "11825 FULL MOON LOOP, PARRISH, FL 34219", "sale_date": "Oct 14 2026", "sale_date_iso": "2026-10-14", "price": 1424700, "acreage": 1.9386, "price_per_acre": 734912, "transaction_type": "Sale", "grantor": "FORTRESS INVESTORS MANAGEMENT LLC", "grantee": "WEEKLEY HOMES LLC", "deed_type": "SW", "property_type": "Land", "zoning": null, "land_use": "Vacant Residential Platted (1554)", "source": "Manatee County PA", "county": "Manatee", "county_fips": "12081", "date_added": "2026-12-15", "lat": 27.6114141, "lon": -82.4363468, "aerial": "https://www.manateepao.gov/parcel/?parid=400518659", "book_page": "202641119775", "elc_deal": null, "comments": "15 parcels under one deed (Instrument 202641119775); summed acreage 1.9386. Primary 400518659. Also incl: 400509009 (Vacant Residential Platted ~0.0738ac); 400509059 (Vacant Residential Platted ~0.0512ac); 400509109 (Vacant Residential Platted ~0.0512ac); 400509159 (Vacant Residential Platted ~0.0673ac); 400509459 (Vacant Residential Platted ~0.0515ac); 400509509 (Vacant Residential Platted ~0.0512ac); 400509559 (Vacant Residential Platted ~0.0726ac); 400514659 (Vacant Residential Platted ~0.134ac) (+6 more) Homebuilder lot takedown."}, {"parcel_id": "394674859", "property_name": "11561 VIOLET JASPER DR, PARRISH, FL 34219", "address": "11561 VIOLET JASPER DR, PARRISH, FL 34219", "sale_date": "Oct 15 2026", "sale_date_iso": "2026-10-15", "price": 859500, "acreage": 2.283, "price_per_acre": 376478, "transaction_type": "Sale", "grantor": "MILLROSE PROPERTIES FLORIDA II LLC", "grantee": "LENNAR HOMES LLC", "deed_type": "SW", "property_type": "Land", "zoning": null, "land_use": "Vacant Residential Platted (1554)", "source": "Manatee County PA", "county": "Manatee", "county_fips": "12081", "date_added": "2026-12-15", "lat": 27.6298239, "lon": -82.4410027, "aerial": "https://www.manateepao.gov/parcel/?parid=394674859", "book_page": "202641121047", "elc_deal": null, "comments": "20 parcels under one deed (Instrument 202641121047); summed acreage 2.283. Primary 394674859. Also incl: 394674759 (Vacant Residential Platted ~0.1377ac); 394674809 (Vacant Residential Platted ~0.1502ac); 394686309 (Vacant Residential Platted ~0.1019ac); 394686359 (Vacant Residential Platted ~0.0551ac); 394686409 (Vacant Residential Platted ~0.0496ac); 394686459 (Vacant Residential Platted ~0.0496ac); 394686509 (Vacant Residential Platted ~0.0551ac); 394686559 (Vacant Residential Platted ~0.1019ac) (+11 more) Homebuilder lot takedown."}, {"parcel_id": "526002709", "property_name": "1126 143RD ST NE, BRADENTON, FL 34212", "address": "1126 143RD ST NE, BRADENTON, FL 34212", "sale_date": "Oct 19 2026", "sale_date_iso": "2026-10-19", "price": 600000, "acreage": 1.6546, "price_per_acre": 362625, "transaction_type": "Sale", "grantor": "WEOTT, PAUL CHRISTOPHER", "grantee": "MANNELLA, FREDERICK A", "deed_type": "TD", "property_type": "Land", "zoning": null, "land_use": "Vacant Residential Platted (1554)", "source": "Manatee County PA", "county": "Manatee", "county_fips": "12081", "date_added": "2026-12-15", "lat": 27.5191523, "lon": -82.3971915, "aerial": "https://www.manateepao.gov/parcel/?parid=526002709", "book_page": "202641121088", "elc_deal": null, "comments": "Single-parcel deed (Instrument 202641121088)."}];
+var map=L.map('map');
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:0.7}).addTo(map);
+var money=function(n){return n==null?'\u2014':'$'+Number(n).toLocaleString();};
+var esc=function(s){return s==null?'\u2014':String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+var grp=L.featureGroup().addTo(map);
+comps.forEach(function(c,i){
+  var pop='<div class="pop"><b>#'+(i+1)+' \u00b7 '+money(c.price)+'</b><br/>'+esc(c.address)+'<br/><br/>'
+   +'<b>Grantor:</b> '+esc(c.grantor)+'<br/>'
+   +'<b>Grantee:</b> '+esc(c.grantee)+'<br/>'
+   +'<b>Sale date:</b> '+esc(c.sale_date)+'<br/>'
+   +'<b>Acreage:</b> '+c.acreage+' ac<br/>'
+   +'<b>$/acre:</b> '+money(c.price_per_acre)+'<br/>'
+   +'<b>Deed type:</b> '+esc(c.deed_type)+'<br/>'
+   +'<b>Land use:</b> '+esc(c.land_use)+'<br/>'
+   +'<b>Zoning:</b> '+esc(c.zoning)+'<br/>'
+   +'<b>Parcel:</b> '+esc(c.parcel_id)+'<br/>'
+   +'<b>Book/Page:</b> '+esc(c.book_page)+'<br/>'
+   +(c.comments?('<b>Notes:</b> '+esc(c.comments)+'<br/>'):'')
+   +'<a href="'+c.aerial+'" target="_blank" rel="noopener">Open PA parcel page \u2192</a></div>';
+  if(c.lat==null||c.lon==null) return;
+  var mixed=/^MIXED/.test(c.comments||'');var m=L.circleMarker([c.lat,c.lon],{radius:Math.max(7,Math.min(16,5+Math.log10(c.price)-3)),color:'#fff',weight:2,fillColor:mixed?'#e8871e':'#1f9d55',fillOpacity:.95}).addTo(grp).bindPopup(pop,{maxWidth:340});
+  m.bindTooltip('#'+(i+1)+' '+money(c.price),{permanent:comps.length<=60,direction:'top',offset:[0,-6],className:'lbl'});
+});
+if(grp.getLayers().length) map.fitBounds(grp.getBounds().pad(0.25)); else map.setView([27.95,-81.7],10);
+var tb=document.querySelector('#tbl tbody');
+comps.forEach(function(c,i){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(c.sale_date)+'</td><td>'+esc(c.address)+'</td>'
+   +'<td>'+esc(c.grantor)+'</td><td>'+esc(c.grantee)+'</td>'
+   +'<td class="num">'+money(c.price)+'</td><td class="num">'+c.acreage+'</td>'
+   +'<td class="num">'+money(c.price_per_acre)+'</td><td>'+esc(c.deed_type)+'</td>'
+   +'<td>'+esc(c.land_use)+'</td><td>'+esc(c.zoning)+'</td><td>'+esc(c.parcel_id)+'</td>'
+   +'<td>'+esc(c.book_page)+'</td>'
+   +'<td><a href="'+c.aerial+'" target="_blank" rel="noopener">link</a></td>'
+   +'<td>'+esc(c.comments)+'</td>';
+  tr.style.cursor='pointer';
+  tr.onclick=function(){ if(c.lat!=null) map.setView([c.lat,c.lon],16); };
+  tb.appendChild(tr);
+});
+</script></body></html>
