@@ -114,13 +114,15 @@ COMPS.forEach((c,i) => {
    </table>
    <a href="${esc(c.aerial)}" target="_blank" rel="noopener">Property Appraiser page ↗</a>`;
   c.parcels.forEach(p => {
+    if (p.lat == null || p.lon == null) return;
     bounds.push([p.lat,p.lon]);
     if (p.id === c.parcel_id) return;
     L.circleMarker([p.lat,p.lon],{radius:4,color:'#fff',weight:1,fillColor:'#c9542c',fillOpacity:.95})
       .bindTooltip(`${p.id} · ${p.acres} ac`).addTo(map).on('click',()=>focusComp(i));
   });
-  const m = L.marker([c.lat,c.lon],{icon:L.divIcon({className:'',html:`<div class="mk${multi?' lots':''}">${n}</div>`,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-12]}),title:c.address})
+  const m = (c.lat == null || c.lon == null) ? null : L.marker([c.lat,c.lon],{icon:L.divIcon({className:'',html:`<div class="mk${multi?' lots':''}">${n}</div>`,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-12]}),title:c.address})
     .bindPopup(popup,{maxWidth:320}).addTo(map).on('click',()=>highlight(i));
+  if (m) bounds.push([c.lat,c.lon]);
   markers.push(m);
 
   const el = document.createElement('article');
@@ -138,7 +140,7 @@ COMPS.forEach((c,i) => {
       <div><dt>OR Bk/Pg</dt><dd>${esc(c.book_page)}</dd></div>
       <div><dt>Parcel ID</dt><dd>${esc(c.parcel_id)}</dd></div>
     </dl>
-    <div class="note">${esc(c.land_use)} · ${esc(c.sub||'')} · Instr #${esc(c.instrument)}${multi?' · Also on deed: '+c.parcels.filter(p=>p.id!==c.parcel_id).map(p=>esc(p.id)).join(', '):''}</div>
+    <div class="note">${esc(c.land_use)} · ${esc(c.sub||'')} · Instr #${esc(c.instrument)}${c.lat==null?' · Not mapped: the Property Appraiser has no parcel centroid yet (new plat)':''}${multi?' · Also on deed: '+c.parcels.filter(p=>p.id!==c.parcel_id).map(p=>esc(p.id)).join(', '):''}</div>
     <div class="links"><a href="${esc(c.aerial)}" target="_blank" rel="noopener">Property Appraiser page ↗</a></div>`;
   el.addEventListener('click', e => { if (e.target.closest('a')) return; focusComp(i); });
   el.addEventListener('keydown', e => { if (e.key==='Enter') focusComp(i); });
@@ -150,10 +152,11 @@ function highlight(i){
 }
 function focusComp(i){
   const c = COMPS[i];
-  map.fitBounds(L.latLngBounds(c.parcels.map(p=>[p.lat,p.lon])).pad(.6),{maxZoom:17});
-  markers[i].openPopup(); highlight(i);
+  const pts = c.parcels.filter(p=>p.lat!=null&&p.lon!=null).map(p=>[p.lat,p.lon]);
+  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(.6),{maxZoom:17});
+  if (markers[i]) markers[i].openPopup(); highlight(i);
 }
-map.fitBounds(L.latLngBounds(bounds).pad(.15));
+if (bounds.length) map.fitBounds(L.latLngBounds(bounds).pad(.15));
 </script>
 </body>
 </html>
