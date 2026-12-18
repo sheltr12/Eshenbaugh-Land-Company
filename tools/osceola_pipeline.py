@@ -17,7 +17,7 @@ Sources (no browser needed):
   PA parcels   https://search.property-appraiser.org/api/v1/ParcelMarket (dorCode, totalAcres, lat/lon, Situs)
   Clerk        https://officialrecords.osceolaclerk.org/BrowserView/api/search  {BookType:'O',Book,Page} -> rec_date, file_num
 """
-import argparse, datetime, json, os, re, sys, urllib.request, urllib.error
+import argparse, datetime, html, json, os, re, sys, urllib.request, urllib.error
 from collections import defaultdict
 
 PA = 'https://search.property-appraiser.org/api/v1/'
@@ -97,8 +97,13 @@ def latest_patch_comps():
 
 def fix_addr(s):
     s = (s or '').strip()
-    m = re.match(r'(.*?)\s+(KISSIMMEE|SAINT CLOUD|ST CLOUD|CELEBRATION|DAVENPORT|HARMONY|ORLANDO|INTERCITY|HOLOPAW|KENANSVILLE|NARCOOSSEE|POINCIANA|HAINES CITY|LAKE BUENA VISTA)\s+FL\s+(\d{5})', s)
-    return f'{m.group(1).title()}, {m.group(2).title()}, FL {m.group(3)}' if m else s.title()
+    m = re.match(r'(.*?)\s*\b(KISSIMMEE|SAINT CLOUD|ST CLOUD|CELEBRATION|DAVENPORT|HARMONY|ORLANDO|INTERCITY|HOLOPAW|KENANSVILLE|NARCOOSSEE|POINCIANA|HAINES CITY|LAKE BUENA VISTA)\s+FL\s+(\d{5})', s)
+    if not m:
+        return s.title()
+    street = m.group(1).strip()
+    if street in ('', '0'):
+        return f'{m.group(2).title()}, FL {m.group(3)}'
+    return f'{street.title()}, {m.group(2).title()}, FL {m.group(3)}'
 
 
 def is_vac(p):
@@ -170,7 +175,12 @@ def main():
             continue
         addr_ok = lambda p: (p.get('Situs') or '').strip() and not (p.get('Situs') or '').strip().startswith('0 ')
         vac = [p for p in ps if is_vac(p)]
-        prim = max([p for p in vac if addr_ok(p)] or vac, key=lambda p: float(p['totalAcres'] or 0))
+        has_ll = lambda p: p.get('lat') not in (None, '') and p.get('lon') not in (None, '')
+        prim = max([p for p in vac if addr_ok(p) and has_ll(p)] or [p for p in vac if has_ll(p)] or [p for p in vac if addr_ok(p)] or vac,
+                   key=lambda p: float(p['totalAcres'] or 0))
+        llp = prim if has_ll(prim) else next((p for p in ps if has_ll(p)), None)
+        if llp is None:
+            print(f"WARN no PA centroid on any parcel of OR {r0['or_bk']}/{r0['or_pg']} ({', '.join(p['dsp_strap'].strip() for p in ps)})")
         rp = next(r for r in rows if r['strap'] == prim['strap'])
         dt = datetime.date.fromisoformat(rp['dos'][:10])
         ac = round(acres, 3)
@@ -182,19 +192,19 @@ def main():
                   + '. Acreage is the sum of PA-assessed acreage across all parcels.' + tail)
         else:
             cm = f'Single-parcel deed (OR {bp}, Instr #{inst}, recorded {rd}).' + tail
-        nm = lambda s: ', '.join(t.strip() for t in norm(s).split(',') if t.strip())
+        nm = lambda s: ', '.join(t.strip() for t in norm(html.unescape(html.unescape(s or ''))).split(',') if t.strip())
         c = dict(parcel_id=prim['dsp_strap'].strip(), property_name=fix_addr(prim['Situs']), address=fix_addr(prim['Situs']),
                  sale_date=dt.strftime('%b %d %Y'), sale_date_iso=dt.isoformat(), price=int(price), acreage=ac,
                  price_per_acre=round(price / ac), transaction_type='Sale',
                  grantor=nm(rp.get('all_grantors') or rp['grantors']), grantee=nm(rp.get('all_grantees') or rp['grantees']),
                  deed_type=rp['trns_cd'], property_type='Land', zoning=None, land_use=prim['dorDesc'].strip(),
                  source='Osceola County PA', county='Osceola', county_fips='12097', date_added=run,
-                 lat=round(float(prim['lat']), 6), lon=round(float(prim['lon']), 6),
+                 lat=round(float(llp['lat']), 6) if llp else None, lon=round(float(llp['lon']), 6) if llp else None,
                  aerial=f"https://search.property-appraiser.org/Search/MainSearch?pin={prim['strap'].strip()}",
                  book_page=bp, elc_deal=None, comments=cm)
         c['_x'] = dict(rec_date=rd, instrument=inst, sub=prim.get('subName'), pset=frozenset(p['strap'] for p in ps),
                        parcels=[dict(id=p['dsp_strap'].strip(), acres=float(p['totalAcres'] or 0), use=p['dorDesc'].strip(),
-                                     lat=float(p['lat']), lon=float(p['lon']), pin=p['strap'].strip()) for p in ps])
+                                     lat=float(p['lat']) if has_ll(p) else None, lon=float(p['lon']) if has_ll(p) else None, pin=p['strap'].strip()) for p in ps])
         cands.append(c)
 
     # same parcels deeded twice on the same sale date (double close): keep the later deed only
