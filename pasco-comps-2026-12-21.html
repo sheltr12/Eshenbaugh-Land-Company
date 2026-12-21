@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pasco County Vacant Land Comps | 2026-12-21</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<style>
+:root{--ink:#1a2b3c;--accent:#2e6b4f;--line:#dfe4e8;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f6f8f9}
+header{background:var(--accent);color:#fff;padding:16px 22px}
+header h1{margin:0;font-size:19px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+#map{height:60vh;min-height:420px;width:100%}
+.wrap{padding:14px 18px 40px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef3f0;position:sticky;top:0}
+tr:nth-child(even){background:#fafbfc}
+a{color:var(--accent)}
+.num{text-align:right;white-space:nowrap}
+.pop b{color:var(--accent)}
+.pop{font-size:12.5px;line-height:1.5}
+.legend{font-size:12px;color:#5a6b7a;margin:8px 0}
+</style></head><body>
+<header><h1>Pasco County Vacant Land Comps</h1><p>Run date 2026-12-21 &middot; Sale dates Oct 2026 to Dec 2026 (recorded OR Bk 11511 to 11546) &middot; &gt;0.5 ac &amp; &gt;$500k &middot; 6 new comps &middot; Source: Pasco County Property Appraiser</p></header>
+<div id="map"></div>
+<div class="wrap">
+<p class="legend">Click any marker for full detail. Coordinates are exact parcel centroids from the Pasco County PA GIS endpoint, not geocoded addresses.</p>
+<table id="tbl"><thead><tr>
+<th style="cursor:pointer" title="Click to sort">#</th><th style="cursor:pointer" title="Click to sort">Sale Date</th><th style="cursor:pointer" title="Click to sort">Address</th><th style="cursor:pointer" title="Click to sort">Grantor (Seller)</th><th style="cursor:pointer" title="Click to sort">Grantee (Buyer)</th>
+<th class="num" style="cursor:pointer" title="Click to sort">Price</th><th class="num" style="cursor:pointer" title="Click to sort">Acres</th><th class="num" style="cursor:pointer" title="Click to sort">$/Acre</th><th style="cursor:pointer" title="Click to sort">Deed</th><th style="cursor:pointer" title="Click to sort">Land Use</th><th style="cursor:pointer" title="Click to sort">Zoning</th><th style="cursor:pointer" title="Click to sort">Parcel ID</th><th style="cursor:pointer" title="Click to sort">Book/Page</th><th style="cursor:pointer" title="Click to sort">PA Page</th><th style="cursor:pointer" title="Click to sort">Notes</th>
+</tr></thead><tbody></tbody></table>
+</div>
+<script>
+var comps=[{"parcel_id": "04-26-16-0030-05500-0010", "property_name": "6020 INDIANA AVENUE, NEW PORT RICHEY, FL 34653", "address": "6020 INDIANA AVENUE, NEW PORT RICHEY, FL 34653", "sale_date": "Oct 28 2026", "sale_date_iso": "2026-10-28", "price": 22157600.0, "acreage": 1.851, "price_per_acre": 11970610, "transaction_type": "Sale", "grantor": null, "grantee": "EZT TIC LLC & SILVER DRMCTR TIC LLC & GOLD DRMCTR TIC LLC & MF GROUP LLC", "deed_type": "Warranty Deed", "property_type": "Land", "zoning": "000O", "land_use": "07400-Nursing Home", "source": "Pasco County PA", "county": "Pasco", "county_fips": "12101", "date_added": "2026-12-21", "lat": 28.2529974280339, "lon": -82.71497588747245, "aerial": "https://search.pascopa.com/parcel.aspx?parcel=1626040030055000010", "book_page": "11523/0591", "elc_deal": null, "comments": "Instrument 2026207776, OR 11523/0591; 3 parcels under one deed; also includes: 04-26-16-0030-05600-0050 (Vacant Comm ~0.322ac), 04-26-16-0030-05600-0110 (Store/Off/Res ~0.138ac); acreage is GIS polygon sum; Companion deed: this parcel was conveyed again by the next instrument 2026207777 (OR 11523/0596, already in database); grantee inferred as the grantor of that deed; grantor of this deed not shown by the PA; flagged vacant only by secondary parcel 04-26-16-0030-05600-0050 (Vacant Comm); improved nursing home on primary parcel"}, {"parcel_id": "18-26-17-0130-03100-0080", "property_name": "10303 FANNING SPRINGS LANE, NEW PORT RICHEY, FL 34655", "address": "10303 FANNING SPRINGS LANE, NEW PORT RICHEY, FL 34655", "sale_date": "Dec 01 2026", "sale_date_iso": "2026-12-01", "price": 2477500.0, "acreage": 3.406, "price_per_acre": 727393, "transaction_type": "Sale", "grantor": "HAWK LONGLEAF LLC", "grantee": "HOMES BY WEST BAY LLC", "deed_type": "Warranty Deed", "property_type": "Land", "zoning": "MPUD", "land_use": "00000-Vacant", "source": "Pasco County PA", "county": "Pasco", "county_fips": "12101", "date_added": "2026-12-21", "lat": 28.218004683966978, "lon": -82.63750656295346, "aerial": "https://search.pascopa.com/parcel.aspx?parcel=1726180130031000080", "book_page": "11542/1485", "elc_deal": null, "comments": "Instrument 2026230897, OR 11542/1485; 19 parcels under one deed; also includes: 18-26-17-0130-02700-0010 (~0.166ac), 18-26-17-0130-02700-0020 (~0.166ac), 18-26-17-0130-02700-0030 (~0.166ac), 18-26-17-0130-02700-0040 (~0.165ac), 18-26-17-0130-03100-0020 (~0.195ac), 18-26-17-0130-03100-0030 (~0.198ac), 18-26-17-0130-03100-0040 (~0.167ac), 18-26-17-0130-03100-0050 (~0.166ac), 18-26-17-0130-03100-0060 (~0.165ac), 18-26-17-0130-03100-0070 (~0.167ac), 18-26-17-0130-03100-0090 (~0.177ac), 18-26-17-0130-03100-0100 (~0.169ac), 18-26-17-0130-03100-0110 (~0.167ac), 18-26-17-0130-03100-0120 (~0.167ac), 18-26-17-0130-03100-0130 (~0.167ac), 18-26-17-0130-03100-0140 (~0.17ac), 18-26-17-0130-03100-0150 (~0.192ac), 18-26-17-0130-03100-0160 (~0.233ac); acreage is GIS polygon sum; PA publishes sale month/year only for this deed (12/2026); sale_date set to the 1st of that month"}, {"parcel_id": "20-25-18-0010-00000-9060", "property_name": "17445 CRISP APPLE LANE, LAND O LAKES, FL 34638", "address": "17445 CRISP APPLE LANE, LAND O LAKES, FL 34638", "sale_date": "Dec 01 2026", "sale_date_iso": "2026-12-01", "price": 1234100.0, "acreage": 1.402, "price_per_acre": 880243, "transaction_type": "Sale", "grantor": "DFC ANGELINE LLC", "grantee": "DREAM FINDERS HOMES LLC", "deed_type": "Warranty Deed", "property_type": "Land", "zoning": "MPUD", "land_use": "00000-Vacant", "source": "Pasco County PA", "county": "Pasco", "county_fips": "12101", "date_added": "2026-12-21", "lat": 28.296724396336888, "lon": -82.52760691081889, "aerial": "https://search.pascopa.com/parcel.aspx?parcel=1825200010000009060", "book_page": "11540/3665", "elc_deal": null, "comments": "Instrument 2026229282, OR 11540/3665; 8 parcels under one deed; also includes: 20-25-18-0010-00000-9530 (~0.166ac), 20-25-18-0010-00000-9540 (~0.166ac), 20-25-18-0010-00000-9550 (~0.166ac), 20-25-18-0010-00000-9730 (~0.166ac), 20-25-18-0010-00000-9750 (~0.186ac), 20-25-18-0010-00000-9790 (~0.166ac), 20-25-18-0010-00000-9970 (~0.17ac); acreage is GIS polygon sum; PA publishes sale month/year only for this deed (12/2026); sale_date set to the 1st of that month"}, {"parcel_id": "06-25-20-0070-02000-0080", "property_name": "12388 TREELINE RIDGE AVENUE, SAN ANTONIO, FL 33576", "address": "12388 TREELINE RIDGE AVENUE, SAN ANTONIO, FL 33576", "sale_date": "Dec 01 2026", "sale_date_iso": "2026-12-01", "price": 1174300.0, "acreage": 1.39, "price_per_acre": 844820, "transaction_type": "Sale", "grantor": "LD HILLCREST LLC", "grantee": "DREAM FINDERS HOMES LLC", "deed_type": "Warranty Deed", "property_type": "Land", "zoning": "MPUD", "land_use": "00000-Vacant", "source": "Pasco County PA", "county": "Pasco", "county_fips": "12101", "date_added": "2026-12-21", "lat": 28.333144504373582, "lon": -82.34976715221285, "aerial": "https://search.pascopa.com/parcel.aspx?parcel=2025060070020000080", "book_page": "11541/0486", "elc_deal": null, "comments": "Instrument 2026229541, OR 11541/0486; 9 parcels under one deed; also includes: 06-25-20-0070-01500-0050 (~0.131ac), 06-25-20-0070-01500-0060 (~0.131ac), 06-25-20-0070-01500-0070 (~0.131ac), 06-25-20-0070-01500-0080 (~0.131ac), 06-25-20-0070-02000-0030 (~0.155ac), 06-25-20-0070-02000-0070 (~0.154ac), 06-25-20-0070-02500-0030 (~0.186ac), 06-25-20-0070-02500-0040 (~0.184ac); acreage is GIS polygon sum; PA publishes sale month/year only for this deed (12/2026); sale_date set to the 1st of that month"}, {"parcel_id": "10-24-17-0020-00000-0850", "property_name": "17605 LIPPIZAN LANE, HUDSON, FL 34667", "address": "17605 LIPPIZAN LANE, HUDSON, FL 34667", "sale_date": "Dec 11 2026", "sale_date_iso": "2026-12-11", "price": 959900.0, "acreage": 3.466, "price_per_acre": 276947, "transaction_type": "Sale", "grantor": "LGI HOMES-FLORIDA LLC", "grantee": "MATTOS JARRED CHRISTOPHER & KAITLYN MARIE", "deed_type": "Warranty Deed", "property_type": "Land", "zoning": "MPUD", "land_use": "00000-Vacant", "source": "Pasco County PA", "county": "Pasco", "county_fips": "12101", "date_added": "2026-12-21", "lat": 28.410671669740022, "lon": -82.59424815143558, "aerial": "https://search.pascopa.com/parcel.aspx?parcel=1724100020000000850", "book_page": "11542/3925", "elc_deal": null, "comments": "Instrument 2026231425, OR 11542/3925; single parcel deed; acreage is GIS polygon sum"}, {"parcel_id": "01-24-17-0000-00100-0252", "property_name": "15526 COUNTY LINE ROAD, SPRING HILL, FL 34610", "address": "15526 COUNTY LINE ROAD, SPRING HILL, FL 34610", "sale_date": "Nov 01 2026", "sale_date_iso": "2026-11-01", "price": 650000.0, "acreage": 2.022, "price_per_acre": 321464, "transaction_type": "Sale", "grantor": "AMARSINGH FAMILY REVOCABLE TRUST", "grantee": "SEG LAND HOLDINGS LLC", "deed_type": "Warranty Deed", "property_type": "Land", "zoning": "00C2", "land_use": "02500-Service Shops", "source": "Pasco County PA", "county": "Pasco", "county_fips": "12101", "date_added": "2026-12-21", "lat": 28.43324110796825, "lon": -82.55849010403644, "aerial": "https://search.pascopa.com/parcel.aspx?parcel=1724010000001000252", "book_page": "11540/3763", "elc_deal": null, "comments": "Instrument 2026229318, OR 11540/3763; 2 parcels under one deed; also includes: 01-24-17-0000-00100-0250 (Vacant Comm ~1.011ac); acreage is GIS polygon sum; PA publishes sale month/year only for this deed (11/2026); sale_date set to the 1st of that month"}];
+var map=L.map('map');
+L.esri.basemapLayer('Imagery').addTo(map);
+L.esri.basemapLayer('ImageryLabels').addTo(map);
+var money=function(n){return n==null?'n/a':'$'+Number(n).toLocaleString();};
+var esc=function(s){return s==null?'n/a':String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+var grp=L.featureGroup().addTo(map);
+comps.forEach(function(c,i){
+  var pop='<div class="pop"><b>#'+(i+1)+' \u00b7 '+money(c.price)+'</b><br/>'+esc(c.address)+'<br/><br/>'
+   +'<b>Grantor:</b> '+esc(c.grantor)+'<br/>'
+   +'<b>Grantee:</b> '+esc(c.grantee)+'<br/>'
+   +'<b>Sale date:</b> '+esc(c.sale_date)+'<br/>'
+   +'<b>Acreage:</b> '+c.acreage+' ac<br/>'
+   +'<b>$/acre:</b> '+money(c.price_per_acre)+'<br/>'
+   +'<b>Deed type:</b> '+esc(c.deed_type)+'<br/>'
+   +'<b>Land use:</b> '+esc(c.land_use)+'<br/>'
+   +'<b>Zoning:</b> '+esc(c.zoning)+'<br/>'
+   +'<b>Parcel:</b> '+esc(c.parcel_id)+'<br/>'
+   +'<b>Book/Page:</b> '+esc(c.book_page)+'<br/>'
+   +(c.comments?('<b>Notes:</b> '+esc(c.comments)+'<br/>'):'')
+   +'<a href="'+c.aerial+'" target="_blank" rel="noopener">Open PA parcel page \u2192</a></div>';
+  if(c.lat==null||c.lon==null) return;
+  var m=L.marker([c.lat,c.lon]).addTo(grp).bindPopup(pop,{maxWidth:340});
+  m.bindTooltip('#'+(i+1)+' '+money(c.price));
+});
+if(grp.getLayers().length) map.fitBounds(grp.getBounds().pad(0.25)); else map.setView([28.8,-81.2],9);
+var tb=document.querySelector('#tbl tbody');
+comps.forEach(function(c,i){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(c.sale_date)+'</td><td>'+esc(c.address)+'</td>'
+   +'<td>'+esc(c.grantor)+'</td><td>'+esc(c.grantee)+'</td>'
+   +'<td class="num">'+money(c.price)+'</td><td class="num">'+c.acreage+'</td>'
+   +'<td class="num">'+money(c.price_per_acre)+'</td><td>'+esc(c.deed_type)+'</td>'
+   +'<td>'+esc(c.land_use)+'</td><td>'+esc(c.zoning)+'</td><td>'+esc(c.parcel_id)+'</td>'
+   +'<td>'+esc(c.book_page)+'</td>'
+   +'<td><a href="'+c.aerial+'" target="_blank" rel="noopener">link</a></td>'
+   +'<td>'+esc(c.comments)+'</td>';
+  tr.style.cursor='pointer';
+  tr.onclick=function(){ if(c.lat!=null) map.setView([c.lat,c.lon],16); };
+  tb.appendChild(tr);
+});
+
+(function(){var ths=document.querySelectorAll('#tbl thead th');ths.forEach(function(th,ci){var asc=true;th.addEventListener('click',function(){
+var rows=Array.prototype.slice.call(tb.querySelectorAll('tr'));
+var val=function(tr){var t=tr.children[ci].textContent.trim();var n=t.replace(/[$,]/g,'');if(ci===1){var d=Date.parse(t);if(!isNaN(d))return d;}return (n!==''&&!isNaN(n))?Number(n):t.toUpperCase();};
+rows.sort(function(a,b){var x=val(a),y=val(b);return (x<y?-1:x>y?1:0)*(asc?1:-1);});asc=!asc;rows.forEach(function(r){tb.appendChild(r);});});});})();
+</script></body></html>
