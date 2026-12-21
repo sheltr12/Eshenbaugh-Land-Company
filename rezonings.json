@@ -1,9 +1,9 @@
 {
  "meta": {
   "title": "ELC Rezoning Tracker",
-  "generated": "2026-12-14T21:41:38+00:00",
-  "run_date": "2026-12-14",
-  "record_count": 852,
+  "generated": "2026-12-21T15:18:44+00:00",
+  "run_date": "2026-12-21",
+  "record_count": 863,
   "min_acres": 0.5,
   "categories": [
    "Rezoning",
@@ -21,15 +21,15 @@
   "counts": {
    "jurisdiction": {
     "Hillsborough County": 107,
-    "Pasco County": 59,
-    "Orange County": 53,
+    "Pasco County": 62,
+    "Orange County": 54,
     "Osceola County": 52,
-    "Brevard County": 39,
-    "City of Tampa": 39,
+    "City of Tampa": 43,
+    "Brevard County": 41,
     "Hernando County": 35,
     "Marion County": 32,
     "Polk County": 32,
-    "Manatee County": 29,
+    "Manatee County": 30,
     "City of Daytona Beach": 24,
     "City of Leesburg": 20,
     "Lake County": 20,
@@ -90,17 +90,17 @@
     "City of West Melbourne": 1
    },
    "county": {
-    "Hillsborough": 150,
-    "Orange": 77,
+    "Hillsborough": 154,
+    "Orange": 78,
     "Lake": 76,
+    "Pasco": 73,
     "Osceola": 72,
-    "Pasco": 70,
     "Volusia": 67,
     "Polk": 65,
-    "Brevard": 56,
+    "Brevard": 58,
     "Marion": 49,
     "Hernando": 36,
-    "Manatee": 34,
+    "Manatee": 35,
     "Pinellas": 26,
     "Sarasota": 25,
     "Seminole": 18,
@@ -109,24 +109,24 @@
     "Citrus": 10
    },
    "category": {
-    "Rezoning": 313,
-    "PD": 307,
-    "Comp Plan Amendment": 232
+    "Rezoning": 320,
+    "PD": 308,
+    "Comp Plan Amendment": 235
    },
    "status": {
-    "Filed": 273,
-    "Approved": 252,
-    "Hearing Scheduled": 221,
+    "Filed": 290,
+    "Approved": 256,
+    "Hearing Scheduled": 208,
     "Withdrawn": 53,
-    "Continued": 34,
+    "Continued": 37,
     "Denied": 19
    }
   },
-  "new_this_run": 24,
-  "new_this_run_recent": 24,
-  "status_changes_this_run": 0,
-  "fetched_this_run": 28,
-  "dropped_small_this_run": 2,
+  "new_this_run": 11,
+  "new_this_run_recent": 11,
+  "status_changes_this_run": 15,
+  "fetched_this_run": 214,
+  "dropped_small_this_run": 8,
   "adapter_health": [
    {
     "adapter": "accela_charlotte",
@@ -135,10 +135,11 @@
     ],
     "status": "ok",
     "count": 0,
-    "error": null,
-    "seconds": 33.8,
-    "since": "2026-11-23",
-    "refresh_count": 10
+    "error": "portal refused detail pages; 0 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 33.6,
+    "since": "2026-11-30",
+    "refresh_count": 10,
+    "partial": true
    },
    {
     "adapter": "accela_manatee",
@@ -146,12 +147,12 @@
      "Manatee County"
     ],
     "status": "ok",
-    "count": 5,
-    "error": "5 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
-    "seconds": 109.3,
-    "since": "2026-11-23",
-    "refresh_count": 24,
-    "partial": 5
+    "count": 1,
+    "error": "portal refused detail pages; 1 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 116.6,
+    "since": "2026-11-30",
+    "refresh_count": 29,
+    "partial": 1
    },
    {
     "adapter": "accela_pasco",
@@ -159,12 +160,12 @@
      "Pasco County"
     ],
     "status": "ok",
-    "count": 6,
-    "error": "6 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
-    "seconds": 150.3,
-    "since": "2026-11-23",
-    "refresh_count": 39,
-    "partial": 6
+    "count": 3,
+    "error": "portal refused detail pages; 3 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 146.7,
+    "since": "2026-11-30",
+    "refresh_count": 45,
+    "partial": 3
    },
    {
     "adapter": "accela_pinellas",
@@ -173,10 +174,24 @@
     ],
     "status": "ok",
     "count": 0,
-    "error": null,
-    "seconds": 51.6,
-    "since": "2026-11-23",
-    "refresh_count": 5
+    "error": "portal refused detail pages; 0 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 48.3,
+    "since": "2026-11-30",
+    "refresh_count": 5,
+    "partial": true
+   },
+   {
+    "adapter": "accela_polk",
+    "jurisdictions": [
+     "Polk County"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": "portal refused detail pages; 0 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 72.3,
+    "since": "2026-11-30",
+    "refresh_count": 23,
+    "partial": true
    },
    {
     "adapter": "accela_sarasota",
@@ -184,12 +199,85 @@
      "Sarasota County"
     ],
     "status": "ok",
-    "count": 1,
-    "error": "1 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
-    "seconds": 34.2,
-    "since": "2026-11-23",
-    "refresh_count": 9,
-    "partial": 1
+    "count": 0,
+    "error": "portal refused detail pages; 0 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 37.2,
+    "since": "2026-11-30",
+    "refresh_count": 10,
+    "partial": true
+   },
+   {
+    "adapter": "accela_tampa",
+    "jurisdictions": [
+     "City of Tampa"
+    ],
+    "status": "ok",
+    "count": 4,
+    "error": "portal refused detail pages; 4 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 88.1,
+    "since": "2026-11-30",
+    "refresh_count": 26,
+    "partial": 4
+   },
+   {
+    "adapter": "alachua",
+    "jurisdictions": [
+     "Alachua County"
+    ],
+    "status": "ok",
+    "count": 5,
+    "error": null,
+    "seconds": 2.4,
+    "since": "2026-11-30",
+    "refresh_count": 5
+   },
+   {
+    "adapter": "altamonte_springs",
+    "jurisdictions": [
+     "City of Altamonte Springs"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 14.3,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "apopka",
+    "jurisdictions": [
+     "City of Apopka"
+    ],
+    "status": "failed",
+    "count": 0,
+    "error": "timed out after 900s",
+    "seconds": 900.0,
+    "since": "2026-11-30",
+    "refresh_count": 6
+   },
+   {
+    "adapter": "auburndale",
+    "jurisdictions": [
+     "City of Auburndale"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 9.7,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "bartow",
+    "jurisdictions": [
+     "City of Bartow"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 85.5,
+    "since": "2026-11-30",
+    "refresh_count": 2
    },
    {
     "adapter": "bradenton",
@@ -197,12 +285,12 @@
      "City of Bradenton"
     ],
     "status": "ok",
-    "count": 1,
-    "error": "1 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
-    "seconds": 15.7,
-    "since": "2026-11-23",
-    "refresh_count": 2,
-    "partial": 1
+    "count": 0,
+    "error": "portal refused detail pages; 0 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 16.6,
+    "since": "2026-11-30",
+    "refresh_count": 3,
+    "partial": true
    },
    {
     "adapter": "brevard",
@@ -210,24 +298,396 @@
      "Brevard County"
     ],
     "status": "ok",
-    "count": 10,
-    "error": "10 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
-    "seconds": 47.5,
-    "since": "2026-11-23",
-    "refresh_count": 21,
-    "partial": 10
+    "count": 4,
+    "error": "portal refused detail pages; 4 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 49.3,
+    "since": "2026-11-30",
+    "refresh_count": 29,
+    "partial": 4
+   },
+   {
+    "adapter": "brooksville",
+    "jurisdictions": [
+     "City of Brooksville"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 29.2,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "citrus",
+    "jurisdictions": [
+     "Citrus County"
+    ],
+    "status": "failed",
+    "count": 0,
+    "error": "timed out after 900s",
+    "seconds": 900.0,
+    "since": "2026-11-30",
+    "refresh_count": 5
+   },
+   {
+    "adapter": "city_of_alachua",
+    "jurisdictions": [
+     "City of Alachua"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 482.2,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "city_of_sarasota",
+    "jurisdictions": [
+     "City of Sarasota"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 125.6,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "city_of_seminole",
+    "jurisdictions": [
+     "City of Seminole"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 11.2,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "clearwater",
+    "jurisdictions": [
+     "City of Clearwater"
+    ],
+    "status": "failed",
+    "count": 0,
+    "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/clearwater/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/clearwater/matters?%24filter=MatterIntroDate+ge+datetime%272026-10-16%27&%24top=1000&%24skip=0&%24select=MatterId%2CMatterFile%2CMatterName%2CMatterTitle%2CMatterTypeName%2CMatterIntroDate%2CMatterAgendaDate%2CMatterStatusName",
+    "seconds": 21.0,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "clermont",
+    "jurisdictions": [
+     "City of Clermont"
+    ],
+    "status": "ok",
+    "count": 4,
+    "error": null,
+    "seconds": 890.2,
+    "since": "2026-11-30",
+    "refresh_count": 4
+   },
+   {
+    "adapter": "dade_city",
+    "jurisdictions": [
+     "City of Dade City"
+    ],
+    "status": "ok",
+    "count": 7,
+    "error": null,
+    "seconds": 36.1,
+    "since": "2026-11-30",
+    "refresh_count": 7
+   },
+   {
+    "adapter": "davenport",
+    "jurisdictions": [
+     "City of Davenport"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 15.4,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "daytona_beach",
+    "jurisdictions": [
+     "City of Daytona Beach"
+    ],
+    "status": "ok",
+    "count": 13,
+    "error": null,
+    "seconds": 46.1,
+    "since": "2026-11-30",
+    "refresh_count": 12
    },
    {
     "adapter": "deland",
     "jurisdictions": [
      "City of DeLand"
     ],
+    "status": "failed",
+    "count": 0,
+    "error": "timed out after 900s",
+    "seconds": 900.0,
+    "since": "2026-11-30",
+    "refresh_count": 12
+   },
+   {
+    "adapter": "deltona",
+    "jurisdictions": [
+     "City of Deltona"
+    ],
+    "status": "ok",
+    "count": 6,
+    "error": null,
+    "seconds": 48.9,
+    "since": "2026-11-30",
+    "refresh_count": 6
+   },
+   {
+    "adapter": "dunedin",
+    "jurisdictions": [
+     "City of Dunedin"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 143.2,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "eustis",
+    "jurisdictions": [
+     "City of Eustis"
+    ],
+    "status": "ok",
+    "count": 3,
+    "error": null,
+    "seconds": 892.1,
+    "since": "2026-11-30",
+    "refresh_count": 3
+   },
+   {
+    "adapter": "gainesville",
+    "jurisdictions": [
+     "City of Gainesville"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 334.1,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "groveland",
+    "jurisdictions": [
+     "City of Groveland"
+    ],
+    "status": "ok",
+    "count": 6,
+    "error": null,
+    "seconds": 377.8,
+    "since": "2026-11-30",
+    "refresh_count": 6
+   },
+   {
+    "adapter": "haines_city",
+    "jurisdictions": [
+     "City of Haines City"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 27.1,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "hernando",
+    "jurisdictions": [
+     "Hernando County"
+    ],
+    "status": "ok",
+    "count": 21,
+    "error": null,
+    "seconds": 99.6,
+    "since": "2026-11-30",
+    "refresh_count": 24
+   },
+   {
+    "adapter": "hillsborough",
+    "jurisdictions": [
+     "Hillsborough County"
+    ],
     "status": "ok",
     "count": 0,
     "error": null,
-    "seconds": 268.1,
-    "since": "2026-11-23",
-    "refresh_count": 13
+    "seconds": 23.2,
+    "since": "2026-11-30",
+    "refresh_count": 79
+   },
+   {
+    "adapter": "kissimmee",
+    "jurisdictions": [
+     "City of Kissimmee"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 150.8,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "lake",
+    "jurisdictions": [
+     "Lake County"
+    ],
+    "status": "ok",
+    "count": 10,
+    "error": null,
+    "seconds": 127.1,
+    "since": "2026-11-30",
+    "refresh_count": 11
+   },
+   {
+    "adapter": "lake_mary",
+    "jurisdictions": [
+     "City of Lake Mary"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 83.0,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "lake_wales",
+    "jurisdictions": [
+     "City of Lake Wales"
+    ],
+    "status": "ok",
+    "count": 10,
+    "error": null,
+    "seconds": 61.0,
+    "since": "2026-11-30",
+    "refresh_count": 10
+   },
+   {
+    "adapter": "lakeland",
+    "jurisdictions": [
+     "City of Lakeland"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 28.8,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "largo",
+    "jurisdictions": [
+     "City of Largo"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 24.5,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "leesburg",
+    "jurisdictions": [
+     "City of Leesburg"
+    ],
+    "status": "ok",
+    "count": 7,
+    "error": null,
+    "seconds": 194.8,
+    "since": "2026-11-30",
+    "refresh_count": 7
+   },
+   {
+    "adapter": "marion",
+    "jurisdictions": [
+     "Marion County"
+    ],
+    "status": "failed",
+    "count": 0,
+    "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/marionfl/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/marionfl/matters?%24filter=MatterIntroDate+ge+datetime%272026-11-30%27+and+%28MatterBodyId+eq+139+or+MatterBodyId+eq+138+or+MatterBodyId+eq+194+or+MatterBodyId+eq+229+or+MatterBodyId+eq+231%29&%24top=1000&%24skip=0&%24select=MatterId%2CMatterTitle%2CMatterIn",
+    "seconds": 12.9,
+    "since": "2026-11-30",
+    "refresh_count": 12
+   },
+   {
+    "adapter": "mascotte",
+    "jurisdictions": [
+     "City of Mascotte"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 50.2,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "melbourne",
+    "jurisdictions": [
+     "City of Melbourne"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 150.8,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "minneola",
+    "jurisdictions": [
+     "City of Minneola"
+    ],
+    "status": "ok",
+    "count": 3,
+    "error": null,
+    "seconds": 69.2,
+    "since": "2026-11-30",
+    "refresh_count": 3
+   },
+   {
+    "adapter": "mount_dora",
+    "jurisdictions": [
+     "City of Mount Dora"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 79.6,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "new_port_richey",
+    "jurisdictions": [
+     "City of New Port Richey"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 1.7,
+    "since": "2026-11-30",
+    "refresh_count": 2
    },
    {
     "adapter": "north_port",
@@ -236,10 +696,71 @@
     ],
     "status": "ok",
     "count": 0,
+    "error": "portal refused detail pages; 0 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 26.6,
+    "since": "2026-11-30",
+    "refresh_count": 4,
+    "partial": true
+   },
+   {
+    "adapter": "ocala",
+    "jurisdictions": [
+     "City of Ocala"
+    ],
+    "status": "failed",
+    "count": 0,
+    "error": "RuntimeError: Ocala Legistar unreachable: GET failed https://webapi.legistar.com/v1/ocala/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/ocala/matters?%24filter=MatterIntroDate+ge+datetime%272026-10-31%27+and+%28MatterBodyId+eq+186+or+MatterBodyId+eq+138+or+MatterBodyId+eq+237%29&%24top=1000&%24skip=0&%24select=MatterId%2CMatterTitle%2CMatterIntroDate",
+    "seconds": 13.0,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "ocoee",
+    "jurisdictions": [
+     "City of Ocoee"
+    ],
+    "status": "ok",
+    "count": 0,
     "error": null,
-    "seconds": 24.4,
-    "since": "2026-11-23",
-    "refresh_count": 4
+    "seconds": 121.8,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "orange",
+    "jurisdictions": [
+     "Orange County"
+    ],
+    "status": "ok",
+    "count": 9,
+    "error": null,
+    "seconds": 174.4,
+    "since": "2026-11-30",
+    "refresh_count": 15
+   },
+   {
+    "adapter": "orlando",
+    "jurisdictions": [
+     "City of Orlando"
+    ],
+    "status": "ok",
+    "count": 3,
+    "error": null,
+    "seconds": 28.8,
+    "since": "2026-11-30",
+    "refresh_count": 3
+   },
+   {
+    "adapter": "ormond_beach",
+    "jurisdictions": [
+     "City of Ormond Beach"
+    ],
+    "status": "ok",
+    "count": 3,
+    "error": null,
+    "seconds": 26.9,
+    "since": "2026-11-30",
+    "refresh_count": 3
    },
    {
     "adapter": "osceola",
@@ -247,28 +768,304 @@
      "Osceola County"
     ],
     "status": "ok",
-    "count": 5,
-    "error": "5 new records from search results only; portal refused detail pages (no acreage, applicant or hearings; existing records kept as stored)",
-    "seconds": 115.9,
-    "since": "2026-11-23",
-    "refresh_count": 34,
-    "partial": 5
+    "count": 3,
+    "error": "portal refused detail pages; 3 new records from search results only (no acreage, applicant or hearings); status updates for existing records unavailable, kept as stored",
+    "seconds": 149.8,
+    "since": "2026-11-30",
+    "refresh_count": 29,
+    "partial": 3
+   },
+   {
+    "adapter": "oviedo",
+    "jurisdictions": [
+     "City of Oviedo"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 29.8,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "palm_bay",
+    "jurisdictions": [
+     "City of Palm Bay"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 140.1,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "palmetto",
+    "jurisdictions": [
+     "City of Palmetto"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 29.3,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "pinellas_park",
+    "jurisdictions": [
+     "City of Pinellas Park"
+    ],
+    "status": "ok",
+    "count": 6,
+    "error": null,
+    "seconds": 65.8,
+    "since": "2026-11-30",
+    "refresh_count": 9
+   },
+   {
+    "adapter": "plan_hillsborough",
+    "jurisdictions": [
+     "Hillsborough County",
+     "City of Tampa",
+     "City of Plant City",
+     "City of Temple Terrace"
+    ],
+    "status": "ok",
+    "count": 21,
+    "error": null,
+    "seconds": 6.3,
+    "since": "2026-11-30",
+    "refresh_count": 20
+   },
+   {
+    "adapter": "port_orange",
+    "jurisdictions": [
+     "City of Port Orange"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 126.6,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "punta_gorda",
+    "jurisdictions": [
+     "City of Punta Gorda"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 1.8,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "safety_harbor",
+    "jurisdictions": [
+     "City of Safety Harbor"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 34.2,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "sanford",
+    "jurisdictions": [
+     "City of Sanford"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 19.6,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "seminole",
+    "jurisdictions": [
+     "Seminole County"
+    ],
+    "status": "failed",
+    "count": 0,
+    "error": "RuntimeError: GET failed https://webapi.legistar.com/v1/seminolecountyfl/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/seminolecountyfl/matters?%24filter=MatterBodyId+eq+183+and+MatterIntroDate+ge+datetime%272024-11-30%27&%24top=1000&%24skip=0",
+    "seconds": 12.8,
+    "since": "2026-11-30",
+    "refresh_count": 8
+   },
+   {
+    "adapter": "st_cloud",
+    "jurisdictions": [
+     "City of St. Cloud"
+    ],
+    "status": "ok",
+    "count": 15,
+    "error": null,
+    "seconds": 60.0,
+    "since": "2026-11-30",
+    "refresh_count": 15
+   },
+   {
+    "adapter": "st_petersburg",
+    "jurisdictions": [
+     "City of St. Petersburg"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 22.3,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "tarpon_springs",
+    "jurisdictions": [
+     "City of Tarpon Springs"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 28.9,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "tavares",
+    "jurisdictions": [
+     "City of Tavares"
+    ],
+    "status": "ok",
+    "count": 3,
+    "error": null,
+    "seconds": 62.7,
+    "since": "2026-11-30",
+    "refresh_count": 3
+   },
+   {
+    "adapter": "titusville",
+    "jurisdictions": [
+     "City of Titusville"
+    ],
+    "status": "ok",
+    "count": 2,
+    "error": null,
+    "seconds": 117.7,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "venice",
+    "jurisdictions": [
+     "City of Venice"
+    ],
+    "status": "failed",
+    "count": 0,
+    "error": "RuntimeError: Venice Legistar unreachable: GET failed https://webapi.legistar.com/v1/venice/matters: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/venice/matters?%24filter=MatterIntroDate+ge+datetime%272024-12-21%27+and+%28MatterTypeId+eq+72+or+MatterTypeId+eq+77+or+MatterTypeId+eq+53%29&%24orderby=MatterId&%24top=1000&%24skip=0",
+    "seconds": 13.1,
+    "since": "2026-11-30",
+    "refresh_count": 2
+   },
+   {
+    "adapter": "volusia",
+    "jurisdictions": [
+     "Volusia County"
+    ],
+    "status": "ok",
+    "count": 13,
+    "error": null,
+    "seconds": 177.8,
+    "since": "2026-11-30",
+    "refresh_count": 13
+   },
+   {
+    "adapter": "west_melbourne",
+    "jurisdictions": [
+     "City of West Melbourne"
+    ],
+    "status": "ok",
+    "count": 3,
+    "error": null,
+    "seconds": 115.6,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "winter_garden",
+    "jurisdictions": [
+     "City of Winter Garden"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 86.8,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "winter_haven",
+    "jurisdictions": [
+     "City of Winter Haven"
+    ],
+    "status": "ok",
+    "count": 1,
+    "error": null,
+    "seconds": 35.6,
+    "since": "2026-11-30",
+    "refresh_count": 1
+   },
+   {
+    "adapter": "winter_springs",
+    "jurisdictions": [
+     "City of Winter Springs"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 5.4,
+    "since": "2026-11-30",
+    "refresh_count": 0
+   },
+   {
+    "adapter": "zephyrhills",
+    "jurisdictions": [
+     "City of Zephyrhills"
+    ],
+    "status": "ok",
+    "count": 0,
+    "error": null,
+    "seconds": 31.9,
+    "since": "2026-11-30",
+    "refresh_count": 0
    }
   ],
-  "failed_sources": [],
+  "failed_sources": [
+   "apopka",
+   "citrus",
+   "clearwater",
+   "deland",
+   "marion",
+   "ocala",
+   "seminole",
+   "venice"
+  ],
   "enrichment": {
    "status": "ok",
-   "lookups": 2,
-   "completed": 2,
-   "located": 3,
-   "seconds": 2.0
+   "lookups": 5,
+   "completed": 5,
+   "located": 6,
+   "seconds": 43.5
   },
   "apns": {
    "status": "ok",
-   "records": 9,
-   "converted": 66,
+   "records": 10,
+   "converted": 67,
    "unresolved": 8,
-   "seconds": 61.5
+   "seconds": 206.8
   },
   "covered_jurisdictions": [
    "Alachua County",
@@ -425,17 +1222,250 @@
    "winter_springs",
    "zephyrhills"
   ],
-  "located_count": 756,
+  "located_count": 759,
   "db_source": "loaded",
   "previous_run_date": "2026-12-14",
   "site_status": {
-   "checked": 24,
-   "unknown": 23,
-   "run_date": "2026-12-14",
+   "checked": 11,
+   "unknown": 9,
+   "run_date": "2026-12-21",
    "source": "Florida statewide cadastral (county property appraiser tax roll)"
   }
  },
  "records": [
+  {
+   "jurisdiction": "Manatee County",
+   "county": "Manatee",
+   "app_num": "PLN2612-0116",
+   "category": "Rezoning",
+   "app_type": "A10 - Zoning Atlas Amendment",
+   "project_name": "Garcia Rezone 5116 37th St E.",
+   "description": null,
+   "applicant": null,
+   "address": "5116 37TH ST E BRADENTON 34203",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-18",
+   "status": "Filed",
+   "status_raw": "Case Manager Assigned",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/MANATEE/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=01RTT&agencyCode=MANATEE&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Manatee Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_manatee",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Manatee County|PLN2612-0116",
+   "slug": "manatee-county-pln2612-0116",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "City of Tampa",
+   "county": "Hillsborough",
+   "app_num": "REZ-27-0000027",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": "800 S Harbour Island Blvd T 33602",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-18",
+   "status": "Filed",
+   "status_raw": "In Process",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=0352X&agencyCode=TAMPA&IsToShowInspection=",
+   "docs_url": null,
+   "source": "City of Tampa Accela (search results only; detail page refused)",
+   "parcel_ids": [
+    "182925ZZZ000005941000A"
+   ],
+   "acres": 0.75,
+   "lat": 27.93687,
+   "lon": -82.4527257,
+   "hearings": [],
+   "acres_source": "parcels",
+   "location_source": "parcels",
+   "adapter": "accela_tampa",
+   "parcel_ids_source": "site address",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "City of Tampa|REZ-27-0000027",
+   "slug": "city-of-tampa-rez-27-0000027",
+   "acres_unknown": false,
+   "next_hearing": null,
+   "last_hearing": null,
+   "apns": [
+    "A-25-29-18-ZZZ-000005-94100.0"
+   ],
+   "apns_src": [
+    "182925ZZZ000005941000A"
+   ],
+   "site_status": {
+    "status": "Improved",
+    "detail": "1 building, 4,468 sf, built 1987. Use: office (one story).",
+    "parcels_found": 1,
+    "parcels_total": 1,
+    "roll_year": 2026,
+    "checked": "2026-12-21",
+    "ids": "182925ZZZ000005941000A",
+    "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "City of Tampa",
+   "county": "Hillsborough",
+   "app_num": "REZ-27-0000026",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": "1504 S Howard Ave T 33606",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-17",
+   "status": "Filed",
+   "status_raw": "Awaiting Client Reply",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=034UW&agencyCode=TAMPA&IsToShowInspection=",
+   "docs_url": null,
+   "source": "City of Tampa Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_tampa",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "City of Tampa|REZ-27-0000026",
+   "slug": "city-of-tampa-rez-27-0000026",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "REZONE-2026-00025",
+   "category": "Rezoning",
+   "app_type": "Rezoning (Standard Euclidean)",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": "10651 OLD LAKELAND HIGHWAY, DADE CITY FL 33525",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-16",
+   "status": "Filed",
+   "status_raw": "Awaiting Documents",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02FRH&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|REZONE-2026-00025",
+   "slug": "pasco-county-rezone-2026-00025",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
+   }
+  },
   {
    "jurisdiction": "City of Lake Wales",
    "county": "Polk",
@@ -451,8 +1481,8 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-12-16",
-   "status": "Hearing Scheduled",
-   "status_raw": "Planning & Zoning Board 2026-12-16",
+   "status": "Filed",
+   "status_raw": "Planning & Zoning Board 2026-12-16; next hearing not yet on an agenda",
    "decision_date": null,
    "url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Agenda/_12162026-1772",
    "docs_url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Item/18488?fileID=23994",
@@ -474,24 +1504,30 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-12-14",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Lake Wales|The Ridge (Residential Planned Development Project (PDP))",
    "slug": "city-of-lake-wales-the-ridge-residential-planned-development-project-pdp",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "Planning & Zoning Board",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "283007000000011010"
    ],
@@ -524,8 +1560,8 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-12-16",
-   "status": "Hearing Scheduled",
-   "status_raw": "Planning & Zoning Board 2026-12-16",
+   "status": "Filed",
+   "status_raw": "Planning & Zoning Board 2026-12-16; next hearing not yet on an agenda",
    "decision_date": null,
    "url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Agenda/_12162026-1772",
    "docs_url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Item/18489?fileID=23999",
@@ -554,24 +1590,30 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-12-14",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Lake Wales|Lake Wales Commons (Zoning Map Amendment)",
    "slug": "city-of-lake-wales-lake-wales-commons-zoning-map-amendment",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "Planning & Zoning Board",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "273004000000033020",
     "273005000000011250",
@@ -618,8 +1660,8 @@
    "from_flu": null,
    "to_flu": "MU Mixed Use",
    "filed_date": "2026-12-16",
-   "status": "Hearing Scheduled",
-   "status_raw": "Planning & Zoning Board 2026-12-16",
+   "status": "Filed",
+   "status_raw": "Planning & Zoning Board 2026-12-16; next hearing not yet on an agenda",
    "decision_date": null,
    "url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Agenda/_12162026-1772",
    "docs_url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Item/18489?fileID=23999",
@@ -648,24 +1690,30 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-12-14",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Lake Wales|Lake Wales Commons (Future Land Use Map Amendment)",
    "slug": "city-of-lake-wales-lake-wales-commons-future-land-use-map-amendment",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "Planning & Zoning Board",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "273004000000033020",
     "273005000000011250",
@@ -712,8 +1760,8 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-12-16",
-   "status": "Hearing Scheduled",
-   "status_raw": "Planning & Zoning Board 2026-12-16",
+   "status": "Filed",
+   "status_raw": "Planning & Zoning Board 2026-12-16; next hearing not yet on an agenda",
    "decision_date": null,
    "url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Agenda/_12162026-1772",
    "docs_url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Item/18490?fileID=24002",
@@ -737,24 +1785,30 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-12-14",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Lake Wales|Hickory Ranch (Zoning Map Amendment)",
    "slug": "city-of-lake-wales-hickory-ranch-zoning-map-amendment",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "Planning & Zoning Board",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "272933000000012010",
     "272933000000012020",
@@ -791,8 +1845,8 @@
    "from_flu": null,
    "to_flu": "LDR Low Density Residential",
    "filed_date": "2026-12-16",
-   "status": "Hearing Scheduled",
-   "status_raw": "Planning & Zoning Board 2026-12-16",
+   "status": "Filed",
+   "status_raw": "Planning & Zoning Board 2026-12-16; next hearing not yet on an agenda",
    "decision_date": null,
    "url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Agenda/_12162026-1772",
    "docs_url": "https://www.lakewalesfl.gov/AgendaCenter/ViewFile/Item/18490?fileID=24002",
@@ -816,24 +1870,30 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-12-14",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Lake Wales|Hickory Ranch (Future Land Use Map Amendment)",
    "slug": "city-of-lake-wales-hickory-ranch-future-land-use-map-amendment",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "Planning & Zoning Board",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "272933000000012010",
     "272933000000012020",
@@ -853,6 +1913,174 @@
     "checked": "2026-12-14",
     "ids": "272933000000012010|272933000000012020|272934000000034100",
     "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "MPUD-2026-00057",
+   "category": "PD",
+   "app_type": "Rezoning (MPUD)",
+   "project_name": "Trilby Ranch Resort MPUD",
+   "description": "Trilby Ranch Resort MPUD consists of +/- 2,407 acres in the Greater Lacoochee Area and Northeast Pasco County Rural Area in unincorporated Pasco County. A rezoning from AR and AC to Master Planned Unit Development (MPUD) is requested.",
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-15",
+   "status": "Filed",
+   "status_raw": "Awaiting Documents",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02FEI&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|MPUD-2026-00057",
+   "slug": "pasco-county-mpud-2026-00057",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Pasco County",
+   "county": "Pasco",
+   "app_num": "COMPPL-2026-00022",
+   "category": "Comp Plan Amendment",
+   "app_type": "Comprehensive Plan Amendment",
+   "project_name": "CPAL Trilby Ranch Resort",
+   "description": "Trilby Ranch Resort consists of +/- 2,407 acres in the Greater Lacoochee Area and Northeast Pasco County Rural Area in unincorporated Pasco County. A Comprehensive Plan Amendment is requested to change the Future Land Use of the Trilby Ranch Resort from the existing AG, AR, and RES-3 designations to Planned Development (PD).",
+   "applicant": null,
+   "address": null,
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-15",
+   "status": "Filed",
+   "status_raw": "Submitted",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/PASCO/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=REC26&capID2=00000&capID3=02FB8&agencyCode=PASCO&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Pasco Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_pasco",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Pasco County|COMPPL-2026-00022",
+   "slug": "pasco-county-comppl-2026-00022",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "City of Tampa",
+   "county": "Hillsborough",
+   "app_num": "TA/CPA-26-13",
+   "category": "Comp Plan Amendment",
+   "app_type": "Private Map Plan Amendment",
+   "project_name": null,
+   "description": "FLU map amendment ? -> ? on 4.2 ac (1010 W Cass St)",
+   "applicant": "The University of Tampa",
+   "address": "1010 W Cass St",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-15",
+   "status": "Filed",
+   "status_raw": null,
+   "decision_date": null,
+   "url": "https://planhillsborough.org/city-of-tampa-plan-amendments-interactive-map/",
+   "docs_url": null,
+   "source": "Plan Hillsborough plan amendments GIS (gis.tpcmaps.org pigi)",
+   "parcel_ids": [],
+   "acres": 4.2,
+   "lat": 27.94625,
+   "lon": -82.472245,
+   "hearings": [],
+   "acres_source": "application",
+   "location_source": "source",
+   "adapter": "plan_hillsborough",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "City of Tampa|TA/CPA-26-13",
+   "slug": "city-of-tampa-ta-cpa-26-13",
+   "acres_unknown": false,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
    }
   },
   {
@@ -1024,6 +2252,62 @@
    }
   },
   {
+   "jurisdiction": "City of Tampa",
+   "county": "Hillsborough",
+   "app_num": "REZ-27-0000024",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": null,
+   "description": null,
+   "applicant": null,
+   "address": "6313 S MacDill Ave T 33611",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-14",
+   "status": "Filed",
+   "status_raw": "In Process",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/TAMPA/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=033X0&agencyCode=TAMPA&IsToShowInspection=",
+   "docs_url": null,
+   "source": "City of Tampa Accela (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "accela_tampa",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "City of Tampa|REZ-27-0000024",
+   "slug": "city-of-tampa-rez-27-0000024",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
    "jurisdiction": "City of Bradenton",
    "county": "Manatee",
    "app_num": "PLN-PPD-26-0002",
@@ -1142,6 +2426,118 @@
     "checked": "2026-12-14",
     "ids": "23 3613-00-520",
     "method": "parcel id"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26Z00067",
+   "category": "Rezoning",
+   "app_type": "Rezoning",
+   "project_name": "Rezoning/REZONING_2605964",
+   "description": null,
+   "applicant": null,
+   "address": "6557 S HIGHWAY 1, ROCKLEDGE FL 32955",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-14",
+   "status": "Filed",
+   "status_raw": "Pending Payment",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00592&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26Z00067",
+   "slug": "brevard-county-26z00067",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
+   }
+  },
+  {
+   "jurisdiction": "Brevard County",
+   "county": "Brevard",
+   "app_num": "26SS00017",
+   "category": "Comp Plan Amendment",
+   "app_type": "Comp Plan - Small Scale (SSCP)",
+   "project_name": "SSCPA/SSCPA_2605964",
+   "description": null,
+   "applicant": null,
+   "address": "6557 S HIGHWAY 1, ROCKLEDGE FL 32955",
+   "from_zoning": null,
+   "to_zoning": null,
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-14",
+   "status": "Filed",
+   "status_raw": "Pending Payment",
+   "decision_date": null,
+   "url": "https://aca-prod.accela.com/BREVARD/Cap/CapDetail.aspx?Module=Development&TabName=Development&capID1=26ZON&capID2=00000&capID3=00593&agencyCode=BREVARD&IsToShowInspection=",
+   "docs_url": null,
+   "source": "Brevard Accela (Development) + Legistar (P&Z/LPA, special district boards, BOCC) (search results only; detail page refused)",
+   "parcel_ids": [],
+   "acres": null,
+   "lat": null,
+   "lon": null,
+   "hearings": [],
+   "acres_source": null,
+   "location_source": null,
+   "adapter": "brevard",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Brevard County|26SS00017",
+   "slug": "brevard-county-26ss00017",
+   "acres_unknown": true,
+   "next_hearing": null,
+   "last_hearing": null,
+   "site_status": {
+    "status": "Unknown",
+    "detail": "No parcel number posted with the application.",
+    "parcels_found": 0,
+    "parcels_total": 0,
+    "roll_year": null,
+    "checked": "2026-12-21",
+    "ids": "",
+    "method": "none"
    }
   },
   {
@@ -1406,7 +2802,7 @@
    "to_flu": null,
    "filed_date": "2026-12-11",
    "status": "Hearing Scheduled",
-   "status_raw": "Planning Commission 2026-12-17",
+   "status_raw": "City Commission (second reading, tentative) 2027-02-08",
    "decision_date": null,
    "url": "https://www.leesburgflorida.gov/2026%2012%2017%20WEB%20AGENDA%20OF%20THE%20REGULAR%20MEETING.pdf?t=202612111422320",
    "docs_url": "https://www.leesburgflorida.gov/2026%2012%2017%20WEB%20AGENDA%20OF%20THE%20REGULAR%20MEETING.pdf?t=202612111422320",
@@ -1431,7 +2827,7 @@
    "location_source": null,
    "adapter": "leesburg",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -1445,10 +2841,14 @@
    "slug": "city-of-leesburg-spud-26-1468",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-17"
+    "body": "City Commission (second reading, tentative)",
+    "date": "2027-02-08"
    },
-   "last_hearing": null,
+   "last_hearing": {
+    "body": "Planning Commission",
+    "date": "2026-12-17",
+    "result": null
+   },
    "site_status": {
     "status": "Unknown",
     "detail": "No parcel number posted with the application.",
@@ -1476,10 +2876,10 @@
    "to_flu": null,
    "filed_date": "2026-12-11",
    "status": "Hearing Scheduled",
-   "status_raw": "next City Plan Board 2026-12-17",
+   "status_raw": "City Plan Board 2026-12-17 held; outcome not yet posted",
    "decision_date": null,
    "url": "https://gainesvillefl.portal.civicclerk.com/event/554/files",
-   "docs_url": "https://gainesvillefl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=527,plainText=false)",
+   "docs_url": "https://gainesvillefl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=528,plainText=false)",
    "source": "Gainesville CivicClerk (City Plan Board + City Commission agendas, staff reports, votes)",
    "parcel_ids": [
     "07960-041-000"
@@ -1498,7 +2898,7 @@
    "location_source": "parcels",
    "adapter": "gainesville",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -1511,11 +2911,12 @@
    "id": "City of Gainesville|LD26-000131",
    "slug": "city-of-gainesville-ld26-000131",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "City Plan Board",
-    "date": "2026-12-17"
+    "date": "2026-12-17",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "07960-041-000"
    ],
@@ -1569,7 +2970,7 @@
    "location_source": null,
    "adapter": "st_petersburg",
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-14",
    "history": [
     {
@@ -1620,7 +3021,7 @@
    "to_flu": null,
    "filed_date": "2026-12-10",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning Commission 2026-12-15",
+   "status_raw": "Planning Commission 2026-12-15 hearing held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://stcloudfl.portal.civicclerk.com/event/259/files",
    "docs_url": "https://stcloudfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=304,plainText=false)",
@@ -1645,7 +3046,7 @@
    "location_source": null,
    "adapter": "st_cloud",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -1658,13 +3059,10 @@
    "id": "City of St. Cloud|ZMA26-00015",
    "slug": "city-of-st-cloud-zma26-00015",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
+    "body": "Planning Commission",
+    "date": "2026-12-15",
     "result": null
    },
    "site_status": {
@@ -1694,7 +3092,7 @@
    "to_flu": null,
    "filed_date": "2026-12-10",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning Commission 2026-12-15",
+   "status_raw": "Planning Commission 2026-12-15 hearing held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://stcloudfl.portal.civicclerk.com/event/259/files",
    "docs_url": "https://stcloudfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=304,plainText=false)",
@@ -1719,7 +3117,7 @@
    "location_source": null,
    "adapter": "st_cloud",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -1732,13 +3130,10 @@
    "id": "City of St. Cloud|ZMA26-00010",
    "slug": "city-of-st-cloud-zma26-00010",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
+    "body": "Planning Commission",
+    "date": "2026-12-15",
     "result": null
    },
    "site_status": {
@@ -1768,7 +3163,7 @@
    "to_flu": null,
    "filed_date": "2026-12-10",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning Commission 2026-12-15",
+   "status_raw": "Planning Commission 2026-12-15 hearing held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://stcloudfl.portal.civicclerk.com/event/259/files",
    "docs_url": "https://stcloudfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=304,plainText=false)",
@@ -1793,7 +3188,7 @@
    "location_source": null,
    "adapter": "st_cloud",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -1806,13 +3201,10 @@
    "id": "City of St. Cloud|ZMA26-00009",
    "slug": "city-of-st-cloud-zma26-00009",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
+    "body": "Planning Commission",
+    "date": "2026-12-15",
     "result": null
    },
    "site_status": {
@@ -1842,7 +3234,7 @@
    "to_flu": "P/OS Park/Open Space (City)",
    "filed_date": "2026-12-10",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning Commission 2026-12-15",
+   "status_raw": "Planning Commission 2026-12-15 hearing held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://stcloudfl.portal.civicclerk.com/event/259/files",
    "docs_url": "https://stcloudfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=304,plainText=false)",
@@ -1867,7 +3259,7 @@
    "location_source": null,
    "adapter": "st_cloud",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -1880,13 +3272,10 @@
    "id": "City of St. Cloud|CPA26-00015",
    "slug": "city-of-st-cloud-cpa26-00015",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
+    "body": "Planning Commission",
+    "date": "2026-12-15",
     "result": null
    },
    "site_status": {
@@ -1916,7 +3305,7 @@
    "to_flu": "JPA Community Center (City)",
    "filed_date": "2026-12-10",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning Commission 2026-12-15",
+   "status_raw": "Planning Commission 2026-12-15 hearing held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://stcloudfl.portal.civicclerk.com/event/259/files",
    "docs_url": "https://stcloudfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=304,plainText=false)",
@@ -1941,7 +3330,7 @@
    "location_source": null,
    "adapter": "st_cloud",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -1954,13 +3343,10 @@
    "id": "City of St. Cloud|CPA26-00012",
    "slug": "city-of-st-cloud-cpa26-00012",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
+    "body": "Planning Commission",
+    "date": "2026-12-15",
     "result": null
    },
    "site_status": {
@@ -2010,7 +3396,7 @@
    "location_source": null,
    "adapter": "st_cloud",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -2084,7 +3470,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-14",
    "history": [
     {
@@ -2180,7 +3566,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-14",
    "history": [
     {
@@ -2359,7 +3745,7 @@
    "to_flu": "IND (Industrial)",
    "filed_date": "2026-12-09",
    "status": "Hearing Scheduled",
-   "status_raw": "next City Council (first reading) 2026-12-15",
+   "status_raw": "City Council (first reading) 2026-12-15 held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://www.westmelbourne.gov/AgendaCenter/ViewFile/Agenda/_12152026-740",
    "docs_url": "https://www.westmelbourne.gov/AgendaCenter/ViewFile/Agenda/_12092026-738",
@@ -2391,7 +3777,7 @@
    "location_source": "parcels",
    "adapter": "west_melbourne",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -2404,13 +3790,10 @@
    "id": "City of West Melbourne|SSA-2026-02",
    "slug": "city-of-west-melbourne-ssa-2026-02",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "City Council (first reading)",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning and Zoning Board",
-    "date": "2026-12-09",
+    "body": "City Council (first reading)",
+    "date": "2026-12-15",
     "result": null
    },
    "apns": [
@@ -2459,7 +3842,7 @@
    "status_raw": "City Commission (first reading) 2026-12-14; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://leesburgfl.portal.civicclerk.com/event/375/files",
-   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3404,plainText=false)",
+   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3408,plainText=false)",
    "source": "Leesburg Planning Commission agendas/minutes (city website) + City Commission CivicClerk",
    "parcel_ids": [],
    "acres": 16.0,
@@ -2476,7 +3859,7 @@
    "location_source": null,
    "adapter": "leesburg",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -2489,11 +3872,12 @@
    "id": "City of Leesburg|PUD-26-1464",
    "slug": "city-of-leesburg-pud-26-1464",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "City Commission (first reading)",
-    "date": "2026-12-14"
+    "date": "2026-12-14",
+    "result": null
    },
-   "last_hearing": null,
    "site_status": {
     "status": "Unknown",
     "detail": "No parcel number posted with the application.",
@@ -3073,7 +4457,7 @@
    "location_source": "parcels",
    "adapter": "lake_mary",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -3145,7 +4529,7 @@
    "location_source": null,
    "adapter": "lake_mary",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -3481,7 +4865,7 @@
    "location_source": "parcels",
    "adapter": "deltona",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -3978,6 +5362,79 @@
    }
   },
   {
+   "jurisdiction": "Orange County",
+   "county": "Orange",
+   "app_num": "RZ-27-01-001",
+   "category": "Rezoning",
+   "app_type": "Conventional Rezoning (RZ)",
+   "project_name": null,
+   "description": "To rezone from R-1A (Single-Family Dwelling District), which requires a minimum 75 foot lot width, to R-1 (Single-Family Dwelling District), which requires a minimum 50 foot lot width, to allow for a plat reversion which would result in four (4) lots.",
+   "applicant": "BBG Developments LLC (Diogo Magalhaes)",
+   "address": "820 Neuse Avenue",
+   "from_zoning": "R-1A (Single-Family Dwelling District), which requires a minimum 75 foot lot width",
+   "to_zoning": "R-1 (Single-Family Dwelling District)",
+   "from_flu": null,
+   "to_flu": null,
+   "filed_date": "2026-12-02",
+   "status": "Hearing Scheduled",
+   "status_raw": "next Planning and Zoning Commission 2027-01-21 | FastTrack status: Review",
+   "decision_date": null,
+   "url": "https://fasttrack.ocfl.net/onlineservices/folderinformation.aspx?referencefile=RZ-27-01-001",
+   "docs_url": null,
+   "source": "Orange County Public Notification GIS + BCC Legistar (occompt) + PZC recommendation books",
+   "parcel_ids": [
+    "02-22-29-8472-03-040"
+   ],
+   "acres": 0.64,
+   "lat": 28.602701,
+   "lon": -81.392343,
+   "hearings": [
+    {
+     "body": "Planning and Zoning Commission",
+     "date": "2027-01-21",
+     "result": null
+    }
+   ],
+   "acres_source": "application",
+   "location_source": "source",
+   "adapter": "orange",
+   "first_seen": "2026-12-21",
+   "last_seen": "2026-12-21",
+   "status_changed": null,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "Hearing Scheduled",
+     "from": null
+    }
+   ],
+   "backfilled": false,
+   "id": "Orange County|RZ-27-01-001",
+   "slug": "orange-county-rz-27-01-001",
+   "acres_unknown": false,
+   "next_hearing": {
+    "body": "Planning and Zoning Commission",
+    "date": "2027-01-21"
+   },
+   "last_hearing": null,
+   "apns": [
+    "02-22-29-8472-03-040"
+   ],
+   "apns_src": [
+    "02-22-29-8472-03-040"
+   ],
+   "site_status": {
+    "status": "Improved",
+    "detail": "1 building, 1,528 sf, built 1960. Use: single family home.",
+    "parcels_found": 1,
+    "parcels_total": 1,
+    "roll_year": 2026,
+    "checked": "2026-12-21",
+    "ids": "02-22-29-8472-03-040",
+    "method": "parcel id"
+   }
+  },
+  {
    "jurisdiction": "City of Dade City",
    "county": "Pasco",
    "app_num": "Ordinance 2026-32",
@@ -4016,7 +5473,7 @@
    "location_source": "parcels",
    "adapter": "dade_city",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -4093,7 +5550,7 @@
    "location_source": "parcels",
    "adapter": "dade_city",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -4387,7 +5844,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -4667,10 +6124,10 @@
    "to_flu": null,
    "filed_date": "2026-11-25",
    "status": "Hearing Scheduled",
-   "status_raw": "next City Council (first reading) 2026-12-17",
+   "status_raw": "City Council (first reading) 2026-12-17 held; outcome not yet in published minutes",
    "decision_date": null,
    "url": "https://palmbayflorida.primegov.com/Portal/Meeting?meetingTemplateId=4297",
-   "docs_url": "https://palmbayflorida.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=87e32437-cfc2-49a9-a30d-5b4d1d7fca4b",
+   "docs_url": "https://palmbayflorida.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9c733b9b-fee2-4bdd-b0e4-d0d88474d01a",
    "source": "Palm Bay PrimeGov (P&Z Board + City Council agendas and minutes)",
    "parcel_ids": [],
    "acres": null,
@@ -4692,7 +6149,7 @@
    "location_source": null,
    "adapter": "palm_bay",
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -4705,13 +6162,10 @@
    "id": "City of Palm Bay|CP26-00007",
    "slug": "city-of-palm-bay-cp26-00007",
    "acres_unknown": true,
-   "next_hearing": {
-    "body": "City Council (first reading)",
-    "date": "2026-12-17"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning and Zoning Board",
-    "date": "2026-12-02",
+    "body": "City Council (first reading)",
+    "date": "2026-12-17",
     "result": null
    },
    "site_status": {
@@ -5036,7 +6490,7 @@
    "location_source": "source",
    "adapter": "alachua",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -5109,7 +6563,7 @@
    "location_source": "source",
    "adapter": "alachua",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -5319,7 +6773,7 @@
    "location_source": "parcels",
    "adapter": "melbourne",
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-14",
    "history": [
     {
@@ -6003,7 +7457,7 @@
    "status_raw": "City Commission (second reading, tentative) 2027-01-25",
    "decision_date": null,
    "url": "https://leesburgfl.portal.civicclerk.com/event/375/files",
-   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3404,plainText=false)",
+   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3408,plainText=false)",
    "source": "Leesburg Planning Commission agendas/minutes (city website) + City Commission CivicClerk",
    "parcel_ids": [
     "1775141"
@@ -6015,7 +7469,7 @@
     {
      "body": "Planning Commission",
      "date": "2026-11-19",
-     "result": null
+     "result": "Recommended Approval"
     },
     {
      "body": "City Commission (first reading)",
@@ -6032,7 +7486,7 @@
    "location_source": "parcels",
    "adapter": "leesburg",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -6046,12 +7500,12 @@
    "slug": "city-of-leesburg-sscp-26-1481",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "City Commission (first reading)",
-    "date": "2026-12-14"
+    "body": "City Commission (second reading, tentative)",
+    "date": "2027-01-25"
    },
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-19",
+    "body": "City Commission (first reading)",
+    "date": "2026-12-14",
     "result": null
    },
    "site_status": {
@@ -6090,7 +7544,7 @@
    "status_raw": "City Commission (second reading, tentative) 2027-01-25",
    "decision_date": null,
    "url": "https://leesburgfl.portal.civicclerk.com/event/375/files",
-   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3404,plainText=false)",
+   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3408,plainText=false)",
    "source": "Leesburg Planning Commission agendas/minutes (city website) + City Commission CivicClerk",
    "parcel_ids": [
     "1775141"
@@ -6102,7 +7556,7 @@
     {
      "body": "Planning Commission",
      "date": "2026-11-19",
-     "result": null
+     "result": "Recommended Approval"
     },
     {
      "body": "City Commission (first reading)",
@@ -6119,7 +7573,7 @@
    "location_source": "parcels",
    "adapter": "leesburg",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -6133,12 +7587,12 @@
    "slug": "city-of-leesburg-spud-26-1482",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "City Commission (first reading)",
-    "date": "2026-12-14"
+    "body": "City Commission (second reading, tentative)",
+    "date": "2027-01-25"
    },
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-19",
+    "body": "City Commission (first reading)",
+    "date": "2026-12-14",
     "result": null
    },
    "site_status": {
@@ -6190,7 +7644,7 @@
    "location_source": "parcels",
    "adapter": "deltona",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -6773,7 +8227,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -7086,7 +8540,7 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-30",
    "history": [
     {
@@ -7365,7 +8819,7 @@
    "location_source": null,
    "adapter": "city_of_sarasota",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -7453,7 +8907,7 @@
    "location_source": "parcels",
    "adapter": "city_of_sarasota",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -7570,14 +9024,11 @@
    "id": "Citrus County|PUD-2026-00013",
    "slug": "citrus-county-pud-2026-00013",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "BOCC",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning and Development Commission",
-    "date": "2026-11-19",
-    "result": "Recommended Approval"
+    "body": "BOCC",
+    "date": "2026-12-15",
+    "result": null
    },
    "apns": [
     "18E-18S-24-21110-00B0"
@@ -8155,7 +9606,7 @@
    "location_source": "parcels",
    "adapter": "ormond_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -8213,10 +9664,10 @@
    "from_flu": "Low Density Residential (LDR)",
    "to_flu": "Heavy Commercial (HC)",
    "filed_date": "2026-11-12",
-   "status": "Hearing Scheduled",
-   "status_raw": "City Commission 2026-12-15",
-   "decision_date": null,
-   "url": "https://www.ormondbeach.org/Archive.aspx?ADID=11937",
+   "status": "Approved",
+   "status_raw": "City Commission 2026-12-15: Approved (action report)",
+   "decision_date": "2026-12-15",
+   "url": "https://ormondbeachfl.portal.civicclerk.com/event/2666/files",
    "docs_url": "https://www.ormondbeach.org/Archive.aspx?ADID=11938",
    "source": "Ormond Beach Planning Board agendas + packets (CivicPlus Archive) + City Commission CivicClerk",
    "parcel_ids": [
@@ -8234,15 +9685,15 @@
     {
      "body": "City Commission",
      "date": "2026-12-15",
-     "result": null
+     "result": "Approved"
     }
    ],
    "acres_source": "application",
    "location_source": "parcels",
    "adapter": "ormond_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
-   "status_changed": "2026-12-14",
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-11-09",
@@ -8258,20 +9709,22 @@
      "date": "2026-12-14",
      "status": "Hearing Scheduled",
      "from": "Filed"
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Approved",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Ormond Beach|PZ-2026-000309",
    "slug": "city-of-ormond-beach-pz-2026-000309",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "City Commission",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Board",
-    "date": "2026-11-12",
-    "result": null
+    "body": "City Commission",
+    "date": "2026-12-15",
+    "result": "Approved"
    },
    "apns": [
     "4240-01-21-0120"
@@ -8305,10 +9758,10 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-11-12",
-   "status": "Hearing Scheduled",
-   "status_raw": "City Commission 2026-12-15",
-   "decision_date": null,
-   "url": "https://www.ormondbeach.org/Archive.aspx?ADID=11937",
+   "status": "Approved",
+   "status_raw": "City Commission 2026-12-15: Approved (action report)",
+   "decision_date": "2026-12-15",
+   "url": "https://ormondbeachfl.portal.civicclerk.com/event/2666/files",
    "docs_url": "https://www.ormondbeach.org/Archive.aspx?ADID=11938",
    "source": "Ormond Beach Planning Board agendas + packets (CivicPlus Archive) + City Commission CivicClerk",
    "parcel_ids": [
@@ -8326,15 +9779,15 @@
     {
      "body": "City Commission",
      "date": "2026-12-15",
-     "result": null
+     "result": "Approved"
     }
    ],
    "acres_source": "application",
    "location_source": "parcels",
    "adapter": "ormond_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
-   "status_changed": "2026-12-14",
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-11-09",
@@ -8350,20 +9803,22 @@
      "date": "2026-12-14",
      "status": "Hearing Scheduled",
      "from": "Filed"
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Approved",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
    "id": "City of Ormond Beach|PZ-2026-000304",
    "slug": "city-of-ormond-beach-pz-2026-000304",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "City Commission",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Board",
-    "date": "2026-11-12",
-    "result": null
+    "body": "City Commission",
+    "date": "2026-12-15",
+    "result": "Approved"
    },
    "apns": [
     "4240-01-21-0120"
@@ -8708,7 +10163,7 @@
    "location_source": null,
    "adapter": "dade_city",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -8793,7 +10248,7 @@
    "location_source": "parcels",
    "adapter": "dade_city",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -8883,7 +10338,7 @@
    "location_source": "parcels",
    "adapter": "dade_city",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -9106,7 +10561,7 @@
    "location_source": "parcels",
    "adapter": "oviedo",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -9602,8 +11057,8 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-11-05",
-   "status": "Hearing Scheduled",
-   "status_raw": "City Commission (first reading) 2026-11-05 held; outcome not yet in published minutes",
+   "status": "Continued",
+   "status_raw": "City Commission (first reading) 2026-11-05: continued",
    "decision_date": null,
    "url": "https://eustisfl.portal.civicclerk.com/event/817/files",
    "docs_url": "https://eustisfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1645,plainText=false)",
@@ -9618,20 +11073,25 @@
     {
      "body": "City Commission (first reading)",
      "date": "2026-11-05",
-     "result": null
+     "result": "Continued"
     }
    ],
    "acres_source": "application",
    "location_source": "parcels",
    "adapter": "eustis",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-11-09",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Continued",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
@@ -9642,7 +11102,7 @@
    "last_hearing": {
     "body": "City Commission (first reading)",
     "date": "2026-11-05",
-    "result": null
+    "result": "Continued"
    },
    "apns": [
     "26-18-26-0003-000-02801"
@@ -9843,7 +11303,7 @@
    "status": "Filed",
    "status_raw": "Application",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000F819F9BA623709E5F7025FF53203B931766E1CF33F5A255F48553B07B0B2CE43C3AC60FF8B6CFD8435AB29A98132710B9286BC1284CEC29B6B91C8A6BDE15A6C501E878D8390F6215144872283D4BDBC71054F145511F2FA72BB10C039A24B8C",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000CBBD7C7003065A3742E3AC226ADCC865E82A251AB26D0C78B45E21E9DC84ACE47A52672C23890CF971B3BD6BF53BD4206A3F2B76D514EA785321F87E7F4158658BCD3E5F1FFBA4FF1072DE89C5F8AA902C998DD45C762FB7A3F59B3FEF71CD05",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -9857,7 +11317,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -9907,7 +11367,7 @@
    "status": "Filed",
    "status_raw": "Application",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000C5ADBE57EE971B5919D5E5633375AF2B9665219899BA596E250C9D510943AE4B63312A8EC44B16D29F7BB79AC3CE882B40D5B8155366CA2EFA3751FF290C1BD530606370F02CB8A847D2854AA65987F125747781E6AC956FE2B2BD416D5AF1CD",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000019B7EB0E14BF3365E6E3ABE301CA63E1824D98F42348FA277A5DC57734FE92334DE84C29398AE5818A167CE5118D4A112D7A26E3E0C94EEF4E6A0D11153E90D99F6B9ECF3963268345F7A75526B4D8E29A5D1B9CBD01C6CCAA4553551581330B",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -9921,7 +11381,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -9985,7 +11445,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -10066,7 +11526,7 @@
    "location_source": "parcels",
    "adapter": "eustis",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -10119,8 +11579,8 @@
    "from_flu": "Urban Low in Lake County",
    "to_flu": "General Industrial (GI)",
    "filed_date": "2026-11-04",
-   "status": "Hearing Scheduled",
-   "status_raw": "City Commission (first reading) 2026-11-05 held; outcome not yet in published minutes",
+   "status": "Continued",
+   "status_raw": "City Commission (first reading) 2026-11-05: continued",
    "decision_date": null,
    "url": "https://eustisfl.portal.civicclerk.com/event/817/files",
    "docs_url": "https://eustisfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1645,plainText=false)",
@@ -10135,7 +11595,7 @@
     {
      "body": "City Commission (first reading)",
      "date": "2026-11-05",
-     "result": null
+     "result": "Continued"
     },
     {
      "body": "Local Planning Agency",
@@ -10147,13 +11607,18 @@
    "location_source": "parcels",
    "adapter": "eustis",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-11-09",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Continued",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": false,
@@ -10291,7 +11756,7 @@
    "location_source": "parcels",
    "adapter": "city_of_alachua",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-14",
    "history": [
     {
@@ -10316,9 +11781,9 @@
    "acres_unknown": false,
    "next_hearing": null,
    "last_hearing": {
-    "body": "Planning & Zoning Board",
-    "date": "2026-11-10",
-    "result": "Recommended Approval"
+    "body": "City Commission (adoption)",
+    "date": "2026-12-14",
+    "result": "Approved"
    },
    "apns": [
     "03335-000-000",
@@ -10458,7 +11923,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -10733,7 +12198,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -10979,9 +12444,9 @@
    "to_flu": null,
    "filed_date": "2026-10-30",
    "status": "Hearing Scheduled",
-   "status_raw": "City Council 2026-12-07 held; outcome not yet in published minutes",
+   "status_raw": "City Council (second reading) 2026-12-21 held; outcome not yet in published minutes",
    "decision_date": null,
-   "url": "https://www.groveland-fl.gov/AgendaCenter/ViewFile/Agenda/_12072026-1494",
+   "url": "https://www.groveland-fl.gov/AgendaCenter/ViewFile/Agenda/_12212026-1497",
    "docs_url": "https://www.groveland-fl.gov/AgendaCenter/ViewFile/Agenda/_11052026-1483",
    "source": "Groveland AgendaCenter (P&Z + City Council packets and minutes)",
    "parcel_ids": [
@@ -11000,13 +12465,18 @@
      "body": "City Council",
      "date": "2026-12-07",
      "result": null
+    },
+    {
+     "body": "City Council (second reading)",
+     "date": "2026-12-21",
+     "result": null
     }
    ],
    "acres_source": "application",
    "location_source": "parcels",
    "adapter": "groveland",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -11029,7 +12499,10 @@
    "id": "City of Groveland|Ordinance 2026-23",
    "slug": "city-of-groveland-ordinance-2026-23",
    "acres_unknown": false,
-   "next_hearing": null,
+   "next_hearing": {
+    "body": "City Council (second reading)",
+    "date": "2026-12-21"
+   },
    "last_hearing": {
     "body": "City Council",
     "date": "2026-12-07",
@@ -11090,7 +12563,7 @@
    "location_source": "parcels",
    "adapter": "groveland",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-05",
    "history": [
     {
@@ -11147,9 +12620,9 @@
    "to_flu": null,
    "filed_date": "2026-10-30",
    "status": "Hearing Scheduled",
-   "status_raw": "City Council (first reading) 2026-12-07 held; outcome not yet in published minutes",
+   "status_raw": "City Council (first reading) 2026-12-21 held; outcome not yet in published minutes",
    "decision_date": null,
-   "url": "https://www.groveland-fl.gov/AgendaCenter/ViewFile/Agenda/_12072026-1494",
+   "url": "https://www.groveland-fl.gov/AgendaCenter/ViewFile/Agenda/_12212026-1497",
    "docs_url": "https://www.groveland-fl.gov/AgendaCenter/ViewFile/Agenda/_11052026-1483",
    "source": "Groveland AgendaCenter (P&Z + City Council packets and minutes)",
    "parcel_ids": [
@@ -11170,13 +12643,18 @@
      "body": "City Council (first reading)",
      "date": "2026-12-07",
      "result": null
+    },
+    {
+     "body": "City Council (first reading)",
+     "date": "2026-12-21",
+     "result": null
     }
    ],
    "acres_source": "application",
    "location_source": "parcels",
    "adapter": "groveland",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -11199,7 +12677,10 @@
    "id": "City of Groveland|Ordinance 2026-21",
    "slug": "city-of-groveland-ordinance-2026-21",
    "acres_unknown": false,
-   "next_hearing": null,
+   "next_hearing": {
+    "body": "City Council (first reading)",
+    "date": "2026-12-21"
+   },
    "last_hearing": {
     "body": "City Council (first reading)",
     "date": "2026-12-07",
@@ -11266,7 +12747,7 @@
    "location_source": "parcels",
    "adapter": "groveland",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-05",
    "history": [
     {
@@ -11343,7 +12824,7 @@
    "location_source": "source",
    "adapter": "alachua",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -11407,7 +12888,7 @@
    "location_source": "source",
    "adapter": "alachua",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -11633,7 +13114,7 @@
    "location_source": "parcels",
    "adapter": "port_orange",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -11710,7 +13191,7 @@
    "location_source": null,
    "adapter": "minneola",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-30",
    "history": [
     {
@@ -11793,7 +13274,7 @@
    "location_source": "parcels",
    "adapter": "clermont",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -11892,7 +13373,7 @@
    "location_source": "parcels",
    "adapter": "clermont",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -11984,7 +13465,7 @@
    "location_source": null,
    "adapter": "clermont",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -12060,7 +13541,7 @@
    "location_source": null,
    "adapter": "clermont",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -12275,7 +13756,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -12360,7 +13841,7 @@
    "location_source": "parcels",
    "adapter": "titusville",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -12578,7 +14059,7 @@
    "location_source": null,
    "adapter": "lake_wales",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -12664,7 +14145,7 @@
    "location_source": null,
    "adapter": "lake_wales",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -12864,13 +14345,18 @@
      "body": "Planning Commission",
      "date": "2026-12-16",
      "result": null
+    },
+    {
+     "body": "BOCC",
+     "date": "2027-01-26",
+     "result": null
     }
    ],
    "acres_source": "application",
    "location_source": "source",
    "adapter": "alachua",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -12889,10 +14375,14 @@
    "slug": "alachua-county-z26-000015",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-16"
+    "body": "BOCC",
+    "date": "2027-01-26"
    },
-   "last_hearing": null,
+   "last_hearing": {
+    "body": "Planning Commission",
+    "date": "2026-12-16",
+    "result": null
+   },
    "apns": [
     "06941-008-002"
    ],
@@ -13167,7 +14657,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -13260,7 +14750,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -13349,7 +14839,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-30",
    "history": [
     {
@@ -13436,7 +14926,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-30",
    "history": [
     {
@@ -13980,10 +15470,14 @@
    "slug": "hillsborough-county-27-0024",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "body": "BOCC",
+    "date": "2027-02-09"
    },
-   "last_hearing": null,
+   "last_hearing": {
+    "body": "Zoning Hearing Master",
+    "date": "2026-12-14",
+    "result": null
+   },
    "apns": [
     "U-10-30-19-ZZZ-000001-67820.0"
    ],
@@ -14518,7 +16012,11 @@
    "slug": "hillsborough-county-27-0065",
    "acres_unknown": false,
    "next_hearing": null,
-   "last_hearing": null,
+   "last_hearing": {
+    "body": "Zoning Hearing Master",
+    "date": "2026-12-14",
+    "result": null
+   },
    "apns": [
     "U-29-30-20-2TR-000001-00001.0"
    ],
@@ -15025,7 +16523,7 @@
    "status_raw": "City Commission (second reading, tentative) 2027-01-25",
    "decision_date": null,
    "url": "https://leesburgfl.portal.civicclerk.com/event/375/files",
-   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3404,plainText=false)",
+   "docs_url": "https://leesburgfl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3408,plainText=false)",
    "source": "Leesburg Planning Commission agendas/minutes (city website) + City Commission CivicClerk",
    "parcel_ids": [],
    "acres": 16.0,
@@ -15040,7 +16538,7 @@
     {
      "body": "Planning Commission",
      "date": "2026-11-19",
-     "result": null
+     "result": "Recommended Approval"
     },
     {
      "body": "City Commission (first reading)",
@@ -15057,7 +16555,7 @@
    "location_source": null,
    "adapter": "leesburg",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -15076,12 +16574,12 @@
    "slug": "city-of-leesburg-sscp-26-1464",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "City Commission (first reading)",
-    "date": "2026-12-14"
+    "body": "City Commission (second reading, tentative)",
+    "date": "2027-01-25"
    },
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-19",
+    "body": "City Commission (first reading)",
+    "date": "2026-12-14",
     "result": null
    },
    "site_status": {
@@ -15131,7 +16629,7 @@
    "location_source": null,
    "adapter": "leesburg",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -15195,7 +16693,7 @@
     {
      "body": "Planning Commission",
      "date": "2026-11-19",
-     "result": null
+     "result": "Recommended Approval"
     },
     {
      "body": "City Commission (second reading, tentative)",
@@ -15207,7 +16705,7 @@
    "location_source": null,
    "adapter": "leesburg",
    "first_seen": "2026-10-26",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -15232,7 +16730,7 @@
    "last_hearing": {
     "body": "Planning Commission",
     "date": "2026-11-19",
-    "result": null
+    "result": "Recommended Approval"
    },
    "site_status": {
     "status": "Unknown",
@@ -16035,7 +17533,7 @@
    "location_source": "parcels",
    "adapter": "minneola",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -16118,7 +17616,7 @@
    "location_source": "parcels",
    "adapter": "minneola",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -16176,7 +17674,7 @@
    "to_flu": null,
    "filed_date": "2026-10-13",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning and Zoning Commission 2026-12-17 | FastTrack status: Review",
+   "status_raw": "next BCC 2027-01-12 | FastTrack status: Review",
    "decision_date": null,
    "url": "https://fasttrack.ocfl.net/onlineservices/folderinformation.aspx?referencefile=RZ-26-11-086",
    "docs_url": null,
@@ -16193,13 +17691,18 @@
      "body": "Planning and Zoning Commission",
      "date": "2026-12-17",
      "result": null
+    },
+    {
+     "body": "BCC",
+     "date": "2027-01-12",
+     "result": null
     }
    ],
    "acres_source": "application",
    "location_source": "source",
    "adapter": "orange",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -16213,10 +17716,14 @@
    "slug": "orange-county-rz-26-11-086",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Planning and Zoning Commission",
-    "date": "2026-12-17"
+    "body": "BCC",
+    "date": "2027-01-12"
    },
-   "last_hearing": null,
+   "last_hearing": {
+    "body": "Planning and Zoning Commission",
+    "date": "2026-12-17",
+    "result": null
+   },
    "apns": [
     "01-24-29-8516-11-002",
     "01-24-29-8516-11-040"
@@ -16497,7 +18004,7 @@
    "location_source": "parcels",
    "adapter": "largo",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -17641,7 +19148,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -17716,7 +19223,7 @@
    "location_source": "parcels",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -17813,7 +19320,7 @@
    "location_source": "parcels",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -17916,7 +19423,7 @@
    "location_source": null,
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -17978,7 +19485,7 @@
    "location_source": "parcels",
    "adapter": "kissimmee",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -18148,7 +19655,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -18237,7 +19744,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -18322,7 +19829,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -18399,7 +19906,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -18467,7 +19974,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -18531,7 +20038,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -18595,7 +20102,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -19064,7 +20571,7 @@
    "adapter": "winter_haven",
    "parcel_ids_source": "site address",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -19503,7 +21010,7 @@
    "location_source": "parcels",
    "adapter": "bartow",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -19591,7 +21098,7 @@
    "location_source": "parcels",
    "adapter": "bartow",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -19740,7 +21247,7 @@
    "status": "Hearing Scheduled",
    "status_raw": "City Commission (second reading) 2026-12-14 held; outcome not yet in published minutes",
    "decision_date": null,
-   "url": "https://sanfordfl.granicus.com/AgendaViewer.php?view_id=4&event_id=426",
+   "url": "https://sanfordfl.granicus.com/AgendaViewer.php?view_id=4&clip_id=455",
    "docs_url": "https://sanfordfl.granicus.com/services/legistar/download/pdf/4522629/01_Staff_Report_-_1121_Sanford_Avenue_-_Rager_PD_Amendment__Second_Reading_.pdf",
    "source": "Sanford Granicus/Legistar (City Commission agendas, memos and minutes)",
    "parcel_ids": [
@@ -19773,7 +21280,7 @@
    "location_source": "parcels",
    "adapter": "sanford",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -19786,14 +21293,11 @@
    "id": "City of Sanford|Ordinance No. 4874",
    "slug": "city-of-sanford-ordinance-no-4874",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "City Commission (second reading)",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Commission (first reading)",
-    "date": "2026-11-09",
-    "result": "Approved (first reading)"
+    "body": "City Commission (second reading)",
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "25-19-30-5AG-130A-0100",
@@ -19836,7 +21340,7 @@
    "status": "Hearing Scheduled",
    "status_raw": "City Commission (second reading) 2026-12-14 held; outcome not yet in published minutes",
    "decision_date": null,
-   "url": "https://sanfordfl.granicus.com/AgendaViewer.php?view_id=4&event_id=426",
+   "url": "https://sanfordfl.granicus.com/AgendaViewer.php?view_id=4&clip_id=455",
    "docs_url": "https://sanfordfl.granicus.com/services/legistar/download/pdf/4528585/01_Staff_Report_-_675_Vihlen_Road_PD_Rezone__Second_Reading_.pdf",
    "source": "Sanford Granicus/Legistar (City Commission agendas, memos and minutes)",
    "parcel_ids": [
@@ -19874,7 +21378,7 @@
    "location_source": "parcels",
    "adapter": "sanford",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -19887,14 +21391,11 @@
    "id": "City of Sanford|Ordinance No. 4873",
    "slug": "city-of-sanford-ordinance-no-4873",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "City Commission (second reading)",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Commission (first reading)",
-    "date": "2026-11-09",
-    "result": "Approved (first reading)"
+    "body": "City Commission (second reading)",
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "34-19-30-5AK-0B00-0530",
@@ -19961,7 +21462,7 @@
    "location_source": "parcels",
    "adapter": "deltona",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -20025,7 +21526,7 @@
    "location_source": "parcels",
    "adapter": "deltona",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -20089,7 +21590,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -21246,7 +22747,7 @@
    "location_source": "parcels",
    "adapter": "pinellas_park",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-05",
    "history": [
     {
@@ -21335,7 +22836,7 @@
    "location_source": "parcels",
    "adapter": "pinellas_park",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-05",
    "history": [
     {
@@ -21762,7 +23263,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -21849,7 +23350,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -21939,7 +23440,7 @@
     "5306-01-01-0040"
    ],
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -22000,7 +23501,7 @@
    "status": "Hearing Scheduled",
    "status_raw": "PLDRC",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000081A78CF2E96AFF51F21D4A6CB38BC036B750A6F9BD3C330B29FD7BEE14E6086E142B2861962D29D943C7E2F23B9DD82CDCE4513D760EC37592931969B713986DE79D9446C98377FFB1FD821DD32DB634808D006EBE468539FDDF3DD2B6876C99",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000DBB700AE4987EDC53780DF71E04823E99602913DDD6CC7B8CC9EE481590EE41DDC27E27FF2B496EB3F854D04A6FA72A9CED3BD39B4A438ADB4FFDEA9DADFE8B0E4B0F47D8F5A8E467D383FD6C824BC0311FB6E535A6F94C43FD47FF8A541D613",
    "docs_url": "https://vcservices.vcgov.org/PLDRCAgenda/agendas/20261119/Z-26-129.pdf",
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -22020,7 +23521,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -23543,7 +25044,7 @@
    "location_source": "parcels",
    "adapter": "orlando",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-14",
    "history": [
     {
@@ -23701,7 +25202,7 @@
    "location_source": null,
    "adapter": "orlando",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-14",
    "history": [
     {
@@ -24096,7 +25597,7 @@
    "location_source": "parcels",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -24182,7 +25683,7 @@
    "location_source": "parcels",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -24270,7 +25771,7 @@
    "location_source": "parcels",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -24708,7 +26209,7 @@
    "status": "Filed",
    "status_raw": "Completeness Check",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000C8BF82997CFDC0E7344603C2F843AF769883FE3B3E1F0F1D58DA2E836548FE0C403CED9140E93A4675117C1DB86E6CAAC66F5E08251D1076B63F14D5915535B3C82DA7376F0BC79B9F2165A0FE7647C401150D0C26930FAB0E1B4A26900E72AC",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000006EC65550B2C899840FA87738DFA09C4A1E94A54E02C37FC19B653982E2CF4AC6B54BF6A7B410BF8A0005B29F224CD5AA855FB4BEF067177F261EB2F33B809F20460563DA1CDDE1FD28D00B6DB6FE58CEDAD07E1CF5B045A114D8B9708B042F22",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -24725,7 +26226,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -24781,7 +26282,7 @@
    "status": "Filed",
    "status_raw": "Application",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000005A3290686942B419599613C62740571EF3F722110DACA3A8C9D26BFDC931F9D763565D79F9337209961777F36E58957DD1F6C505A9D49CAD16FC0C6EEAAA7AC7D6AC5A506335A070601E4D85C791D95D718C637974A80A787A87FA80023850F",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000047DF7CA0A326BBBC937132753DCBAE0B578CA8A879E7BA32A9703356CA947A621B62B2B93230DAEEEBEFFCEA66325DE467BA08FBA3F7F4D2F9EBF595A17899708260616F06BF989954BE265311F93FA51FD29CA443E080D38950CA7236327772",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -24798,7 +26299,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -25199,11 +26700,12 @@
    "id": "Hillsborough County|26-1497",
    "slug": "hillsborough-county-26-1497",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "date": "2026-12-14",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "U-07-28-17-ZZZ-000000-27010.0"
    ],
@@ -25280,10 +26782,14 @@
    "slug": "hillsborough-county-26-1496",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "body": "BOCC",
+    "date": "2027-02-09"
    },
-   "last_hearing": null,
+   "last_hearing": {
+    "body": "Zoning Hearing Master",
+    "date": "2026-12-14",
+    "result": null
+   },
    "apns": [
     "U-27-29-19-90A-000000-00001.0",
     "U-27-29-19-90A-000000-00002.0",
@@ -25450,14 +26956,11 @@
    "id": "Hillsborough County|26-1468",
    "slug": "hillsborough-county-26-1468",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-11-16",
-    "result": "Continued"
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "U-14-27-18-ZZZ-000000-57060.0"
@@ -25492,7 +26995,7 @@
    "to_flu": "Medium Density Residential (MDR)",
    "filed_date": "2026-09-08",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning and Zoning Commission 2027-01-21 | FastTrack status: Review",
+   "status_raw": "next Planning and Zoning Commission 2027-02-18 | FastTrack status: Review",
    "decision_date": null,
    "url": "https://fasttrack.ocfl.net/onlineservices/folderinformation.aspx?referencefile=SS-26-10-081",
    "docs_url": null,
@@ -25508,7 +27011,7 @@
    "hearings": [
     {
      "body": "Planning and Zoning Commission",
-     "date": "2027-01-21",
+     "date": "2027-02-18",
      "result": null
     }
    ],
@@ -25516,7 +27019,7 @@
    "location_source": "source",
    "adapter": "orange",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -25531,7 +27034,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Planning and Zoning Commission",
-    "date": "2027-01-21"
+    "date": "2027-02-18"
    },
    "last_hearing": null,
    "apns": [
@@ -25689,7 +27192,7 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -25833,7 +27336,7 @@
    "location_source": "parcels",
    "adapter": "lake_wales",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-30",
    "history": [
     {
@@ -26113,7 +27616,7 @@
    "location_source": "parcels",
    "adapter": "pinellas_park",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -26197,7 +27700,7 @@
    "location_source": "parcels",
    "adapter": "pinellas_park",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -26281,7 +27784,7 @@
    "location_source": "parcels",
    "adapter": "pinellas_park",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -26714,13 +28217,10 @@
    "id": "Pinellas County|FLU-26-00008",
    "slug": "pinellas-county-flu-26-00008",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "DRC",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
     "body": "DRC",
-    "date": "2026-11-10",
+    "date": "2026-12-14",
     "result": "Continued"
    },
    "apns": [
@@ -26774,7 +28274,7 @@
    "location_source": "source",
    "adapter": "orange",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -26868,10 +28368,14 @@
    "slug": "hillsborough-county-26-1490",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "body": "BOCC",
+    "date": "2027-02-09"
    },
-   "last_hearing": null,
+   "last_hearing": {
+    "body": "Zoning Hearing Master",
+    "date": "2026-12-14",
+    "result": null
+   },
    "apns": [
     "U-04-29-20-ZZZ-000002-36420.0",
     "U-04-29-20-ZZZ-000002-36530.0"
@@ -27030,13 +28534,10 @@
    "id": "Pinellas County|ZON-26-00010",
    "slug": "pinellas-county-zon-26-00010",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "DRC",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
     "body": "DRC",
-    "date": "2026-11-10",
+    "date": "2026-12-14",
     "result": "Continued"
    },
    "apns": [
@@ -27099,7 +28600,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -27181,7 +28682,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -27266,7 +28767,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -27347,7 +28848,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -27435,7 +28936,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -29204,14 +30705,11 @@
    "id": "Hillsborough County|26-1438",
    "slug": "hillsborough-county-26-1438",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-10-19",
-    "result": "Continued"
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "U-03-28-20-ZZZ-000001-95120.1"
@@ -29382,13 +30880,13 @@
    "slug": "hillsborough-county-26-1433",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "body": "BOCC",
+    "date": "2027-02-09"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-10-19",
-    "result": "Continued"
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "U-07-28-19-1GN-D00000-00028.0",
@@ -29541,7 +31039,7 @@
    "location_source": "parcels",
    "adapter": "pinellas_park",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -29940,7 +31438,7 @@
    "location_source": "source",
    "adapter": "orange",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -30081,7 +31579,7 @@
    "status": "Filed",
    "status_raw": "PLDRC Review",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000341A4EFEB5520FE76E90DE4373C59AB3F0EF606BBB9400CEEA66210A8B89CC1B2BA580DE224F9C58F1816B6603F076DED856FD3010C03F12A54D9481195CA793E9864812759B48BE2FF3121DB86FCBAE51305E36B22706DFA4E8D7B144409E59",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x02000000B0F86BE1658E3521DB3705158E72EEDE1FFA1BB0BE93EF14317298C13FBAD18F986FB9F49E8A69D567834476A36C8B740D4F5025F2E06DB332A6B1A8703871532E5EB4979413CF970FCB87F5C13F4AD5687304BA4AFA2D5FE142DCCBB00B8139",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -30095,7 +31593,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -31004,7 +32502,7 @@
    "status": "Filed",
    "status_raw": "App Incomplete",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000009215060BFC42D2287BE8100ACE333092AE6C8BD5723BCBDD5043126398D5FA63B6CFB7533B475821519A0643990267F9F9025842437D95ECC865E08945AA0BFE2EF4A3A6DD571787C4213DEE6CD632CB0978B3829435C3C6279EE0A263074531",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000007F967F45DB489B5EB9D1139A49D05A7EACECE0D9FC3F90AC9E5D36FD43ABAB3B4522C4E1C6320ECD134CDA1E5C41DCB3C20FD206F2CD8A8C5ADAC0DA27B9195F043267ADD92C7FDC97BC534101CC08E43EC498F1E2BF7725ADE565D484CDC6ED",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -31018,7 +32516,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -31301,7 +32799,7 @@
    "location_source": null,
    "adapter": "port_orange",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -31448,7 +32946,7 @@
    "location_source": "parcels",
    "adapter": "orlando",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -32762,7 +34260,7 @@
    "location_source": "source",
    "adapter": "orange",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -34206,13 +35704,10 @@
    "id": "Polk County|LDCPAS-2026-18",
    "slug": "polk-county-ldcpas-2026-18",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "BOCC",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-04",
+    "body": "BOCC",
+    "date": "2026-12-15",
     "result": null
    },
    "apns": [
@@ -35280,13 +36775,13 @@
    "slug": "hillsborough-county-26-1344",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "body": "BOCC",
+    "date": "2027-01-12"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-11-16",
-    "result": "Continued"
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "U-24-28-19-ZZZ-000001-35950.0"
@@ -35779,7 +37274,7 @@
    "location_source": "parcels",
    "adapter": "dunedin",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -36102,7 +37597,7 @@
    "location_source": "parcels",
    "adapter": "lake",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -36265,7 +37760,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -36354,7 +37849,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -36438,7 +37933,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -36890,7 +38385,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -37043,7 +38538,7 @@
    "status": "Filed",
    "status_raw": "PLDRC Review",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000073A6514DC026838D574B9867F1FE475DD154C459DA65146CB2E70926E6262025134901F6085221BED49DE9B360E796B2DB18C142D5E51DD58EC159E9E7AFD87B76F572E52386706A7EF171EE80F573CFC750DDC799AD52FAA73FEEE2D099C657",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000077AA9975C17D1FFD1D859AB9B3D9ACDADEABE7DFF0D109BC7053919999540C17F0686EF8309891F6A56C97DAD7B791B0DBB24F6F66BE614ABDED9E20189A430D55C657B29F8D2C596A2C63EC8CB970CCA8E82462D946D27CDA5BA062C15620C9",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -37057,7 +38552,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -37107,7 +38602,7 @@
    "status": "Filed",
    "status_raw": "Pending",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000000953A6CA1ED11434DCCD4822BC6C1D1729641A749A7FE2B09E65A63FB21E7242EFD81C2FAAFE777B36233D26C144978F9F5371813083C6A2A2A91220F8CD6429F36600C584F1C3876BD54606551CEB214BB569C5D6A6631679DE89FCF1F2C40A",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000005D618825FAD076D570AC49B416DFF85BEEB5859CDB9599E6E3656F18D83358A6D72C46A1A3FC50436366550E9664371F5CAF898DA92C2A5D804BDEAC85979DFA6CA1B5B678BA38A7546B724E4006628D96827CB008488CF109BDA71C7BE531F2",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -37121,7 +38616,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -37567,7 +39062,7 @@
    "from_flu": "PUBLIC/SEMI-PUBLIC",
    "to_flu": "URBAN MIXED USE-60 (3.25 FAR)",
    "filed_date": "2026-08-01",
-   "status": "Hearing Scheduled",
+   "status": "Filed",
    "status_raw": null,
    "decision_date": null,
    "url": "https://planhillsborough.org/city-of-tampa-plan-amendments-interactive-map/",
@@ -37602,26 +39097,28 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-10-15",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": true,
    "id": "City of Tampa|TA/CPA-26-11C",
    "slug": "city-of-tampa-ta-cpa-26-11c",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
+    "body": "Planning Commission",
+    "date": "2026-12-14",
     "result": null
    },
    "apns": [
@@ -37660,7 +39157,7 @@
    "from_flu": "PUBLIC/SEMI-PUBLIC",
    "to_flu": "URBAN MIXED USE-60 (3.25 FAR)",
    "filed_date": "2026-08-01",
-   "status": "Hearing Scheduled",
+   "status": "Filed",
    "status_raw": null,
    "decision_date": null,
    "url": "https://planhillsborough.org/city-of-tampa-plan-amendments-interactive-map/",
@@ -37694,26 +39191,28 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-10-15",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": true,
    "id": "City of Tampa|TA/CPA-26-11B",
    "slug": "city-of-tampa-ta-cpa-26-11b",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
+    "body": "Planning Commission",
+    "date": "2026-12-14",
     "result": null
    },
    "apns": [
@@ -37750,7 +39249,7 @@
    "from_flu": "PUBLIC/SEMI-PUBLIC",
    "to_flu": "URBAN MIXED USE-60 (3.25 FAR)",
    "filed_date": "2026-08-01",
-   "status": "Hearing Scheduled",
+   "status": "Filed",
    "status_raw": "Pending",
    "decision_date": null,
    "url": "https://planhillsborough.org/city-of-tampa-plan-amendments-interactive-map/",
@@ -37785,27 +39284,29 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-10-15",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Filed",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": true,
    "id": "City of Tampa|TA/CPA-26-11A",
    "slug": "city-of-tampa-ta-cpa-26-11a",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-12-14"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "City Council",
-    "date": "2026-12-10",
-    "result": "Transmitted"
+    "body": "Planning Commission",
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "A-09-29-18-ZZZ-000005-46090.4",
@@ -37871,7 +39372,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -40569,7 +42070,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -40658,7 +42159,7 @@
    "location_source": "parcels",
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-16",
    "history": [
     {
@@ -40735,7 +42236,7 @@
    "location_source": null,
    "adapter": "daytona_beach",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -42472,13 +43973,13 @@
    "slug": "hillsborough-county-26-1230",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "body": "BOCC",
+    "date": "2027-02-09"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-11-16",
-    "result": "Continued"
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "U-03-30-19-663-000001-67190.0"
@@ -43895,7 +45396,7 @@
    "adapter": "haines_city",
    "parcel_ids_source": "site address",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -43980,7 +45481,7 @@
    "adapter": "haines_city",
    "parcel_ids_source": "site address",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -45873,7 +47374,7 @@
    "location_source": "parcels",
    "adapter": "deltona",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -46100,7 +47601,7 @@
    "location_source": null,
    "adapter": "tavares",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -46166,7 +47667,7 @@
    "location_source": null,
    "adapter": "tavares",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -46232,7 +47733,7 @@
    "location_source": null,
    "adapter": "tavares",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -46280,7 +47781,7 @@
    "status": "Filed",
    "status_raw": "PLDRC Review",
    "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000003FD6E1B2A89725EF9D6B06C5221A1DBA6E22EE4A201BE18DA0C4E390AD9C9CB3F1C190F998B5E723698934161AB23FB8910F0759C33629C960E09FB50F3F8B83C8DD9DC375897D903F30C04ACADAE4665DC5E570403DB659C2909D22FA6EC59D",
+   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x0200000092FEB8CE0474D33FCA4606EAE15A578BDC73C53C3D218056C2BBD04428B95AF507665AD138AEACBA35AEB27E810F7BD3E97EC159B79AFDC47F9F576F034B9DFB48C01F51FE42793E93CDCF3F5716AA0C0C1E4C09C86CF9084A3142E376FB09EE",
    "docs_url": null,
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -46294,7 +47795,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -46342,7 +47843,7 @@
    "to_flu": "Medium Density Residential (MDR)",
    "filed_date": "2026-07-02",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning and Zoning Commission 2027-01-21 | FastTrack status: Review",
+   "status_raw": "next Planning and Zoning Commission 2027-03-18 | FastTrack status: Review",
    "decision_date": null,
    "url": "https://fasttrack.ocfl.net/onlineservices/folderinformation.aspx?referencefile=SS-26-08-062",
    "docs_url": null,
@@ -46365,7 +47866,7 @@
    "hearings": [
     {
      "body": "Planning and Zoning Commission",
-     "date": "2027-01-21",
+     "date": "2027-03-18",
      "result": null
     }
    ],
@@ -46373,7 +47874,7 @@
    "location_source": "source",
    "adapter": "orange",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -46388,7 +47889,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Planning and Zoning Commission",
-    "date": "2027-01-21"
+    "date": "2027-03-18"
    },
    "last_hearing": null,
    "apns": [
@@ -46757,13 +48258,10 @@
    "id": "Polk County|LDCPAS-2026-16",
    "slug": "polk-county-ldcpas-2026-16",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "BOCC",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-04",
+    "body": "BOCC",
+    "date": "2026-12-15",
     "result": null
    },
    "apns": [
@@ -47093,7 +48591,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -47167,7 +48665,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -47243,7 +48741,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -47321,7 +48819,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -47398,7 +48896,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -47478,7 +48976,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -47559,7 +49057,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -47658,7 +49156,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -47751,7 +49249,7 @@
    "location_source": "parcels",
    "adapter": "mascotte",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -47846,7 +49344,7 @@
    "location_source": "parcels",
    "adapter": "mascotte",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -49287,7 +50785,7 @@
    "location_source": "parcels",
    "adapter": "titusville",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -50083,7 +51581,7 @@
    "location_source": "source",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -50193,7 +51691,7 @@
    "location_source": "parcels",
    "adapter": "palm_bay",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-11-23",
    "history": [
     {
@@ -51004,13 +52502,13 @@
    "slug": "hillsborough-county-26-1126",
    "acres_unknown": false,
    "next_hearing": {
-    "body": "Zoning Hearing Master",
-    "date": "2026-12-14"
+    "body": "BOCC",
+    "date": "2027-02-09"
    },
    "last_hearing": {
     "body": "Zoning Hearing Master",
-    "date": "2026-10-19",
-    "result": "Continued"
+    "date": "2026-12-14",
+    "result": null
    },
    "apns": [
     "U-33-28-21-ZZZ-000003-83380.0"
@@ -51778,10 +53276,10 @@
    "from_flu": null,
    "to_flu": null,
    "filed_date": "2026-06-17",
-   "status": "Hearing Scheduled",
-   "status_raw": "County Council",
-   "decision_date": null,
-   "url": "https://connectlivepermits.org/citizenportal/integration/directLink.jsp?database=sqlserver&input=0x020000002E9E58D9F5718A0AC2980C6B3184865F232391C5A693C3D69E51B35BDB6C633A8925226F6990A91E2CA2A6B843F9BEF80EF698CE80B1231CC44040C8DB7EF594B0A1C1B008647C0D1CC4EBA607A77CCECE9887719B73A28A788837CA3AB0E780",
+   "status": "Approved",
+   "status_raw": "Approved",
+   "decision_date": "2026-12-15",
+   "url": "https://vcservices.vcgov.org/PLDRCAgenda/agendas/20261015/7.%20PUD-26-111.pdf",
    "docs_url": "https://vcservices.vcgov.org/PLDRCAgenda/agendas/20261015/7.%20PUD-26-111.pdf",
    "source": "Volusia AMANDA (ConnectLive) + CurrentProjects GIS + PLDRC/Council agendas",
    "parcel_ids": [
@@ -51799,15 +53297,15 @@
     {
      "body": "County Council",
      "date": "2026-12-15",
-     "result": null
+     "result": "Approved"
     }
    ],
    "acres_source": "application",
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
-   "status_changed": "2026-12-08",
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-10-16",
@@ -51818,20 +53316,22 @@
      "date": "2026-12-08",
      "status": "Hearing Scheduled",
      "from": "Filed"
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Approved",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": true,
    "id": "Volusia County|26 113094 000 00 PUD",
    "slug": "volusia-county-26-113094-000-00-pud",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "County Council",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "PLDRC",
-    "date": "2026-10-15",
-    "result": "Recommended Approval"
+    "body": "County Council",
+    "date": "2026-12-15",
+    "result": "Approved"
    },
    "apns": [
     "3137-01-01-0020"
@@ -54479,7 +55979,7 @@
    "location_source": "parcels",
    "adapter": "deltona",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -54707,7 +56207,7 @@
    "to_flu": null,
    "filed_date": "2026-06-09",
    "status": "Hearing Scheduled",
-   "status_raw": "next Planning and Zoning Commission 2027-01-21 | FastTrack status: Review",
+   "status_raw": "next Planning and Zoning Commission 2027-02-18 | FastTrack status: Review",
    "decision_date": null,
    "url": "https://fasttrack.ocfl.net/onlineservices/folderinformation.aspx?referencefile=RZ-26-08-056",
    "docs_url": null,
@@ -54723,7 +56223,7 @@
    "hearings": [
     {
      "body": "Planning and Zoning Commission",
-     "date": "2027-01-21",
+     "date": "2027-02-18",
      "result": null
     }
    ],
@@ -54731,7 +56231,7 @@
    "location_source": "source",
    "adapter": "orange",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -54746,7 +56246,7 @@
    "acres_unknown": false,
    "next_hearing": {
     "body": "Planning and Zoning Commission",
-    "date": "2027-01-21"
+    "date": "2027-02-18"
    },
    "last_hearing": null,
    "apns": [
@@ -55100,8 +56600,8 @@
    "next_hearing": null,
    "last_hearing": {
     "body": "BOCC",
-    "date": "2026-10-20",
-    "result": "Approved"
+    "date": "2026-12-15",
+    "result": null
    },
    "apns": [
     "23-31-03-000000-011020"
@@ -55181,14 +56681,11 @@
    "id": "Polk County|LDCD-2026-4",
    "slug": "polk-county-ldcd-2026-4",
    "acres_unknown": false,
-   "next_hearing": {
-    "body": "BOCC",
-    "date": "2026-12-15"
-   },
+   "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-09-02",
-    "result": "Approved"
+    "body": "BOCC",
+    "date": "2026-12-15",
+    "result": null
    },
    "apns": [
     "23-31-03-000000-011020"
@@ -56538,7 +58035,7 @@
    "location_source": null,
    "adapter": "lake",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -57025,7 +58522,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -57119,7 +58616,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -57205,7 +58702,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -57284,7 +58781,7 @@
    "location_source": null,
    "adapter": "dade_city",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -57355,7 +58852,7 @@
    "location_source": null,
    "adapter": "dade_city",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -57497,7 +58994,7 @@
    "location_source": "parcels",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -63087,7 +64584,7 @@
    "location_source": "source",
    "adapter": "volusia",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -63344,7 +64841,7 @@
    "location_source": "source",
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -63571,7 +65068,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-10-16",
    "history": [
     {
@@ -63655,7 +65152,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": "2026-12-08",
    "history": [
     {
@@ -64355,7 +65852,7 @@
    "location_source": "parcels",
    "adapter": "groveland",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -64439,7 +65936,7 @@
    "location_source": "parcels",
    "adapter": "groveland",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -65408,7 +66905,7 @@
    "location_source": "source",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -66477,7 +67974,7 @@
    "location_source": null,
    "adapter": "hernando",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -67125,13 +68622,18 @@
      "body": "Planning Commission",
      "date": "2026-11-09",
      "result": "Consistent"
+    },
+    {
+     "body": "BOCC",
+     "date": "2026-12-10",
+     "result": "Transmitted"
     }
    ],
    "acres_source": "application",
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -67146,9 +68648,9 @@
    "acres_unknown": false,
    "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-09",
-    "result": "Consistent"
+    "body": "BOCC",
+    "date": "2026-12-10",
+    "result": "Transmitted"
    },
    "apns": [
     "U-25-29-19-663-000001-54120.0",
@@ -67236,9 +68738,9 @@
    "from_flu": "RESIDENTIAL-9 (.35 FAR)",
    "to_flu": "COMMUNITY MIXED USE-12 (.50 FAR)",
    "filed_date": "2026-04-01",
-   "status": "Filed",
-   "status_raw": "Pending",
-   "decision_date": null,
+   "status": "Approved",
+   "status_raw": "Adopted",
+   "decision_date": "2026-12-10",
    "url": "https://planhillsborough.org/hillsborough-county-plan-amendments-interactive-map/",
    "docs_url": "https://planhillsborough.sharepoint.com/:f:/s/PlanAmendmentDocs/IgCwr2tLVa3kT6x2svpPbKzwAaioIVYH9oZgpivz4FFFb2o?e=ObB9oA",
    "source": "Plan Hillsborough plan amendments GIS (gis.tpcmaps.org pigi)",
@@ -67284,19 +68786,29 @@
      "body": "Planning Commission",
      "date": "2026-11-09",
      "result": "Consistent"
+    },
+    {
+     "body": "BOCC",
+     "date": "2026-12-10",
+     "result": "Adopted"
     }
    ],
    "acres_source": "application",
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-10-15",
      "status": "Filed",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Approved",
+     "from": "Filed"
     }
    ],
    "backfilled": true,
@@ -67305,9 +68817,9 @@
    "acres_unknown": false,
    "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-09",
-    "result": "Consistent"
+    "body": "BOCC",
+    "date": "2026-12-10",
+    "result": "Adopted"
    },
    "apns": [
     "U-25-29-19-663-000001-54150.0",
@@ -67485,13 +68997,18 @@
      "body": "Planning Commission",
      "date": "2026-11-09",
      "result": "Consistent"
+    },
+    {
+     "body": "BOCC",
+     "date": "2026-12-10",
+     "result": "Transmitted"
     }
    ],
    "acres_source": "application",
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -67506,9 +69023,9 @@
    "acres_unknown": false,
    "next_hearing": null,
    "last_hearing": {
-    "body": "Planning Commission",
-    "date": "2026-11-09",
-    "result": "Consistent"
+    "body": "BOCC",
+    "date": "2026-12-10",
+    "result": "Transmitted"
    },
    "apns": [
     "U-34-29-19-663-000001-60950.0",
@@ -68008,7 +69525,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -68181,7 +69698,7 @@
    "location_source": "source",
    "adapter": "st_cloud",
    "first_seen": "2026-10-16",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
@@ -68422,7 +69939,7 @@
    "from_flu": "COMMERCIAL (16 DU/ACRE, FAR.35); RESIDENTIAL-6 (6 DU/ACRE, FAR.25); RESIDENTIAL-6 (.25 FAR)",
    "to_flu": "COMMERCIAL (16 DU/ACRE, FAR.35)",
    "filed_date": "2026-03-02",
-   "status": "Hearing Scheduled",
+   "status": "Continued",
    "status_raw": null,
    "decision_date": null,
    "url": "https://planhillsborough.org/city-of-plant-city-plan-amendments-interactive-map/",
@@ -68445,24 +69962,30 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
-   "status_changed": null,
+   "last_seen": "2026-12-21",
+   "status_changed": "2026-12-21",
    "history": [
     {
      "date": "2026-10-15",
      "status": "Hearing Scheduled",
      "from": null
+    },
+    {
+     "date": "2026-12-21",
+     "status": "Continued",
+     "from": "Hearing Scheduled"
     }
    ],
    "backfilled": true,
    "id": "City of Plant City|PC/CPA-26-03",
    "slug": "city-of-plant-city-pc-cpa-26-03",
    "acres_unknown": false,
-   "next_hearing": {
+   "next_hearing": null,
+   "last_hearing": {
     "body": "Planning Commission",
-    "date": "2026-12-14"
+    "date": "2026-12-14",
+    "result": null
    },
-   "last_hearing": null,
    "apns": [
     "P-30-28-22-ZZZ-000006-04230.0"
    ],
@@ -68519,7 +70042,7 @@
    "location_source": "source",
    "adapter": "plan_hillsborough",
    "first_seen": "2026-10-15",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-21",
    "status_changed": null,
    "history": [
     {
