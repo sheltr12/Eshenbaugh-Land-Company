@@ -51,6 +51,8 @@ button:hover{background:#f0f4f8}
 .comp-meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px}
 .comp-tag{background:#eef2f7;color:#344054;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:700}
 .comp-tag-red{background:#fee4e2;color:#b42318}
+.ver-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;color:#fff}
+.ver-ok{background:#1f7a4d}.ver-review{background:#d97706}.ver-unv{background:#6b7280}
 .comp-price-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .comp-price{font-weight:900;color:var(--elc-navy);font-size:13px}
 .comp-sub{color:var(--elc-muted);font-size:11px}
@@ -227,6 +229,7 @@ body.sidebar-hidden #sidebar-show-tab{display:block;pointer-events:auto}
     <label>Property Type<select id="filter-type"><option value="">All</option></select></label>
     <label>Source<select id="filter-source"><option value="">All</option></select></label>
     <label>County<select id="filter-county"><option value="">All</option></select></label>
+    <label>Verification<select id="filter-verification"><option value="">All</option><option value="Verified">Verified</option><option value="Needs Review">Needs Review</option><option value="Unverified">Unverified</option><option value="none">Not Tagged</option></select></label>
     <label>ELC Deal<select id="filter-elc"><option value="">All</option><option value="yes">Yes</option><option value="no">No</option></select></label>
     <label>Aerial<select id="filter-aerial"><option value="">All</option><option value="yes">Has Aerial</option><option value="no">No Aerial</option></select></label>
     <label>Min Price<input type="number" id="min-price" placeholder="500000"></label>
@@ -271,6 +274,11 @@ body.sidebar-hidden #sidebar-show-tab{display:block;pointer-events:auto}
   <div class="legend-row"><div class="legend-dot" style="width:10px;height:10px;background:#805ad5"></div> Over $10M</div>
   <div class="legend-row"><div class="legend-dot" style="width:10px;height:10px;background:#aaa"></div> No price</div>
   <hr class="legend-divider">
+  <h4>Verification (Outline)</h4>
+  <div class="legend-row"><div class="legend-dot" style="width:10px;height:10px;background:#ccc;border:2.5px solid #1f7a4d"></div> Verified</div>
+  <div class="legend-row"><div class="legend-dot" style="width:10px;height:10px;background:#ccc;border:2.5px solid #d97706"></div> Needs Review</div>
+  <div class="legend-row"><div class="legend-dot" style="width:10px;height:10px;background:#ccc;border:2.5px solid #282828"></div> Unverified</div>
+  <hr class="legend-divider">
   <h4>Size (Acres)</h4>
   <div class="legend-row"><div class="legend-dot" style="width:6px;height:6px;background:#555;margin-left:2px"></div> Under 1 ac</div>
   <div class="legend-row"><div class="legend-dot" style="width:9px;height:9px;background:#555;margin-left:1px"></div> 1 to 5 ac</div>
@@ -296,6 +304,7 @@ const FIELD_LABELS = {
   price:'Price',acreage:'Acres',price_per_acre:'$/Acre',book_page:'Book/Page',transaction_type:'Transaction Type',
   grantor:'Seller',grantee:'Buyer',deed_type:'Deed Type',property_type:'Property Type',zoning:'Zoning',
   land_use:'Land Use',source:'Source',comments:'Comments',lat:'Latitude',lon:'Longitude',
+  verification_status:'Verification',verification_checked:'Verification Checked',costar_id:'CoStar Comp ID',
   coords_approx:'Coordinates Approximate',deed_url:'Deed URL',aerial:'Aerial',sale_date_iso:'Sale Date ISO',unit_count:'Unit Count',price_per_unit:'$/Unit',elc_deal:'ELC Deal',
   buildout_id:'Buildout ID',buildout_status:'Buildout Status',building_size_sf:'Building Size (SF)',building_class:'Building Class',year_built:'Year Built',
   cap_rate:'Cap Rate',noi:'NOI',occupancy_percent:'Occupancy Percent',days_on_market:'Days On Market',grm:'GRM',rev_par:'RevPAR',adr:'ADR'
@@ -470,6 +479,10 @@ function applyPinOverrides(comps){
   });
 }
 function getCompByKey(key){ return allComps.find(c=>c._compKey === key) || allMappedComps.find(c=>c._compKey === key); }
+function getVerification(c){ const v=c&&c.verification_status; return (v==='Verified'||v==='Needs Review'||v==='Unverified')?v:''; }
+function verificationBadge(c){ const v=getVerification(c); if(!v) return ''; const cls=v==='Verified'?'ver-ok':(v==='Needs Review'?'ver-review':'ver-unv'); return `<span class="ver-badge ${cls}">${v}</span>`; }
+function matchesVerification(c,want){ if(!want) return true; const v=getVerification(c); return want==='none'?!v:v===want; }
+function getVerOutline(c){ const v=getVerification(c); if(v==='Verified') return {color:[31,122,77,255],width:2.5}; if(v==='Needs Review') return {color:[217,119,6,255],width:2.5}; if(v==='Unverified') return {color:[40,40,40,255],width:2.5}; return {color:[255,255,255,210],width:1}; }
 function getPriceColor(price){
   if(!hasValue(price)) return [170,170,170,220];
   price=Number(price);
@@ -489,7 +502,7 @@ function buildPopupContent(comp){
     ['Units',hasValue(comp.unit_count) ? Number(comp.unit_count).toLocaleString() : null],['$/Unit',fmtPPU(comp.price_per_unit)],
     ['Sale Date',fmtStr(comp.sale_date)],['Type',fmtStr(comp.property_type)],['ELC Deal',fmtStr(comp.elc_deal)],['Zoning',fmtStr(comp.zoning)],
     ['Land Use',fmtStr(comp.land_use)],['Seller',fmtStr(comp.grantor)],['Buyer',fmtStr(comp.grantee)],
-    ['Source',fmtStr(comp.source)],['Aerial',fmtLink(getAerialValue(comp),'View Aerial')],['Deed',fmtLink(comp.deed_url,'View Deed')]
+    ['Source',fmtStr(comp.source)],['Verification',verificationBadge(comp)||null],['Verification Checked',fmtStr(comp.verification_checked)],['Aerial',fmtLink(getAerialValue(comp),'View Aerial')],['Deed',fmtLink(comp.deed_url,'View Deed')]
   ].filter(r=>r[1]!=null);
   const wrap = document.createElement('div');
   const aerialUrl = getAerialValue(comp);
@@ -525,6 +538,7 @@ function buildListCard(comp,idx){
   const added=comp.date_added ? `<span class="comp-tag">Added ${escapeHtml(comp.date_added)}</span>` : '';
   const aerial=comp.aerial ? `<span class="comp-tag comp-tag-red">Aerial</span>` : '';
   const elc=comp.elc_deal==='Yes' ? `<span class="comp-tag comp-tag-red">ELC Deal</span>` : '';
+  const ver=verificationBadge(comp);
   const units=hasValue(comp.unit_count) ? `<span class="comp-tag">${Number(comp.unit_count).toLocaleString()} Units</span>` : '';
   const sel=fmtStr(comp.grantor), buy=fmtStr(comp.grantee);
   const parties=(sel||buy) ? `<div class="comp-parties">${sel||'N/A'} to ${buy||'N/A'}</div>` : '';
@@ -535,7 +549,7 @@ function buildListCard(comp,idx){
   return `<div class="comp-card${selectedClass}" id="card-${idx}" onclick="zoomToComp(${idx})">
     <label class="comp-select-row" onclick="event.stopPropagation()"><input type="checkbox" ${checked} onchange="toggleMapCompSelection('${escapeHtml(comp._compKey||'')}', this.checked)"> Select for report</label>
     ${pname}<div class="comp-addr">${escapeHtml(comp.address||'(no address)')}</div>
-    <div class="comp-meta">${type}${date}${added}${units}${elc}${aerial}</div>
+    <div class="comp-meta">${type}${date}${added}${units}${elc}${aerial}${ver}</div>
     <div class="comp-price-row"><span class="comp-price">${fmtPrice(comp.price)}</span><span class="comp-sub">${fmtAcres(comp.acreage)}${ppa?' &middot; '+ppa:''}${hasValue(comp.price_per_unit)?' &middot; $'+Math.round(Number(comp.price_per_unit)).toLocaleString()+'/unit':''}</span></div>
     ${parties}${links}
   </div>`;
@@ -562,7 +576,7 @@ function getFilteredMappedComps(){
   const q=document.getElementById('map-search').value.trim().toLowerCase();
   const field=document.getElementById('field-filter').value, fieldVal=document.getElementById('field-value').value.trim().toLowerCase();
   const type=document.getElementById('filter-type').value, source=document.getElementById('filter-source').value; const county=document.getElementById('filter-county').value;
-  const elc=document.getElementById('filter-elc').value, aerial=document.getElementById('filter-aerial').value;
+  const elc=document.getElementById('filter-elc').value, aerial=document.getElementById('filter-aerial').value; const verification=document.getElementById('filter-verification').value;
   const dateFromVal=document.getElementById('sale-date-from').value, dateToVal=document.getElementById('sale-date-to').value;
   const dateFrom=dateFromVal?new Date(dateFromVal+'T00:00:00'):null, dateTo=dateToVal?new Date(dateToVal+'T23:59:59'):null;
   const minPrice=parseFloat(document.getElementById('min-price').value), maxPrice=parseFloat(document.getElementById('max-price').value);
@@ -574,6 +588,7 @@ function getFilteredMappedComps(){
     if(type&&c.property_type!==type) return false;
     if(source&&c.source!==source) return false;
     if(county&&c.county!==county) return false;
+    if(!matchesVerification(c,verification)) return false;
     if(elc==='yes'&&c.elc_deal!=='Yes') return false;
     if(elc==='no'&&c.elc_deal==='Yes') return false;
     if(aerial==='yes'&&!hasValue(getAerialValue(c))) return false;
@@ -639,12 +654,12 @@ function applyFilters(){
   filteredMappedComps=getFilteredMappedComps();
   graphicsLayer.removeAll(); activeGraphics=[];
   filteredMappedComps.forEach((comp,idx)=>{
-    const graphic=new Graphic({geometry:{type:'point',longitude:comp.lon,latitude:comp.lat},symbol:{type:'simple-marker',color:getPriceColor(comp.price),size:getAcreSize(comp.acreage),outline:{color:[255,255,255,210],width:1}},attributes:{idx,compKey:comp._compKey},popupTemplate:{title:comp.property_name||comp.address||'(no address)',content:function(){return buildPopupContent(comp);}}});
+    const graphic=new Graphic({geometry:{type:'point',longitude:comp.lon,latitude:comp.lat},symbol:{type:'simple-marker',color:getPriceColor(comp.price),size:getAcreSize(comp.acreage),outline:getVerOutline(comp)},attributes:{idx,compKey:comp._compKey},popupTemplate:{title:comp.property_name||comp.address||'(no address)',content:function(){return buildPopupContent(comp);}}});
     activeGraphics.push(graphic); graphicsLayer.add(graphic);
   });
   refreshSidebarList();
 }
-function addFilterListeners(){ ['map-search','field-filter','field-value','sale-date-from','sale-date-to','filter-type','filter-source','filter-elc','filter-aerial','filter-county','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu','map-sort-key','map-sort-dir'].forEach(id=>{ document.getElementById(id).addEventListener('input',()=>{if(id==='filter-type') toggleUnitPriceFilters(); applyFilters();}); }); }
+function addFilterListeners(){ ['map-search','field-filter','field-value','sale-date-from','sale-date-to','filter-type','filter-source','filter-elc','filter-aerial','filter-county','filter-verification','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu','map-sort-key','map-sort-dir'].forEach(id=>{ document.getElementById(id).addEventListener('input',()=>{if(id==='filter-type') toggleUnitPriceFilters(); applyFilters();}); }); }
 window.startPinEdit=function(compKey){
   const comp=getCompByKey(compKey);
   if(!comp||!hasValue(comp.lat)||!hasValue(comp.lon)){alert('This comp does not have a mapped location to edit.');return;}
@@ -658,7 +673,7 @@ window.startPinEdit=function(compKey){
 window.cancelPinEdit=function(){ pinEditComp=null; document.body.classList.remove('pin-editing'); const banner=document.getElementById('pin-edit-banner'); if(banner) banner.style.display='none'; };
 document.addEventListener('click', function(event){ const btn=event.target.closest&&event.target.closest('.pin-edit-link, .pin-edit-btn'); if(!btn) return; const key=btn.getAttribute('data-pin-key'); if(!key) return; event.preventDefault(); event.stopPropagation(); if(view&&view.popup){view.popup.close();} window.startPinEdit(key); }, true);
 function savePinEdit(comp,lon,lat){ const overrides=loadPinOverrides(); overrides[comp._compKey]={lon:Number(lon),lat:Number(lat),updated:new Date().toISOString(),address:comp.address||null}; savePinOverrides(overrides); allComps=applyPinOverrides(applyLocalEdits(allComps)); allMappedComps=allComps.filter(c=>hasValue(c.lat)&&hasValue(c.lon)).map((c,i)=>({...c,_mappedIndex:i})); const key=comp._compKey; cancelPinEdit(); applyFilters(); const newIdx=sidebarMappedComps.findIndex(c=>c._compKey===key); if(newIdx>=0) setTimeout(()=>zoomToComp(newIdx),100); }
-window.resetFilters=function(){ ['map-search','field-value','sale-date-from','sale-date-to','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu'].forEach(id=>document.getElementById(id).value=''); ['field-filter','filter-type','filter-source','filter-elc','filter-aerial','filter-county'].forEach(id=>document.getElementById(id).value=''); document.getElementById('map-sort-key').value='date_added';document.getElementById('map-sort-dir').value='desc'; toggleUnitPriceFilters(); applyFilters(); };
+window.resetFilters=function(){ ['map-search','field-value','sale-date-from','sale-date-to','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu'].forEach(id=>document.getElementById(id).value=''); ['field-filter','filter-type','filter-source','filter-elc','filter-aerial','filter-county','filter-verification'].forEach(id=>document.getElementById(id).value=''); document.getElementById('map-sort-key').value='date_added';document.getElementById('map-sort-dir').value='desc'; toggleUnitPriceFilters(); applyFilters(); };
 window.zoomToComp=function(idx){ 
   const comp=sidebarMappedComps[idx]; 
   if(!comp) return; 

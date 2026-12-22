@@ -53,6 +53,8 @@ a:hover{text-decoration:underline}
 .aerial-btn{display:inline-block;background:var(--elc-red);color:#fff!important;border:1px solid var(--elc-red);border-radius:7px;padding:6px 10px;font-size:11px;font-weight:900;text-decoration:none!important;line-height:1.1}
 .aerial-btn:hover{background:#cf171d;text-decoration:none!important}
 .null-val{color:#aab3bf}
+.ver-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;color:#fff}
+.ver-ok{background:#1f7a4d}.ver-review{background:#d97706}.ver-unv{background:#6b7280}
 .pager{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:var(--elc-muted)}
 .pager button,.mini-btn{padding:6px 12px;border:1px solid #cbd5df;border-radius:7px;background:#fff;cursor:pointer;font-size:12px}
 .pager button:hover:not(:disabled),.mini-btn:hover{background:#f3f6fa}
@@ -194,6 +196,7 @@ tr.row-selected td{background:#fff1f1!important}
       <label>ELC Deal<select id="filter-elc"><option value="">All</option><option value="yes">Yes</option><option value="no">No</option></select></label>
       <label>Transaction Type<select id="filter-transaction"><option value="">All</option></select></label>
       <label>County<select id="filter-county"><option value="">All</option></select></label>
+      <label>Verification<select id="filter-verification"><option value="">All</option><option value="Verified">Verified</option><option value="Needs Review">Needs Review</option><option value="Unverified">Unverified</option><option value="none">Not Tagged</option></select></label>
       <label>Aerial<select id="filter-aerial"><option value="">All</option><option value="yes">Has Aerial</option><option value="no">No Aerial</option></select></label>
       <label>Min Price<input type="number" id="min-price" placeholder="500000"></label>
       <label>Max Price<input type="number" id="max-price" placeholder="5000000"></label>
@@ -239,13 +242,14 @@ const PAGE_SIZE = 500;
 const DISPLAY_COLUMNS = [
   ['_select','Select'],['_actions','Actions'],['num','#'],['property_name','Property Name'],['property_type','Property Type'],['address','Address'],['sale_date','Sale Date'],['date_added','Date Added'],
   ['price','Price'],['acreage','Acres'],['price_per_acre','$/Acre'],['unit_count','Units'],['price_per_unit','$/Unit'],['elc_deal','ELC Deal'],['grantor','Seller'],
-  ['grantee','Buyer'],['zoning','Zoning'],['land_use','Land Use'],['source','Source'],['aerial','Aerial']
+  ['grantee','Buyer'],['zoning','Zoning'],['land_use','Land Use'],['source','Source'],['verification_status','Verification'],['aerial','Aerial']
 ];
 const FIELD_LABELS = {
   num:'#',property_name:'Property Name',parcel_id:'Parcel ID',parcel_raw_id:'Parcel Raw ID',address:'Address',sale_date:'Sale Date',date_added:'Date Added',
   price:'Price',acreage:'Acres',price_per_acre:'$/Acre',book_page:'Book/Page',transaction_type:'Transaction Type',
   grantor:'Seller',grantee:'Buyer',deed_type:'Deed Type',property_type:'Property Type',zoning:'Zoning',
   land_use:'Land Use',source:'Source',comments:'Comments',lat:'Latitude',lon:'Longitude',
+  verification_status:'Verification',verification_checked:'Verification Checked',costar_id:'CoStar Comp ID',
   coords_approx:'Coordinates Approximate',deed_url:'Deed URL',aerial:'Aerial',sale_date_iso:'Sale Date ISO',unit_count:'Unit Count',price_per_unit:'$/Unit',elc_deal:'ELC Deal',
   buildout_id:'Buildout ID',buildout_status:'Buildout Status',building_size_sf:'Building Size (SF)',building_class:'Building Class',year_built:'Year Built',
   cap_rate:'Cap Rate',noi:'NOI',occupancy_percent:'Occupancy Percent',days_on_market:'Days On Market',grm:'GRM',rev_par:'RevPAR',adr:'ADR'
@@ -391,7 +395,7 @@ function scheduleFilters(delay){
 function addFilterListeners(){
   if(filterListenersAdded) return;
   filterListenersAdded = true;
-  ['search','field-filter','field-value','sale-date-from','sale-date-to','filter-type','filter-source','filter-elc','filter-transaction','filter-aerial','filter-county','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu'].forEach(id=>{
+  ['search','field-filter','field-value','sale-date-from','sale-date-to','filter-type','filter-source','filter-elc','filter-transaction','filter-aerial','filter-county','filter-verification','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu'].forEach(id=>{
     const el=document.getElementById(id);
     el.addEventListener('input',()=>{if(id==='filter-type') toggleUnitPriceFilters(); scheduleFilters(DEBOUNCED_FILTER_IDS.has(id) ? FILTER_DEBOUNCE_MS : 0);});
     // Enter in a typed field applies immediately instead of waiting.
@@ -423,6 +427,7 @@ function applyFilters(){
   const source=document.getElementById('filter-source').value;
   const trans=document.getElementById('filter-transaction').value;
   const county=document.getElementById('filter-county').value;
+  const verification=document.getElementById('filter-verification').value;
   const elc=document.getElementById('filter-elc').value;
   const aerial=document.getElementById('filter-aerial').value;
   const dateFromVal=document.getElementById('sale-date-from').value;
@@ -444,6 +449,7 @@ function applyFilters(){
     if(source && c.source!==source) return false;
     if(trans && c.transaction_type!==trans) return false;
     if(county && c.county!==county) return false;
+    if(!matchesVerification(c,verification)) return false;
     if(elc==='yes' && c.elc_deal!=='Yes') return false;
     if(elc==='no' && c.elc_deal==='Yes') return false;
     if(aerial==='yes' && !hasValue(getAerialValue(c))) return false;
@@ -506,7 +512,11 @@ function toggleUnitPriceFilters(){
   document.querySelectorAll('.ppu-filter,.unit-filter').forEach(el=>{el.style.display = show ? '' : 'none';});
   if(!show){['min-units','max-units','min-ppu','max-ppu'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});}
 }
+function getVerification(c){ const v=c&&c.verification_status; return (v==='Verified'||v==='Needs Review'||v==='Unverified')?v:''; }
+function verificationBadge(c){ const v=getVerification(c); if(!v) return ''; const cls=v==='Verified'?'ver-ok':(v==='Needs Review'?'ver-review':'ver-unv'); return `<span class="ver-badge ${cls}">${v}</span>`; }
+function matchesVerification(c,want){ if(!want) return true; const v=getVerification(c); return want==='none'?!v:v===want; }
 function fmtCell(c,key){
+  if(key==='verification_status') return verificationBadge(c) || '<span class="null-val">—</span>';
   if(key==='_select') return `<input type="checkbox" ${selectedCompKeys.has(c._compKey)?'checked':''} onchange="toggleCompSelection('${escapeHtml(c._compKey||'')}', this.checked)">`;
   if(key==='_actions') return `<div class="action-cell"><button type="button" onclick="openEditDealModal('${escapeHtml(c._compKey||'')}')">Edit</button></div>`;
   const v=c[key];
@@ -533,6 +543,7 @@ function buildMobileCard(c){
       <div class="mobile-card-field"><span>Seller</span>${fmtStr(c.grantor)}</div>
       <div class="mobile-card-field"><span>Buyer</span>${fmtStr(c.grantee)}</div>
       <div class="mobile-card-field"><span>Source</span>${fmtStr(c.source)}</div>
+      <div class="mobile-card-field"><span>Verification</span>${verificationBadge(c) || '<span class="null-val">—</span>'}</div>
       <div class="mobile-card-field"><span>Zoning</span>${fmtStr(c.zoning)}</div>
     </div>${comments}
   </div>`;
@@ -962,7 +973,7 @@ document.addEventListener('change',function(e){if(e.target&&e.target.id==='impor
 
 function resetFilters(){
   ['search','field-value','sale-date-from','sale-date-to','min-price','max-price','min-acres','max-acres','min-ppa','max-ppa','min-units','max-units','min-ppu','max-ppu'].forEach(id=>document.getElementById(id).value='');
-  ['field-filter','filter-type','filter-source','filter-elc','filter-transaction','filter-aerial','filter-county'].forEach(id=>document.getElementById(id).value='');
+  ['field-filter','filter-type','filter-source','filter-elc','filter-transaction','filter-aerial','filter-county','filter-verification'].forEach(id=>document.getElementById(id).value='');
   currentPage=1;toggleUnitPriceFilters();applyFilters();
 }
 loadReport();
