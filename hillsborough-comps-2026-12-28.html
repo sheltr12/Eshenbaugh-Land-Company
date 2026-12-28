@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hillsborough Land Comps</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#f6f5f1;--fg:#1d2420;--mut:#5d6660;--line:#d9d6cc;--acc:#1f6f4a;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--fg:#e8ebe7;--mut:#9aa39d;--line:#2c332f;--acc:#5fc28f;--card:#1b201d}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:14px 16px}h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:var(--mut)}
+#map{height:58vh;min-height:360px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{padding:12px 16px}.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+input{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);min-width:240px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap;user-select:none}th:hover{color:var(--acc)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr:hover td{background:rgba(31,111,74,.07)}
+a{color:var(--acc)}.leaflet-popup-content{font-size:12.5px;line-height:1.45}.leaflet-popup-content b{display:inline-block;min-width:74px;color:#555}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+</style></head><body>
+<header><h1>Hillsborough County Vacant Land Comps</h1><p id="sub"></p></header>
+<div id="map"></div>
+<div class="wrap"><div class="ctl"><input id="q" placeholder="Filter by grantor, grantee, address, parcel"></div>
+<div class="tbl"><table><thead><tr>
+<th data-k="sale_date_iso">Sale date</th><th data-k="address">Address</th><th data-k="grantor">Grantor</th><th data-k="grantee">Grantee</th>
+<th data-k="price">Price</th><th data-k="acreage">Acres</th><th data-k="price_per_acre">$/Acre</th><th data-k="deed_type">Deed</th>
+<th data-k="land_use">Land use</th><th data-k="book_page">Instrument / OR</th><th data-k="parcel_id">Parcel ID (PA link)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Click a row to zoom to it on the map. Comments for each sale (secondary parcels, qualification, possible new-home sales) are in the popup.</p></div>
+<script>
+const D=[{"parcel_id": "A-17-29-19-4ON-000003-00008.0", "property_name": "3602 E 3RD AVE, TAMPA, FL 33605", "address": "3602 E 3RD AVE, TAMPA, FL 33605", "sale_date": "Dec 08 2026", "sale_date_iso": "2026-12-08", "price": 528000, "acreage": 0.55, "price_per_acre": 960000, "transaction_type": "Sale", "grantor": "SEASHORE DOLLY LLC", "grantee": "CATHOLIC CHARITIES TAMPA HOPE INC", "deed_type": "WD", "property_type": "Land", "zoning": "IH", "land_use": "Vacant Indus (DOR 4000)", "source": "Hillsborough County PA", "county": "Hillsborough", "county_fips": "12057", "date_added": "2026-12-28", "lat": 27.9575732, "lon": -82.4192331, "aerial": "https://gis.hcpafl.org/PropertySearch/#/parcel/basic/1759140000", "book_page": "Instrument 2026475278", "elc_deal": null, "comments": "Instrument 2026475278 recorded 2026-12-09; folio 1759140000; 3 parcel(s) on deed, acreage summed across all parcels (GIS polygon area). Secondary parcels: A-17-29-19-4ON-000003-00005.0 (folio 1759120000, 0.22 ac); A-17-29-19-4ON-000003-00007.0 (folio 1759130000, 0.11 ac). Sale unqualified; PA vac/imp flag: Improved. Clerk doc type (D) DEED, clerk consideration $528,000."}, {"parcel_id": "U-20-30-20-A7T-000000-A000B.0", "property_name": "9603 ALAFIA TRACE BLVD, RIVERVIEW, FL 33578", "address": "9603 ALAFIA TRACE BLVD, RIVERVIEW, FL 33578", "sale_date": "Dec 08 2026", "sale_date_iso": "2026-12-08", "price": 795000, "acreage": 1.73, "price_per_acre": 459538, "transaction_type": "Sale", "grantor": "HIGHLAND INVESTORS INC", "grantee": "TRSTE LLC", "deed_type": "WD", "property_type": "Land", "zoning": "PD", "land_use": "Vacant Townhome (DOR 0006)", "source": "Hillsborough County PA", "county": "Hillsborough", "county_fips": "12057", "date_added": "2026-12-28", "lat": 27.8577927, "lon": -82.3308515, "aerial": "https://gis.hcpafl.org/PropertySearch/#/parcel/basic/0766212716", "book_page": "Instrument 2026478784", "elc_deal": null, "comments": "Instrument 2026478784 recorded 2026-12-11; folio 0766212716; 1 parcel(s) on deed, acreage summed across all parcels (GIS polygon area). Sale qualified; PA vac/imp flag: Improved. Clerk doc type (D) DEED, clerk consideration $795,000."}, {"parcel_id": "U-01-28-21-E1A-000000-00038.0", "property_name": "4676 VIA DEL CORSO ST, PLANT CITY, FL 33565", "address": "4676 VIA DEL CORSO ST, PLANT CITY, FL 33565", "sale_date": "Dec 08 2026", "sale_date_iso": "2026-12-08", "price": 748300, "acreage": 3.5, "price_per_acre": 213800, "transaction_type": "Sale", "grantor": "TPG AG EHC III MAR MULTI STATE 2 LLC", "grantee": "MARONDA HOMES LLC", "deed_type": "WD", "property_type": "Land", "zoning": "PD", "land_use": "Vacant Residential < 20 Ac (DOR 0000)", "source": "Hillsborough County PA", "county": "Hillsborough", "county_fips": "12057", "date_added": "2026-12-28", "lat": 28.0700891, "lon": -82.1660071, "aerial": "https://gis.hcpafl.org/PropertySearch/#/parcel/basic/0806100086", "book_page": "Instrument 2026481130", "elc_deal": null, "comments": "Instrument 2026481130 recorded 2026-12-14; folio 0806100086; 6 parcel(s) on deed, acreage summed across all parcels (GIS polygon area). Secondary parcels: U-01-28-21-E1A-000000-00009.0 (folio 0806100028, 0.54 ac); U-01-28-21-E1A-000000-00036.0 (folio 0806100082, 0.61 ac); U-01-28-21-E1A-000000-00039.0 (folio 0806100088, 0.61 ac); U-01-28-21-E1A-000000-00050.0 (folio 0806100110, 0.59 ac); U-12-28-21-E1A-000000-00016.0 (folio 0806100042, 0.55 ac). Sale unqualified; PA vac/imp flag: Vacant. Clerk doc type (D) DEED, clerk consideration $748,260."}];
+const $=n=>'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('sub').textContent=D.length+' new sales recorded Oct 22 to Dec 28, 2026 (not already in the ELC database) | price over $500,000 | over 0.5 acres (summed per deed) | Source: Hillsborough County Property Appraiser, grantor and grantee from the Hillsborough Clerk';
+const map=L.map('map');
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}).addTo(map);
+const mk={},pts=[];
+D.forEach((r,i)=>{if(r.lat==null)return;const m=L.circleMarker([r.lat,r.lon],{radius:7,color:'#fff',weight:1.5,fillColor:'#f2a900',fillOpacity:.95}).addTo(map);
+m.bindPopup(`<div style="max-width:320px"><div style="font-weight:600;margin-bottom:4px">${esc(r.address)}</div><b>Grantor</b> ${esc(r.grantor)}<br><b>Grantee</b> ${esc(r.grantee)}<br><b>Price</b> ${$(r.price)}<br><b>Acres</b> ${r.acreage}<br><b>$/Acre</b> ${$(r.price_per_acre)}<br><b>Sale date</b> ${esc(r.sale_date)}<br><b>Deed</b> ${esc(r.deed_type)}<br><b>Land use</b> ${esc(r.land_use)}<br><b>Zoning</b> ${esc(r.zoning)}<br><b>Instrument</b> ${esc(r.book_page)}<br><b>Parcel ID</b> ${esc(r.parcel_id)}<br><a href="${esc(r.aerial)}" target="_blank" rel="noopener">Open PA parcel page</a><div style="margin-top:6px;color:#666;font-size:11.5px">${esc(r.comments)}</div></div>`,{maxWidth:340});
+m.bindTooltip(`${$(r.price)} | ${r.acreage} ac`);mk[i]=m;pts.push([r.lat,r.lon]);});
+pts.length?map.fitBounds(pts,{padding:[20,20]}):map.setView([27.95,-82.35],10);
+let sk='sale_date_iso',dir=-1;
+function draw(){const q=document.getElementById('q').value.toLowerCase();
+const rows=D.map((r,i)=>[r,i]).filter(([r])=>!q||[r.grantor,r.grantee,r.address,r.parcel_id,r.book_page,r.land_use].join(' ').toLowerCase().includes(q))
+.sort((a,b)=>{const x=a[0][sk],y=b[0][sk];return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*dir});
+document.getElementById('tb').innerHTML=rows.map(([r,i])=>`<tr data-i="${i}"><td class="n">${esc(r.sale_date)}</td><td>${esc(r.address)}</td><td>${esc(r.grantor)}</td><td>${esc(r.grantee)}</td><td class="n">${$(r.price)}</td><td class="n">${r.acreage}</td><td class="n">${$(r.price_per_acre)}</td><td>${esc(r.deed_type)}</td><td>${esc(r.land_use)}</td><td>${esc(r.book_page)}</td><td><a href="${esc(r.aerial)}" target="_blank" rel="noopener">${esc(r.parcel_id)}</a></td></tr>`).join('');}
+document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=(sk===k)?-dir:1;sk=k;draw();});
+document.getElementById('q').oninput=draw;
+document.getElementById('tb').onclick=e=>{if(e.target.tagName==='A')return;const tr=e.target.closest('tr');if(!tr)return;const m=mk[tr.dataset.i];if(m){map.setView(m.getLatLng(),16);m.openPopup();window.scrollTo({top:0,behavior:'smooth'});}};
+draw();
+</script></body></html>
