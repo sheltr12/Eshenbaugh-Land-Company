@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Polk County Vacant Land Comps &mdash; 2026-12-29</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<style>
+:root{--ink:#1a2b3c;--accent:#2e6b4f;--line:#dfe4e8;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f6f8f9}
+header{background:var(--accent);color:#fff;padding:16px 22px}
+header h1{margin:0;font-size:19px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+#map{height:60vh;min-height:420px;width:100%}
+.wrap{padding:14px 18px 40px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef3f0;position:sticky;top:0}
+tr:nth-child(even){background:#fafbfc}
+a{color:var(--accent)}
+.num{text-align:right;white-space:nowrap}
+.pop b{color:var(--accent)}
+.pop{font-size:12.5px;line-height:1.5}
+.legend{font-size:12px;color:#5a6b7a;margin:8px 0}
+.lbl{font-size:10.5px;padding:1px 4px;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
+</style></head><body>
+<header><h1>Polk County Vacant Land Comps</h1><p>Run date 2026-12-29 &middot; Sale dates 2026-10-15 &ndash; 2026-11-12 &middot; &gt;0.5 ac &amp; &gt;$500k &middot; 7 new comps &middot; Source: Polk County PA GIS (SALES / WEBEXPORT / PARCELS layers)</p></header>
+<div id="map"></div>
+<div class="wrap">
+<p class="legend">Click any marker for full detail. Coordinates are exact parcel centroids from the Polk County PA GIS endpoint, not geocoded addresses.<span class="dot" style="background:#1f9d55"></span>Vacant land deed<span class="dot" style="background:#e8871e"></span>Mixed deed (vacant + improved parcels &mdash; price includes improvements)</p>
+<table id="tbl"><thead><tr>
+<th>#</th><th>Sale Date</th><th>Address</th><th>Grantor (Seller)</th><th>Grantee (Buyer)</th>
+<th class="num">Price</th><th class="num">Acres</th><th class="num">$/Acre</th><th>Deed</th><th>Land Use</th><th>Zoning</th><th>Parcel ID</th><th>Book/Page</th><th>PA Page</th><th>Notes</th>
+</tr></thead><tbody></tbody></table>
+</div>
+<script>
+var comps=[{"parcel_id": "28-29-19-000000-022010", "property_name": "FOX RUN CT, LAKE WALES, FL 33898", "address": "FOX RUN CT, LAKE WALES, FL 33898", "sale_date": "Nov 10 2026", "sale_date_iso": "2026-11-10", "price": 8800000, "acreage": 464.8888, "price_per_acre": 18929, "transaction_type": "Sale", "grantor": "ALCOMA PROPERTIES LTD", "grantee": "POLK COUNTY", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "6000 - Pasture", "source": "Polk County PA", "county": "Polk", "county_fips": "12105", "date_added": "2026-12-29", "lat": 27.9413465, "lon": -81.5495693, "aerial": "https://www.polkflpa.gov/CamaDisplay.aspx?OutputMode=Display&SearchType=RealEstate&ParcelID=282919000000022010", "book_page": "14226/01363", "elc_deal": null, "comments": "Deed OR 14226/01363 (Warranty Deed); 8 parcels under one deed, acreage summed (464.89 ac total, GIS parcel-polygon area). Also includes: 28-29-19-000000-021010 (Pasture, ~80.39 ac); 28-29-19-000000-012010 (Pasture, ~80.04 ac); 28-29-20-000000-042010 (Pasture, ~74.59 ac); 28-29-20-000000-041010 (Pasture, ~37.34 ac); 28-29-20-000000-032020 (Pasture, ~37.27 ac); 28-29-20-000000-041020 (Pasture, ~37.26 ac); 28-29-20-000000-032010 (Pasture, ~37.19 ac). PA sale qualification: 'Government, TIITF, court, sheriff, educational' (unqualified / non-arm's-length category - use with caution)."}, {"parcel_id": "28-31-08-000000-011040", "property_name": "CODY VILLA RD, FROSTPROOF, FL 33843", "address": "CODY VILLA RD, FROSTPROOF, FL 33843", "sale_date": "Nov 04 2026", "sale_date_iso": "2026-11-04", "price": 2370100, "acreage": 196.8254, "price_per_acre": 12042, "transaction_type": "Sale", "grantor": "ETTER VADA E ESTATE OF", "grantee": "M & V LLC", "deed_type": "MISC DOCUMENT", "property_type": "Land", "zoning": null, "land_use": "6600 - Citrus", "source": "Polk County PA", "county": "Polk", "county_fips": "12105", "date_added": "2026-12-29", "lat": 27.804565, "lon": -81.5338466, "aerial": "https://www.polkflpa.gov/CamaDisplay.aspx?OutputMode=Display&SearchType=RealEstate&ParcelID=283108000000011040", "book_page": "14225/01101", "elc_deal": null, "comments": "Deed OR 14225/01101 (Misc Document); 16 parcels under one deed, acreage summed (196.83 ac total, GIS parcel-polygon area). Bulk lot takedown. Land-use mix: Citrus x16. Other parcel IDs: 28-31-05-000000-021030, 28-31-05-000000-021050, 28-31-05-000000-021060, 28-31-05-000000-021100, 28-31-05-000000-024020, 28-31-05-000000-024030, 28-31-05-000000-024090, 28-31-05-000000-024110, 28-31-05-000000-024130, 28-31-08-000000-011010, 28-31-08-000000-012010, 28-31-08-000000-013030, 28-31-08-000000-013040, 28-31-08-000000-013070, 28-31-08-000000-013090. PA sale qualification: 'TR in bankruptcy,PR,Executors,Guardian, Receivers' (unqualified / non-arm's-length category - use with caution)."}, {"parcel_id": "27-29-31-871100-001420", "property_name": "5016 ABIGAIL DR, LAKE WALES, FL 33859", "address": "5016 ABIGAIL DR, LAKE WALES, FL 33859", "sale_date": "Oct 19 2026", "sale_date_iso": "2026-10-19", "price": 1309000, "acreage": 2.4786, "price_per_acre": 528121, "transaction_type": "Sale", "grantor": "DFC REVOLVER III LLC", "grantee": "DREAM FINDERS HOMES LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "0001 - Vac.Res", "source": "Polk County PA", "county": "Polk", "county_fips": "12105", "date_added": "2026-12-29", "lat": 27.9223189, "lon": -81.6472015, "aerial": "https://www.polkflpa.gov/CamaDisplay.aspx?OutputMode=Display&SearchType=RealEstate&ParcelID=272931871100001420", "book_page": "14207/01843", "elc_deal": null, "comments": "Deed OR 14207/01843 (Warranty Deed); 17 parcels under one deed, acreage summed (2.48 ac total, GIS parcel-polygon area). Bulk lot takedown. Land-use mix: Vac.Res x16, Res. or MH lot w/ misc impr of some value x1. Other parcel IDs: 27-29-31-871100-001320, 27-29-31-871100-001330, 27-29-31-871100-001340, 27-29-31-871100-001350, 27-29-31-871100-001360, 27-29-31-871100-001370, 27-29-31-871100-001520, 27-29-31-871100-001970, 27-29-31-871100-001980, 27-29-31-871100-001990, 27-29-31-871100-002000, 27-29-31-871100-002010, 27-29-31-871100-002020, 27-29-31-871100-002030, 27-29-31-871100-002040, 27-29-31-871100-002050."}, {"parcel_id": "28-32-01-000000-012060", "property_name": "1860 LAKE REEDY BLVD S, FROSTPROOF, FL 33843", "address": "1860 LAKE REEDY BLVD S, FROSTPROOF, FL 33843", "sale_date": "Oct 15 2026", "sale_date_iso": "2026-10-15", "price": 900000, "acreage": 27.3045, "price_per_acre": 32962, "transaction_type": "Sale", "grantor": "PETRANTONI MARK JOSEPH", "grantee": "SIERRA III RANCH LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "9924 - Tracts 10AC+ w/Misc.Imp. @ 0", "source": "Polk County PA", "county": "Polk", "county_fips": "12105", "date_added": "2026-12-29", "lat": 27.7286466, "lon": -81.4667102, "aerial": "https://www.polkflpa.gov/CamaDisplay.aspx?OutputMode=Display&SearchType=RealEstate&ParcelID=283201000000012060", "book_page": "14198/00332", "elc_deal": null, "comments": "MIXED SALE (vacant + improved parcels) - Deed OR 14198/00332 (Warranty Deed); 3 parcels under one deed, acreage summed (27.30 ac total, GIS parcel-polygon area). Also includes: 28-32-01-000000-012020 (M.H. (RP) 2.5 - 9.99 Acres, improved at sale, ~5.02 ac); 28-32-01-000000-012070 (Unplatted up to 10 acres, ~1.06 ac). NOTE: 1 of 3 parcels were IMPROVED at sale (M.H. (RP) 2.5 - 9.99 Acres) - price includes improvements; not a pure land comp."}, {"parcel_id": "24-29-11-281019-000020", "property_name": "5330 BOBBY MOORE DR, LAKELAND, FL 33813", "address": "5330 BOBBY MOORE DR, LAKELAND, FL 33813", "sale_date": "Nov 09 2026", "sale_date_iso": "2026-11-09", "price": 785000, "acreage": 1.5191, "price_per_acre": 516753, "transaction_type": "Sale", "grantor": "CONCEPT CRAWFORD LLLP", "grantee": "RIMROCK O2B LAKELAND LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "1000 - Vacant Commercial", "source": "Polk County PA", "county": "Polk", "county_fips": "12105", "date_added": "2026-12-29", "lat": 27.969222, "lon": -81.8782929, "aerial": "https://www.polkflpa.gov/CamaDisplay.aspx?OutputMode=Display&SearchType=RealEstate&ParcelID=242911281019000020", "book_page": "14226/01109", "elc_deal": null, "comments": "Deed OR 14226/01109 (Warranty Deed); single parcel, vacant at sale."}, {"parcel_id": "25-27-06-398370-000520", "property_name": "5934 KALAMATA DR, POLK CITY, FL 33868", "address": "5934 KALAMATA DR, POLK CITY, FL 33868", "sale_date": "Nov 05 2026", "sale_date_iso": "2026-11-05", "price": 719700, "acreage": 1.1077, "price_per_acre": 649725, "transaction_type": "Sale", "grantor": "MRP HAWB LLC", "grantee": "ASHTON ORLANDO RESIDENTIAL LLC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "0001 - Vac.Res", "source": "Polk County PA", "county": "Polk", "county_fips": "12105", "date_added": "2026-12-29", "lat": 28.1621364, "lon": -81.8411109, "aerial": "https://www.polkflpa.gov/CamaDisplay.aspx?OutputMode=Display&SearchType=RealEstate&ParcelID=252706398370000520", "book_page": "14222/01191", "elc_deal": null, "comments": "Deed OR 14222/01191 (Warranty Deed); 10 parcels under one deed, acreage summed (1.11 ac total, GIS parcel-polygon area). Also includes: 25-27-06-398370-001050 (Vac. other waterfront, ~0.11 ac); 25-27-06-398370-001000 (Vac. other waterfront, ~0.11 ac); 25-27-06-398370-001030 (Vac. other waterfront, ~0.11 ac); 25-27-06-398370-000310 (Vac.Res, ~0.11 ac); 25-27-06-398370-000290 (Vac.Res, ~0.11 ac); 25-27-06-398370-001010 (Vac. other waterfront, ~0.11 ac); 25-27-06-398370-001020 (Vac. other waterfront, ~0.11 ac); 25-27-06-398370-001040 (Vac. other waterfront, ~0.11 ac); 25-27-06-398370-000300 (Vac.Res, ~0.11 ac)."}, {"parcel_id": "24-28-29-251000-000040", "property_name": "1401 NEW JERSEY RD, LAKELAND, FL 33803", "address": "1401 NEW JERSEY RD, LAKELAND, FL 33803", "sale_date": "Nov 12 2026", "sale_date_iso": "2026-11-12", "price": 700000, "acreage": 0.7129, "price_per_acre": 981905, "transaction_type": "Sale", "grantor": "VAN WINKLE MELANIE", "grantee": "HULBERT HOMES INC", "deed_type": "WD", "property_type": "Land", "zoning": null, "land_use": "0001 - Vac.Res", "source": "Polk County PA", "county": "Polk", "county_fips": "12105", "date_added": "2026-12-29", "lat": 28.025043, "lon": -81.9330175, "aerial": "https://www.polkflpa.gov/CamaDisplay.aspx?OutputMode=Display&SearchType=RealEstate&ParcelID=242829251000000040", "book_page": "14227/00517", "elc_deal": null, "comments": "MIXED SALE (vacant + improved parcels) - Deed OR 14227/00517 (Warranty Deed); 2 parcels under one deed, acreage summed (0.71 ac total, GIS parcel-polygon area). Also includes: 24-28-29-251000-000050 (SFR up to 2.49 AC, improved at sale, ~0.36 ac). NOTE: 1 of 2 parcels were IMPROVED at sale (SFR up to 2.49 AC) - price includes improvements; not a pure land comp."}];
+var map=L.map('map');
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:0.7}).addTo(map);
+var money=function(n){return n==null?'\u2014':'$'+Number(n).toLocaleString();};
+var esc=function(s){return s==null?'\u2014':String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+var grp=L.featureGroup().addTo(map);
+comps.forEach(function(c,i){
+  var pop='<div class="pop"><b>#'+(i+1)+' \u00b7 '+money(c.price)+'</b><br/>'+esc(c.address)+'<br/><br/>'
+   +'<b>Grantor:</b> '+esc(c.grantor)+'<br/>'
+   +'<b>Grantee:</b> '+esc(c.grantee)+'<br/>'
+   +'<b>Sale date:</b> '+esc(c.sale_date)+'<br/>'
+   +'<b>Acreage:</b> '+c.acreage+' ac<br/>'
+   +'<b>$/acre:</b> '+money(c.price_per_acre)+'<br/>'
+   +'<b>Deed type:</b> '+esc(c.deed_type)+'<br/>'
+   +'<b>Land use:</b> '+esc(c.land_use)+'<br/>'
+   +'<b>Zoning:</b> '+esc(c.zoning)+'<br/>'
+   +'<b>Parcel:</b> '+esc(c.parcel_id)+'<br/>'
+   +'<b>Book/Page:</b> '+esc(c.book_page)+'<br/>'
+   +(c.comments?('<b>Notes:</b> '+esc(c.comments)+'<br/>'):'')
+   +'<a href="'+c.aerial+'" target="_blank" rel="noopener">Open PA parcel page \u2192</a></div>';
+  if(c.lat==null||c.lon==null) return;
+  var mixed=/^MIXED/.test(c.comments||'');var m=L.circleMarker([c.lat,c.lon],{radius:Math.max(7,Math.min(16,5+Math.log10(c.price)-3)),color:'#fff',weight:2,fillColor:mixed?'#e8871e':'#1f9d55',fillOpacity:.95}).addTo(grp).bindPopup(pop,{maxWidth:340});
+  m.bindTooltip('#'+(i+1)+' '+money(c.price),{permanent:comps.length<=60,direction:'top',offset:[0,-6],className:'lbl'});
+});
+if(grp.getLayers().length) map.fitBounds(grp.getBounds().pad(0.25)); else map.setView([27.95,-81.7],10);
+var tb=document.querySelector('#tbl tbody');
+comps.forEach(function(c,i){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(c.sale_date)+'</td><td>'+esc(c.address)+'</td>'
+   +'<td>'+esc(c.grantor)+'</td><td>'+esc(c.grantee)+'</td>'
+   +'<td class="num">'+money(c.price)+'</td><td class="num">'+c.acreage+'</td>'
+   +'<td class="num">'+money(c.price_per_acre)+'</td><td>'+esc(c.deed_type)+'</td>'
+   +'<td>'+esc(c.land_use)+'</td><td>'+esc(c.zoning)+'</td><td>'+esc(c.parcel_id)+'</td>'
+   +'<td>'+esc(c.book_page)+'</td>'
+   +'<td><a href="'+c.aerial+'" target="_blank" rel="noopener">link</a></td>'
+   +'<td>'+esc(c.comments)+'</td>';
+  tr.style.cursor='pointer';
+  tr.onclick=function(){ if(c.lat!=null) map.setView([c.lat,c.lon],16); };
+  tb.appendChild(tr);
+});
+</script></body></html>
